@@ -5,3 +5,5 @@ Faiss is a library for efficient similarity search and clustering of dense vecto
 # This wiki
 
 This wiki contains high-level information about Faiss and a tutorial. Navigate it using the sidebar.
+
+Most examples are in Python for brievity, but the C++ API is exactly the same, so the translation for one to the other is trivial most of the times.
