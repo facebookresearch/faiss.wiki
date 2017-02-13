@@ -1,7 +1,5 @@
 For the following, we assume Faiss is installed. We provide code examples in C++, Python and Lua. The code can be run by copy/pasting it or running it from the `tutorial/` subdirectory of the Faiss distribution.
 
-At Facebook, Faiss is available through TARGETS, but also interactively in Python and Lua via `ifbpy` (and friends) and `aith`.
-
 ## Getting some data
 
 Faiss handles collections of vectors of a fixed dimensionality d, typically a few 10s to 100s. These collections can be stored in matrices. We assume row-major storage, ie. the j'th component of vector number i is stored in row i, column j of the matrix. Faiss uses only 32-bit floating point matrices.
@@ -209,8 +207,6 @@ Because of the value added to the first component of the vectors, the dataset is
 Executing the search above takes about 3.3s on a 2016 machine. 
 
 To speed up the search, it is possible to segment the dataset into pieces. We define Voronoi cells in the d-dimensional space, and each database vector falls in one of the cells. At search time, only the database vectors y contained in the cell the query x falls in and a few neighboring ones are compared against the query vector.
-
-{px/6DQC, width=200}
 
 This is done via the `IndexIVFFlat` index. This type of index requires a training stage, that can be performed on any collection of vectors that has the same distribution as the database vectors. In this case we just use the database vectors themselves. 
 
