@@ -2,7 +2,7 @@ For the following, we assume Faiss is installed. We provide code examples in C++
 
 At Facebook, Faiss is available through TARGETS, but also interactively in Python and Lua via `ifbpy` (and friends) and `aith`.
 
-= Getting some data =
+## Getting some data
 
 Faiss handles collections of vectors of a fixed dimensionality d, typically a few 10s to 100s. These collections can be stored in matrices. We assume row-major storage, ie. the j'th component of vector number i is stored in row i, column j of the matrix. Faiss uses only 32-bit floating point matrices.
 
@@ -13,7 +13,7 @@ We need two matrices:
 
 In the following examples we are going to work with vectors that are drawn form a uniform distribution in d=64 dimensions. Just for fun, we add small translation along the first dimension that depends on the vector index.
 
-== In Python ==
+### In Python 
 
 ```python
   import numpy as np
@@ -27,7 +27,7 @@ In the following examples we are going to work with vectors that are drawn form 
   xq[:, 0] += np.arange(nq) / 1000.
 ```
 
-== In Lua == 
+### In Lua
 
 ```lua
   d = 64                           -- dimension
@@ -40,8 +40,7 @@ In the following examples we are going to work with vectors that are drawn form 
   xq:select(2, 1):add((torch.range(1, nq) / 1000):float());
 ```
 
-== In C++ ==
-
+### In C++
 
 ```c++
     int d = 64;                            // dimension
@@ -62,7 +61,7 @@ In the following examples we are going to work with vectors that are drawn form 
 This example uses plain arrays, because this is the lowest common denominator all C++ matrix libraries support. Faiss can accommodate any matrix library, provided it provides a pointer to the underlying data. For example `std::vector<float>`'s internal pointer is given by the `data()` method.
 
 
-= Building an index and adding the vectors to it =
+## Building an index and adding the vectors to it 
 
 Faiss is built around the `Index` object. It encapsulates the set of database vectors, and optionally preprocesses them to make searching efficient. There are many types of indexes, we are going to use the simplest version that just performs brute-force L2 distance search on them: `IndexFlatL2`.
 
@@ -74,7 +73,7 @@ To add elements to the index, we call `add` on `xb`. We can also display the two
 
 Some indexes can also store integer IDs corresponding to each of the vectors (but not `IndexFlatL2`). If no IDs are provided, `add` just uses the vector ordinal as the id, ie. the first vector gets 0, the second 1, etc.
 
-== In Python ==
+### In Python 
 
 ```python
   import faiss                   # make faiss available
@@ -84,7 +83,7 @@ Some indexes can also store integer IDs corresponding to each of the vectors (bu
   print index.ntotal
 ```
 
-== In Lua == 
+### In Lua 
 
 ```lua
   faiss = require 'faiss'
@@ -94,7 +93,7 @@ Some indexes can also store integer IDs corresponding to each of the vectors (bu
   print(index.ntotal)
 ```
 
-== In C++ ==
+### In C++
 
 ```c++
     faiss::IndexFlatL2 index(d);           // call constructor
@@ -103,11 +102,11 @@ Some indexes can also store integer IDs corresponding to each of the vectors (bu
     printf("ntotal = %ld\n", index.ntotal);
 ```
 
-== Results == 
+### Results 
 
 This should just display true (the index is trained) and 100000 (vectors are stored in the index).
 
-= Searching = 
+## Searching 
 
 The basic search operation that can be performed on an index is the `k`-nearest-neighbor search, ie. for each query vector, find its `k` nearest neighbors in the database. 
 
@@ -115,7 +114,7 @@ The result of this operation can be conveniently stored in an integer matrix of 
 
 As a sanity check, we can first search a few database vectors, to make sure the nearest neighbor is indeed the vector itself.
 
-== In Python ==
+### In Python 
 
 ```python
   k = 4                          # we want to see 4 nearest neighbors
@@ -127,7 +126,7 @@ As a sanity check, we can first search a few database vectors, to make sure the 
   print I[-5:]                   # neighbors of the 5 last queries
 ```
 
-== In Lua == 
+### In Lua 
 
 ```lua
   k = 4                          -- we want to see 4 nearest neighbors
@@ -139,7 +138,7 @@ As a sanity check, we can first search a few database vectors, to make sure the 
   print(I:sub(-5, -1))           -- neighbors of the 5 last queries
 ```
 
-== In C++ ==
+### In C++
 
 ```c++
     int k = 4;
@@ -166,7 +165,7 @@ As a sanity check, we can first search a few database vectors, to make sure the 
 
 The extract is edited because otherwise the C++ version becomes very verbose, see the full code in the `tutorial/c++` subdirectory of Faiss.
 
-== Results ==
+### Results 
 
 The output of the sanity check should look like
 
@@ -205,7 +204,7 @@ The output of the actual search is similar to
 Because of the value added to the first component of the vectors, the dataset is smeared along the first axis in d-dim space. So the neighbors of the first few vectors are around the beginning of the dataset, and the ones of the vectors around ~10000 are also around index 10000 in the dataset.
 
 
-= This is too slow, how can I make it faster? =
+## This is too slow, how can I make it faster?
 
 Executing the search above takes about 3.3s on a 2016 machine. 
 
@@ -220,7 +219,7 @@ The `IndexIVFFlat` also requires another index, the quantizer, that assigns vect
 There are two parameters to the search method: `nlist`, the number of cells, and `nprobe`, the number of cells (out of `nlist`) that are visited to perform a search. The search time roughly increases linearly with the number of probes plus some constant due to the quantization.
 
 
-== In Python ==
+### In Python
 
 ```python
   nlist = 100
@@ -241,7 +240,7 @@ There are two parameters to the search method: `nlist`, the number of cells, and
 ```
 
 
-== In Lua == 
+### In Lua 
 
 ```lua
   nlist = 100
@@ -261,7 +260,7 @@ There are two parameters to the search method: `nlist`, the number of cells, and
   print(I:sub(-5, -1))           -- neighbors of the 5 last queries
 ```
 
-== In C++ ==
+### In C++ 
 
 ```c++
     int nlist = 100;
@@ -286,7 +285,7 @@ There are two parameters to the search method: `nlist`, the number of cells, and
     }
 ```
 
-== Results ==
+### Results 
 
 For nprobe=1, the result looks like
 
@@ -314,7 +313,7 @@ Increasing nprobe to 10 does exactly this:
 which is the correct result. Note that getting a perfect result in this case is merely an artifact of the data distribution, as it is has a strong component on the x-axis which makes it easier to handle. The nprobe parameter is always a way of adjusting the tradeoff between speed and accuracy of the result. Setting nprobe = nlist gives the same result as the brute-force search (but slower).
 
 
-= This uses too much memory, how can I shrink the storage? =
+## This uses too much memory, how can I shrink the storage? 
 
 The indexes we have seen, `IndexFlatL2` and `IndexIVFFlat` both store the full vectors. To scale up to very large datasets, Faiss offers variants that compress the stored vectors with a lossy compression based on product quantizers. 
 
@@ -324,7 +323,7 @@ The compression is based on a [[https://hal.archives-ouvertes.fr/file/index/doci
 
 In this case, since the vectors are not stored exactly, the distances that are returned by the search method are also approximations. 
 
-== In Python
+### In Python
 
 ```python
   nlist = 100
@@ -343,7 +342,7 @@ In this case, since the vectors are not stored exactly, the distances that are r
   print I[-5:]
 ```
  
-== In Lua == 
+### In Lua 
 
 ```lua
   nlist = 100
@@ -362,7 +361,7 @@ In this case, since the vectors are not stored exactly, the distances that are r
   print(I:sub(-5, -1))
 ```
 
-== In C++ ==
+### In C++ 
 
 ```c++
     int nlist = 100;
@@ -390,7 +389,7 @@ In this case, since the vectors are not stored exactly, the distances that are r
     }
 ```
 
-== Results ==
+### Results 
 
 The results look like: 
 
@@ -428,6 +427,6 @@ They can be compared with the `IVFFlat` results above. For this case, most resul
 
 - for natural data, the semantic nearest neighbor is often significantly closer than irrelevant results. 
 
-= Further reading =
+## Further reading
 
 Explore the next sections to get more specific information about the types of indexes, GPU faiss, coding structure, etc.
