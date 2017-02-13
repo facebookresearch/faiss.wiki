@@ -21,13 +21,13 @@ The `IndexIVF` always stores vector IDs. Therefore, the `IndexIDMap`'s additiona
 
 It is often useful to transform data prior to indexing. Transformation classes inherit `VectorTransform`. A `VectorTransform` applies a transformation to input vectors (of dimension `d_in`) and outputs vectors of size `d_out`. 
 
-|------------------------------------|-----------------|---------------------|
-| Transformation                     | Class name      | Comments            |
-|------------------------------------|-----------------|---------------------|
-| random rotation                    | `RandomRotationMatrix`  | useful to re-balance components of a vector before indexing in an `IndexPQ` or `IndexLSH` |
-| remapping of dimensions            | `RemapDimensionsTransform` | to reduce or increase the size of a vector because the index has a preferred dimension, or to apply a random permutation on dimensions. |
+| Transformation                     | Class name      | Comments            
+|------------------------------------|-----------------|---------------------
+| random rotation                    | `RandomRotationMatrix`  | useful to re-balance components of a vector before indexing in an `IndexPQ` or `IndexLSH` 
+| remapping of dimensions            | `RemapDimensionsTransform` | to reduce or increase the size of a vector because the index has a preferred dimension, or to apply a random permutation on dimensions. 
 | PCA                                | `PCAMatrix`       | for dimensionality reduction |
-| OPQ rotation                       | `OPQMatrix`       | OPQ applies a rotation to the input vectors to make them more amenable to PQ coding. See [[http://www.cv-foundation.org/openaccess/content_cvpr_2013/html/Ge_Optimized_Product_Quantization_2013_CVPR_paper.html|Optimized product quantization, Ge et al., CVPR'13]] for more details.
+| OPQ rotation                       | `OPQMatrix`       | OPQ applies a rotation to the input vectors to make them more amenable to PQ coding. See [Optimized product quantization, Ge et al., CVPR'13](http://www.cv-foundation.org/openaccess/content_cvpr_2013/html/Ge_Optimized_Product_Quantization_2013_CVPR_paper.html) for more details.
+
 
 Transformations can be trained from a set of vectors if it makes sense, using the method `train`. They can be applied to a set of vectors with `apply`. 
 
@@ -61,7 +61,7 @@ For example, if the input vectors are 2048D, and have to be reduced to 16 bytes,
   index.add(...)
 ```
 
-== Example: increase the number of dimensions ==
+### Example: increase the number of dimensions
 
 It is sometimes useful to increase the number of dimensions d by inserting zeros in the vectors. This can be useful for:
 
