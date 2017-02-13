@@ -80,6 +80,7 @@ This can be done with
   
   # the index that will be used for add and search 
   index = faiss.IndexPreTransform (remapper, index_pq)
+```
 
 ## `IndexRefineFlat`: re-ranking search results 
 
