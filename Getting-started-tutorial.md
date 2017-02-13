@@ -1,4 +1,4 @@
-For the following, we assume Faiss is installed. We provide code examples in C++, Python and Lua. The code can be run by copy/pasting it or running it from the `tutorial/` subdirectory of the Faiss distribution.
+For the following, we assume Faiss is installed. We provide code examples in C++<!--, Lua --> and Python. The code can be run by copy/pasting it or running it from the `tutorial/` subdirectory of the Faiss distribution.
 
 ## Getting some data
 
@@ -25,6 +25,7 @@ In the following examples we are going to work with vectors that are drawn form 
   xq[:, 0] += np.arange(nq) / 1000.
 ```
 
+<!--
 ### In Lua
 
 ```lua
@@ -37,6 +38,7 @@ In the following examples we are going to work with vectors that are drawn form 
   xq = torch.FloatTensor(nq, d):uniform()
   xq:select(2, 1):add((torch.range(1, nq) / 1000):float());
 ```
+-->
 
 ### In C++
 
@@ -81,6 +83,7 @@ Some indexes can also store integer IDs corresponding to each of the vectors (bu
   print index.ntotal
 ```
 
+<!--
 ### In Lua 
 
 ```lua
@@ -90,6 +93,7 @@ Some indexes can also store integer IDs corresponding to each of the vectors (bu
   index:add(xb)                 -- add vectors to the index
   print(index.ntotal)
 ```
+-->
 
 ### In C++
 
@@ -124,6 +128,7 @@ As a sanity check, we can first search a few database vectors, to make sure the 
   print I[-5:]                   # neighbors of the 5 last queries
 ```
 
+<!--
 ### In Lua 
 
 ```lua
@@ -135,7 +140,7 @@ As a sanity check, we can first search a few database vectors, to make sure the 
   print(I:sub(1, 5))             -- neighbors of the 5 first queries
   print(I:sub(-5, -1))           -- neighbors of the 5 last queries
 ```
-
+-->
 ### In C++
 
 ```c++
@@ -181,7 +186,7 @@ The output of the sanity check should look like
  [ 0.          6.76380348  7.29512024  7.36881447]]
 ```
 
-ie. the nearest neighbor of each query is indeed the index of the vector, and the corresponding distance is 0. And within a row, distances are increasing. Note that in Lua, indexing starts at 1, so the first column of the matrix will have an added 1. 
+ie. the nearest neighbor of each query is indeed the index of the vector, and the corresponding distance is 0. And within a row, distances are increasing.<!-- Note that in Lua, indexing starts at 1, so the first column of the matrix will have an added 1. -->
 
 The output of the actual search is similar to  
 
@@ -235,7 +240,7 @@ There are two parameters to the search method: `nlist`, the number of cells, and
   print I[-5:]                   # neighbors of the 5 last queries
 ```
 
-
+<!--
 ### In Lua 
 
 ```lua
@@ -255,7 +260,7 @@ There are two parameters to the search method: `nlist`, the number of cells, and
   D, I = index:search(xq, k)     
   print(I:sub(-5, -1))           -- neighbors of the 5 last queries
 ```
-
+-->
 ### In C++ 
 
 ```c++
@@ -337,7 +342,8 @@ In this case, since the vectors are not stored exactly, the distances that are r
   D, I = index.search(xq, k)     # search
   print I[-5:]
 ```
- 
+
+<!--
 ### In Lua 
 
 ```lua
@@ -356,7 +362,7 @@ In this case, since the vectors are not stored exactly, the distances that are r
   D, I = index:search(xq, k)     -- search
   print(I:sub(-5, -1))
 ```
-
+-->
 ### In C++ 
 
 ```c++
