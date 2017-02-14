@@ -16,7 +16,8 @@
 
 [High-level interface and auto-tuning](High-level-interface-and-auto-tuning)
 
-## Advanced usage
+## Advanced topics
 
 [Faiss on the GPU](Faiss-on-the-GPU)
 
+[Faiss code structure](Faiss-code-structure)
