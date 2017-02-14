@@ -1,4 +1,4 @@
-# Summary of methods 
+# Summary of methods
 
 The basic indexes are given hereafter:
 
@@ -8,30 +8,30 @@ The basic indexes are given hereafter:
 | Exact Search for Inner Product             | `IndexFlatIP`   | -               | `d`        | `4*d`             | yes | also for cosine (normalize vectors beforehand) |
 | Inverted file with exact post-verification | `IndexIVFFlat`  | `"IVFx,Flat"`   |`quantizer`, `d`, `nlists`, `metric`| `4*d` | no | Take another index to assign vectors to inverted lists |
 | Locality-Sensitive Hashing (binary flat index) | `IndexLSH`  | -               |`d`, `nbits` | `nbits/8` | yes | optimized by using random rotation instead of random projections |
-| Product quantizer (PQ) in flat mode         | `IndexPQ`       | `"PQx"`          |`d`, `M`, `nbits` | `M` (if nbits=8) | yes | 
+| Product quantizer (PQ) in flat mode         | `IndexPQ`       | `"PQx"`          |`d`, `M`, `nbits` | `M` (if nbits=8) | yes |
 | IVFADC (coarse quantizer+PQ on residuals)  | `IndexIVFPQ` | `"IVFx,PQy"`         | `quantizer`, `d`, `nlists`, `M`, `nbits` | `M+4` or `M+8` | no | the memory cost depends on the data type used to represent ids (int or long), currently supports only nbits <= 8
-| IVFADC+R (same as IVFADC with re-ranking based on codes) |`IndexIVFPQR` | `"IVFx,PQy+z"`         | `quantizer`, `d`, `nlists`, `M`, `nbits`, `M_refine`, `nbits_refine` | `M+M_refine+4` or `M+M_refine+8`  | no | 
+| IVFADC+R (same as IVFADC with re-ranking based on codes) |`IndexIVFPQR` | `"IVFx,PQy+z"`         | `quantizer`, `d`, `nlists`, `M`, `nbits`, `M_refine`, `nbits_refine` | `M+M_refine+4` or `M+M_refine+8`  | no |
 
-The index can be constructed explicitly with the class constructor, or by using `index_factory`. 
+The index can be constructed explicitly with the class constructor, or by using `index_factory`.
 
 
-## Cell-probe methods 
+## Cell-probe methods
 
-A typical way to speed-up the process at the cost of loosing the guarantee to find the nearest neighbor is to employ a partitioning technique such as k-means. The corresponding algorithms are sometimes referred to as cell-probe methods. 
+A typical way to speed-up the process at the cost of loosing the guarantee to find the nearest neighbor is to employ a partitioning technique such as k-means. The corresponding algorithms are sometimes referred to as cell-probe methods.
 
-We use a partition-based method based on Multi-probing (a reminiscent variant of best-bin KD-tree). 
+We use a partition-based method based on Multi-probing (a reminiscent variant of best-bin KD-tree).
 
-- The feature space is partitioned into `ncells` cells. 
+- The feature space is partitioned into `ncells` cells.
 - The database vectors are assigned to one of these cells thanks to a hashing function (in the case of k-means, the assignment to the centroid closest to the query), and stored in an inverted file structure formed of `ncells` inverted lists.
 - At query time, a set of `nprobe` inverted lists is selected
-- The query is compared to each of the database vector assigned to these lists. 
+- The query is compared to each of the database vector assigned to these lists.
 
-Doing so, only a fraction of the database is compared to the query: as a first approximation, this fraction is `nprobe/ncells`, but note that this approximation is usually under-estimated because the inverted lists have not equal lengths.  
-The failure case appears when the cell of the nearest neighbor of a given query is not selected. 
+Doing so, only a fraction of the database is compared to the query: as a first approximation, this fraction is `nprobe/ncells`, but note that this approximation is usually under-estimated because the inverted lists have not equal lengths.
+The failure case appears when the cell of the nearest neighbor of a given query is not selected.
 
 In C++, the corresponding index is the index `IndexIVFFlat`.
 
-The constructor takes an index as a parameter, which is used to do the assignment to the inverted lists. The query is searched in this index, and the returned vector id(s) are the inverted list(s) that should be visited. 
+The constructor takes an index as a parameter, which is used to do the assignment to the inverted lists. The query is searched in this index, and the returned vector id(s) are the inverted list(s) that should be visited.
 
 ## Cell probe method with a flat index as coarse quantizer
 
@@ -41,16 +41,16 @@ Typically, one would use a Flat index as coarse quantizer. The train method of t
 
 NOTE: Under the hood, `IndexIVFKmeans` and `IndexIVFSphericalKmeans` are not objects but functions that return `IndexIVFFlat` objects that a properly set up.
 
-WARNING: partitioning methods are prone to suffer the curse of dimensionality. For truly high-dimensional data, achieving good recall requires to have a very large number of probes. 
+WARNING: partitioning methods are prone to suffer the curse of dimensionality. For truly high-dimensional data, achieving good recall requires to have a very large number of probes.
 
 ### Relationship with LSH
 
 The most popular cell-probe method is probably the original Locality Sensitive Hashing method referred to as  [E2LSH] (http://www.mit.edu/~andoni/LSH/). However this method and its derivatives suffer from two drawbacks:
 
 - They require a lot of hash functions (=partitions) to achieve acceptable results, leading to a lot of extra memory. Memory is not cheap.
-- The hash function are not adapted to the input data. This is good for proofs but leads to suboptimal choice results in practice. 
+- The hash function are not adapted to the input data. This is good for proofs but leads to suboptimal choice results in practice.
 
-## Binary codes 
+## Binary codes
 
 In C++, a LSH index (binary vector mode, See Charikar STOC'2002) is declared as follows:
 
@@ -58,23 +58,23 @@ In C++, a LSH index (binary vector mode, See Charikar STOC'2002) is declared as 
   IndexLSH * index = new faiss::IndexLSH (d, nbits);
 ```
 
-where `d` is the input vector dimensionality and `nbits` the number of bits use per stored vector. 
+where `d` is the input vector dimensionality and `nbits` the number of bits use per stored vector.
 
 
 In Python, the (improved) LSH index is constructed and search as follows
 
 ```python
-  n_bits = 2 * d   
-  lsh = faiss.IndexLSH (d, n_bits)
-  lsh.train (x_train)
-  lsh.add (x_base)
-  D, I = lsh.search (x_query, k)
+n_bits = 2 * d
+lsh = faiss.IndexLSH (d, n_bits)
+lsh.train (x_train)
+lsh.add (x_base)
+D, I = lsh.search (x_query, k)
 ```
 
-**NOTE:** The algorithm is **not** vanilla-LSH, but a better choice. Instead of set of orthogonal projectors is used if n_bits <= d, or a tight frame if n_bits > d. 
+**NOTE:** The algorithm is **not** vanilla-LSH, but a better choice. Instead of set of orthogonal projectors is used if n_bits <= d, or a tight frame if n_bits > d.
 
 
-## Quantization-based approaches 
+## Quantization-based approaches
 
 In C++, the indexes based on product quantization are identified by the keyword PQ. For instance, the most common indexes based on product quantization are declared as follows:
 
@@ -82,7 +82,7 @@ In C++, the indexes based on product quantization are identified by the keyword 
   #include <faiss/IndexPQ.h>
   #include <faiss/IndexIVFPQ.h>
 
-  // Define a product quantizer for vectors of dimensionality d=128, 
+  // Define a product quantizer for vectors of dimensionality d=128,
   // with 8 bits per subquantizer and M=16 distinct subquantizer
   size_t d = 128;
   int M = 16;
@@ -100,27 +100,25 @@ In C++, the indexes based on product quantization are identified by the keyword 
 In Python, a product quantizer is defined by:
 
 ```python
-    m = 16                                   # number of subquantizers
-    n_bits = 8                               # bits allocated per subquantizer
-    pq = faiss.IndexPQ (d, m, n_bits)        # Create the index
-    pq.train (x_train)                       # Training
-    pq.add (x_base)                          # Populate the index
-    D, I = pq:search (x_query, k)            # Perform a search
+m = 16                                   # number of subquantizers
+n_bits = 8                               # bits allocated per subquantizer
+pq = faiss.IndexPQ (d, m, n_bits)        # Create the index
+pq.train (x_train)                       # Training
+pq.add (x_base)                          # Populate the index
+D, I = pq.search (x_query, k)            # Perform a search
 ```
 
 The number of bits `n_bits` must be equal to 8, 12 or 16. The dimension `d` should be a multiple of `m`
 
-## Inverted file with PQ refinement 
+## Inverted file with PQ refinement
 
-The `IndexIVFPQ` is probably the most useful indexing structure for large-scale search. It is used like 
+The `IndexIVFPQ` is probably the most useful indexing structure for large-scale search. It is used like
 
-```lua
-  local coarse_quantizer = faiss.IndexFlatL2 (d)
-  local index = faiss.IndexIVFPQ (coarse_quantizer, d,
-                                  ncentroids, code_size, 8)
-  index.nprobe = 5
+```python
+coarse_quantizer = faiss.IndexFlatL2 (d)
+index = faiss.IndexIVFPQ (coarse_quantizer, d,
+                          ncentroids, code_size, 8)
+index.nprobe = 5
 ```
 
 See the chapter about `IndexIVFFlat` for the setting of `ncentroids`. The `code_size` is typically a power of two between 4 and 64. Like for `IndexPQ`, `d` should be a multiple of `m`.
-
-

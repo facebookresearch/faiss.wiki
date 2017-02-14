@@ -7,22 +7,22 @@ Faiss handles collections of vectors of a fixed dimensionality d, typically a fe
 We need two matrices:
 
  - `xb` for the database, that contains all the vectors that must be indexed, and that we are going to search in. Its size is nb-by-d
- - `xq` for the query vectors, for which we need to find the nearest neighbors. Its size is nq-by-d. If we have a single query vector, nq=1. 
+ - `xq` for the query vectors, for which we need to find the nearest neighbors. Its size is nq-by-d. If we have a single query vector, nq=1.
 
 In the following examples we are going to work with vectors that are drawn form a uniform distribution in d=64 dimensions. Just for fun, we add small translation along the first dimension that depends on the vector index.
 
-### In Python 
+### In Python
 
 ```python
-  import numpy as np
-  d = 64                           # dimension
-  nb = 100000                      # database size
-  nq = 10000                       # nb of queries
-  np.random.seed(1234)             # make reproducible
-  xb = np.random.random((nb, d)).astype('float32')
-  xb[:, 0] += np.arange(nb) / 1000.
-  xq = np.random.random((nq, d)).astype('float32')
-  xq[:, 0] += np.arange(nq) / 1000.
+import numpy as np
+d = 64                           # dimension
+nb = 100000                      # database size
+nq = 10000                       # nb of queries
+np.random.seed(1234)             # make reproducible
+xb = np.random.random((nb, d)).astype('float32')
+xb[:, 0] += np.arange(nb) / 1000.
+xq = np.random.random((nq, d)).astype('float32')
+xq[:, 0] += np.arange(nq) / 1000.
 ```
 
 <!--
@@ -61,30 +61,30 @@ In the following examples we are going to work with vectors that are drawn form 
 This example uses plain arrays, because this is the lowest common denominator all C++ matrix libraries support. Faiss can accommodate any matrix library, provided it provides a pointer to the underlying data. For example `std::vector<float>`'s internal pointer is given by the `data()` method.
 
 
-## Building an index and adding the vectors to it 
+## Building an index and adding the vectors to it
 
 Faiss is built around the `Index` object. It encapsulates the set of database vectors, and optionally preprocesses them to make searching efficient. There are many types of indexes, we are going to use the simplest version that just performs brute-force L2 distance search on them: `IndexFlatL2`.
 
-All indexes need to know when they are built which is the dimensionality of the vectors they operate on, `d` in our case. Then, most of the indexes also require a training phase, to analyze the distribution of the vectors. For `IndexFlatL2`, we can skip this operation. 
+All indexes need to know when they are built which is the dimensionality of the vectors they operate on, `d` in our case. Then, most of the indexes also require a training phase, to analyze the distribution of the vectors. For `IndexFlatL2`, we can skip this operation.
 
-When the index is built and trained, two operations can be performed on the index: `add` and `search`. The number of vectors that 
+When the index is built and trained, two operations can be performed on the index: `add` and `search`. The number of vectors that
 
 To add elements to the index, we call `add` on `xb`. We can also display the two state variables of the index: `is_trained`, a boolean that indicates whether training is required and `ntotal`, the number of indexed vectors.
 
 Some indexes can also store integer IDs corresponding to each of the vectors (but not `IndexFlatL2`). If no IDs are provided, `add` just uses the vector ordinal as the id, ie. the first vector gets 0, the second 1, etc.
 
-### In Python 
+### In Python
 
 ```python
-  import faiss                   # make faiss available
-  index = faiss.IndexFlatL2(d)   # build the index
-  print index.is_trained 
-  index.add(xb)                  # add vectors to the index
-  print index.ntotal
+import faiss                   # make faiss available
+index = faiss.IndexFlatL2(d)   # build the index
+print index.is_trained
+index.add(xb)                  # add vectors to the index
+print index.ntotal
 ```
 
 <!--
-### In Lua 
+### In Lua
 
 ```lua
   faiss = require 'faiss'
@@ -104,32 +104,32 @@ Some indexes can also store integer IDs corresponding to each of the vectors (bu
     printf("ntotal = %ld\n", index.ntotal);
 ```
 
-### Results 
+### Results
 
 This should just display true (the index is trained) and 100000 (vectors are stored in the index).
 
-## Searching 
+## Searching
 
-The basic search operation that can be performed on an index is the `k`-nearest-neighbor search, ie. for each query vector, find its `k` nearest neighbors in the database. 
+The basic search operation that can be performed on an index is the `k`-nearest-neighbor search, ie. for each query vector, find its `k` nearest neighbors in the database.
 
-The result of this operation can be conveniently stored in an integer matrix of size `nq`-by-`k`, where row i contains the IDs of the neighbors of query vector i, sorted by increasing distance. In addition to this matrix, the `search` operation returns a `nq`-by-`k` floating-point matrix with the corresponding distances. 
+The result of this operation can be conveniently stored in an integer matrix of size `nq`-by-`k`, where row i contains the IDs of the neighbors of query vector i, sorted by increasing distance. In addition to this matrix, the `search` operation returns a `nq`-by-`k` floating-point matrix with the corresponding distances.
 
 As a sanity check, we can first search a few database vectors, to make sure the nearest neighbor is indeed the vector itself.
 
-### In Python 
+### In Python
 
 ```python
-  k = 4                          # we want to see 4 nearest neighbors
-  D, I = index.search(xb[:5], k) # sanity check
-  print I
-  print D
-  D, I = index.search(xq, k)     # actual search
-  print I[:5]                    # neighbors of the 5 first queries
-  print I[-5:]                   # neighbors of the 5 last queries
+k = 4                          # we want to see 4 nearest neighbors
+D, I = index.search(xb[:5], k) # sanity check
+print I
+print D
+D, I = index.search(xq, k)     # actual search
+print I[:5]                    # neighbors of the 5 first queries
+print I[-5:]                   # neighbors of the 5 last queries
 ```
 
 <!--
-### In Lua 
+### In Lua
 
 ```lua
   k = 4                          -- we want to see 4 nearest neighbors
@@ -168,7 +168,7 @@ As a sanity check, we can first search a few database vectors, to make sure the 
 
 The extract is edited because otherwise the C++ version becomes very verbose, see the full code in the `tutorial/c++` subdirectory of Faiss.
 
-### Results 
+### Results
 
 The output of the sanity check should look like
 
@@ -188,7 +188,7 @@ The output of the sanity check should look like
 
 ie. the nearest neighbor of each query is indeed the index of the vector, and the corresponding distance is 0. And within a row, distances are increasing.<!-- Note that in Lua, indexing starts at 1, so the first column of the matrix will have an added 1. -->
 
-The output of the actual search is similar to  
+The output of the actual search is similar to
 
 ```
 [[ 381  207  210  477]
@@ -209,13 +209,13 @@ Because of the value added to the first component of the vectors, the dataset is
 
 ## This is too slow, how can I make it faster?
 
-Executing the search above takes about 3.3s on a 2016 machine. 
+Executing the search above takes about 3.3s on a 2016 machine.
 
 To speed up the search, it is possible to segment the dataset into pieces. We define Voronoi cells in the d-dimensional space, and each database vector falls in one of the cells. At search time, only the database vectors y contained in the cell the query x falls in and a few neighboring ones are compared against the query vector.
 
-This is done via the `IndexIVFFlat` index. This type of index requires a training stage, that can be performed on any collection of vectors that has the same distribution as the database vectors. In this case we just use the database vectors themselves. 
+This is done via the `IndexIVFFlat` index. This type of index requires a training stage, that can be performed on any collection of vectors that has the same distribution as the database vectors. In this case we just use the database vectors themselves.
 
-The `IndexIVFFlat` also requires another index, the quantizer, that assigns vectors to Voronoi cells. Each cell is defined by a centroid, and finding the Voronoi cell a vector falls in consists in finding the nearest neighbor of the vector in the set of centroids. This is the task of the other index, which is typically an `IndexFlatL2`. 
+The `IndexIVFFlat` also requires another index, the quantizer, that assigns vectors to Voronoi cells. Each cell is defined by a centroid, and finding the Voronoi cell a vector falls in consists in finding the nearest neighbor of the vector in the set of centroids. This is the task of the other index, which is typically an `IndexFlatL2`.
 
 There are two parameters to the search method: `nlist`, the number of cells, and `nprobe`, the number of cells (out of `nlist`) that are visited to perform a search. The search time roughly increases linearly with the number of probes plus some constant due to the quantization.
 
@@ -223,25 +223,25 @@ There are two parameters to the search method: `nlist`, the number of cells, and
 ### In Python
 
 ```python
-  nlist = 100
-  k = 4
-  quantizer = faiss.IndexFlatL2(d)  # the other index
-  index = faiss.IndexIVFFlat(quantizer, d, nlist, faiss.METRIC_L2)
-         # here we specify METRIC_L2, by default it performs inner-product search
-  assert not index.is_trained
-  index.train(xb)
-  assert index.is_trained
-  
-  index.add(xb)                  # add may be a bit slower as well
-  D, I = index.search(xq, k)     # actual search
-  print I[-5:]                   # neighbors of the 5 last queries
-  index.nprobe = 10              # default nprobe is 1, try a few more
-  D, I = index.search(xq, k)     
-  print I[-5:]                   # neighbors of the 5 last queries
+nlist = 100
+k = 4
+quantizer = faiss.IndexFlatL2(d)  # the other index
+index = faiss.IndexIVFFlat(quantizer, d, nlist, faiss.METRIC_L2)
+       # here we specify METRIC_L2, by default it performs inner-product search
+assert not index.is_trained
+index.train(xb)
+assert index.is_trained
+
+index.add(xb)                  # add may be a bit slower as well
+D, I = index.search(xq, k)     # actual search
+print I[-5:]                   # neighbors of the 5 last queries
+index.nprobe = 10              # default nprobe is 1, try a few more
+D, I = index.search(xq, k)
+print I[-5:]                   # neighbors of the 5 last queries
 ```
 
 <!--
-### In Lua 
+### In Lua
 
 ```lua
   nlist = 100
@@ -252,16 +252,16 @@ There are two parameters to the search method: `nlist`, the number of cells, and
   assert(not index.is_trained)
   index:train(xb)
   assert(index.is_trained)
-  
+
   index:add(xb)                  -- add may be a bit slower as well
   D, I = index:search(xq, k)     -- actual search
   print(I:sub(-5, -1))           -- neighbors of the 5 last queries
   index.nprobe = 10              -- default nprobe is 1, try a few more
-  D, I = index:search(xq, k)     
+  D, I = index:search(xq, k)
   print(I:sub(-5, -1))           -- neighbors of the 5 last queries
 ```
 -->
-### In C++ 
+### In C++
 
 ```c++
     int nlist = 100;
@@ -280,13 +280,13 @@ There are two parameters to the search method: `nlist`, the number of cells, and
         printf("I=\n");                    // print neighbors of 5 last queries
         ...
         index.nprobe = 10;                 // default nprobe is 1, try a few more
-        index.search(nq, xq, k, D, I);        
-        printf("I=\n"); 
+        index.search(nq, xq, k, D, I);
+        printf("I=\n");
         ...
     }
 ```
 
-### Results 
+### Results
 
 For nprobe=1, the result looks like
 
@@ -299,7 +299,7 @@ For nprobe=1, the result looks like
 
 ```
 
-The values are similar, but not exactly the same as for the brute-force search (see above). This is because some of the results were not in the exact same Voronoi cell. Therefore, visiting a few more cells may prove useful. 
+The values are similar, but not exactly the same as for the brute-force search (see above). This is because some of the results were not in the exact same Voronoi cell. Therefore, visiting a few more cells may prove useful.
 
 Increasing nprobe to 10 does exactly this:
 
@@ -314,15 +314,15 @@ Increasing nprobe to 10 does exactly this:
 which is the correct result. Note that getting a perfect result in this case is merely an artifact of the data distribution, as it is has a strong component on the x-axis which makes it easier to handle. The nprobe parameter is always a way of adjusting the tradeoff between speed and accuracy of the result. Setting nprobe = nlist gives the same result as the brute-force search (but slower).
 
 
-## This uses too much memory, how can I shrink the storage? 
+## This uses too much memory, how can I shrink the storage?
 
-The indexes we have seen, `IndexFlatL2` and `IndexIVFFlat` both store the full vectors. To scale up to very large datasets, Faiss offers variants that compress the stored vectors with a lossy compression based on product quantizers. 
+The indexes we have seen, `IndexFlatL2` and `IndexIVFFlat` both store the full vectors. To scale up to very large datasets, Faiss offers variants that compress the stored vectors with a lossy compression based on product quantizers.
 
-The vectors are still stored in Voronoi cells, but their size is reduced to a configurable number of bytes m (d must be a multiple of m). 
+The vectors are still stored in Voronoi cells, but their size is reduced to a configurable number of bytes m (d must be a multiple of m).
 
 The compression is based on a [[https://hal.archives-ouvertes.fr/file/index/docid/514462/filename/paper_hal.pdf|product quantizer]], that can be seen as an additional level of quantization, that is applied on sub-vectors of the vectors to encode.
 
-In this case, since the vectors are not stored exactly, the distances that are returned by the search method are also approximations. 
+In this case, since the vectors are not stored exactly, the distances that are returned by the search method are also approximations.
 
 ### In Python
 
@@ -333,18 +333,18 @@ In this case, since the vectors are not stored exactly, the distances that are r
   quantizer = faiss.IndexFlatL2(d)  # this remains the same
   index = faiss.IndexIVFPQ(quantizer, d, nlist, m, 8)
                                     # 8 specifies that each sub-vector is encoded as 8 bits
-  index.train(xb)  
+  index.train(xb)
   index.add(xb)
   D, I = index.search(xb[:5], k) # sanity check
   print I
-  print D 
+  print D
   index.nprobe = 10              # make comparable with experiment above
   D, I = index.search(xq, k)     # search
   print I[-5:]
 ```
 
 <!--
-### In Lua 
+### In Lua
 
 ```lua
   nlist = 100
@@ -353,17 +353,17 @@ In this case, since the vectors are not stored exactly, the distances that are r
   quantizer = faiss.IndexFlatL2(d)  -- this remains the same
   index = faiss.IndexIVFPQ(quantizer, d, nlist, m, 8)
                                     -- 8 specifies that each sub-vector is encoded as 8 bits
-  index:train(xb)  
+  index:train(xb)
   index:add(xb)
   D, I = index:search(xb:sub(1, 5), k) -- sanity check
   print(I)
-  print(D) 
+  print(D)
   index.nprobe = 10              -- make comparable with experiment above
   D, I = index:search(xq, k)     -- search
   print(I:sub(-5, -1))
 ```
 -->
-### In C++ 
+### In C++
 
 ```c++
     int nlist = 100;
@@ -391,9 +391,9 @@ In this case, since the vectors are not stored exactly, the distances that are r
     }
 ```
 
-### Results 
+### Results
 
-The results look like: 
+The results look like:
 
 ```
 [[   0  608  220  228]
@@ -411,9 +411,9 @@ The results look like:
 
 We can observe that the nearest neighbor is found correctly (it is the vector ID itself), but the estimated distance of the vector to itself is not 0, although it is significantly lower than the distance to the other neighbors. This is due to the lossy compression.
 
-Here we compress 64 32-bit floats to 8 bytes, so the compression factor is 32. 
+Here we compress 64 32-bit floats to 8 bytes, so the compression factor is 32.
 
-When searching on real queries, the results look like: 
+When searching on real queries, the results look like:
 
 ```
 [[ 9432  9649  9900 10287]
@@ -423,11 +423,11 @@ When searching on real queries, the results look like:
  [ 9582 10304  9616  9850]]
 ```
 
-They can be compared with the `IVFFlat` results above. For this case, most results are wrong, but they are in the correct area of the space, as shown by the IDs around 10000. The situation is better for real data because: 
+They can be compared with the `IVFFlat` results above. For this case, most results are wrong, but they are in the correct area of the space, as shown by the IDs around 10000. The situation is better for real data because:
 
 - uniform data is very difficult to index because there is no regularity that can be exploited to cluster  or reduce dimensionality
 
-- for natural data, the semantic nearest neighbor is often significantly closer than irrelevant results. 
+- for natural data, the semantic nearest neighbor is often significantly closer than irrelevant results.
 
 ## Further reading
 
