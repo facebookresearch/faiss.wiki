@@ -1,0 +1,78 @@
+A few words on the coding conventions
+
+## Compilation 
+
+A Makefile compiles Faiss and its Python interface. It depends on Makefile variables that set various flags (BLAS library, optimization, etc.), and that are set in makefile.inc. See [INSTALL](../../INSTALL) on how to set the proper flags.
+
+## Dependencies 
+
+The only hard dependency of Faiss is BLAS/Lapack. It was developed with Intel MKL but any implementation that offers the API with fortran calling conventions should work. Many implementations are transitioning from 32- to 64-bit integers, so the type of integer that should be used must be specified at compile time with the `-DFINTEGER=int` or `-DFINTEGER=long` flag.
+
+## C++ coding conventions (for the CPU part)
+
+The CPU part of Faiss is intended to be compilable with a C++03 compiler and easy to wrap in scripting languages. 
+
+### No public/private 
+
+All objects are C++ structs, there is no notion of public/private fields. All fields can be accessed directly. This means there are not safeguards that can be implemented via getters and setters.
+
+### Object ownership 
+
+Most often, Faiss classes are copy-constructable. There are a few exceptions, where an object A maintains a pointer to another object B. In this case, there is a boolean flag `own_fields` in A that indicates whether B should be deleted when A is deleted. The flag is always set to false (not owned) by default. This will result in a memory leak if the reference to the B is lost in the calling code. You can set it to true if you want object A to destroy object B when it is destroyed. 
+
+| Class            | field    
+|------------------|----------
+|IndexIVF          | quantizer 
+|IndexPreTransform | chain 
+|IndexIDMap        | index 
+|IndexRefineFlat   | base_index 
+
+For example, you can construct an IndexIVFPQ in C++ with
+
+```c++
+  faiss::Index *index; 
+  if (...) { // on output of this block, index is the only object that needs to be tracked
+     faiss::IndexFlatL2 * coarseQuantizer = new  faiss::IndexFlatL2(targetDim);
+     // you need to use a pointer here
+     faiss::IndexIVFPQ *index1 = new faiss::IndexIVFPQ(
+          coarseQuantizer, targetDim, numCentroids, numQuantizers, 8);
+     index1->own_fields = true; // coarse quantizer is deallocated by index destructor
+     index1->nprobe = 5; 
+     index = index1;
+  }  
+```
+
+In Python: 
+
+```python
+  def make_index():
+      coarseQuantizer = faiss.IndexFlatL2(targetDim)
+      index = faiss.IndexIVFPQ(
+          coarseQuantizer, targetDim, numCentroids, numQuantizers, 8)
+      # say the coarse quantizer is deallocated by index destructor
+      index.own_fields = True 
+      # tell Python not to try to deallocate the pointer when exiting 
+      # the function
+      coarseQuantizer.this.disown()
+      index.nprobe = 5        
+      return index
+```
+
+There is no shared_ptr implemented, mainly for compatibility with C++03 and because it is hard to make it work with the ref-counts managed by Lua and Python.
+
+### Coding conventions
+
+Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All functions definitions in C++ and Lua have a space before the parenthesis. All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python.
+
+## C++ code wrapping
+
+The C++ code can be called in Lua and Python thanks to SWIG. SWIG parses the Faiss header files and generates classes in Lua/Python for all the C++ classes it finds. 
+
+The SWIG module is called `swigfaiss` in Python, this is the low-lever wrapper (it also contains code for the Lua wrapper, for internal use at Facebook). The `faiss` module is an additional level of wrapping above it that exports all of swigfaiss, chooses between the GPU and CPU-only version of Faiss and adds functions and methods to Faiss classes.
+
+This almost works transparently. The only tricky part is when the C++ classes expect pointers to arrays. SWIG does not automatically handle these. Therefore, the Faiss SWIG wrapper adds the following: 
+
+- a function to extract a SWIG pointer from the data in an array: this is `swig_ptr(numpy.array)`. The functions are type-checked and thy check if the array is compact, but there is no protection against NULL/nil/None and no verification of the array size, so is may cause the usual C/C++ crashes or memory corruptions.
+
+- for the most common functions `Index::train`, `Index::add`, `Index::search`, a specific wrapper was written to accept arrays in the scripting language directly, and verify their sizes.
+
