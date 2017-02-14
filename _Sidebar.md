@@ -13,3 +13,6 @@
 [Composite indexes](Faiss-indexes-(composite))
 
 [Pre- and post-processing](Pre--and-post-processing)
+
+[High-level interface and auto-tuning](High-level-interface-and-auto-tuning)
+
