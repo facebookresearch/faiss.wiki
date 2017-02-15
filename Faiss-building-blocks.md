@@ -53,7 +53,7 @@ mat.train(mt)
 assert mat.is_trained
 tr = mat.apply_py(mt)
 # print this to show that the magnitude of tr's columns is decreasing
-print (tr ** 2):sum(0)
+print (tr ** 2).sum(0)
 ```
 
 Note that in C++, `apply_py` is replaced with `apply` (apply is a reserved word in Python).
