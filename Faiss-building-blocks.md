@@ -22,7 +22,7 @@ The values of the objective function (total square error in case of k-means) alo
 To compute the mapping from a set of vectors `x` to the cluster centroids after kmeans has finished training, use:
 
 ```python
-D, I = kmeans.index:search(x, 1)
+D, I = kmeans.index.search(x, 1)
 ```
 
 This will return the nearest centroid for each line vector in `x` in `I`. `D` contains the squared L2 distances. 
