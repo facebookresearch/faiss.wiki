@@ -16,7 +16,7 @@ It can be useful to perform an `Index` search operation in parallel with some ot
 
 - GPU computations 
 
-This way, the program run in parallel. It is **not useful** to parallelize with other multithreaded computations (eg. other searches), because this will spawn too many threads and degrade overall performance. It is of course possible and useful to run operations in parallel on multiple GPUs.
+This way, the program run in parallel. It is **not useful** to parallelize with other multithreaded computations (eg. other searches), because this will spawn too many threads and degrade overall performance. It is of course possible and useful to run operations in parallel on multiple GPUs, this is how `IndexProxy` and `IndexShards` are implemented.
 
 How to spawn the search thread:
 
