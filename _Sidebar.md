@@ -23,3 +23,8 @@
 [Faiss code structure](Faiss-code-structure)
 
 [Threads and asynchronous calls](Threads-and-asynchronous-calls)
+
+## Typical use cases and benchmarks
+
+[Low level benchmarks](Low-level-benchmarks)
+
