@@ -69,23 +69,19 @@ Cases when a new training is required:
 
 **Is re-training an index supported?**
 
-No it is not. The state transitions for the index are: 
+No it is not. The states for the index are: 
 
-GRAPH:
-A -"train(...)"-> B
-B -"add(...)"-> C
-C -"reset(...)"-> B
-C -"add(...)"-> C
-A "new index"
-B "trained index\nis_trained = true"
-C "index that contains vectors\nntotal > 0"
+1. `is_trained = false, ntotal = 0`, transition to 2 with `train()`
 
+2. `is_trained = true, ntotal = 0`, transition to 3 with `add()`
+
+3. `is_trained = true, ntotal > 0`, transition to 2 with `reset()`
 
 Since a new index is just a bunch of parameters, it is not worthwhile to support "un-training" an index, it is simpler to just construct a new one.
 
 ## Other questions 
 
-**How can diversity be enforced on search results? **
+**How can diversity be enforced on search results?**
 
 Sometimes the results returned by queries on some index may be disappointing: if there are 100 instances of the same vector in the dataset, and a query happens to hit one of the instances, then the 99 other instances will fill the result list. From Faiss' point of view, this is the correct thing to do, because these are indeed the nearest neighbors of the query, but it is not satisfying from an application point of view.
 
