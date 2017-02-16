@@ -21,3 +21,5 @@
 [Faiss on the GPU](Faiss-on-the-GPU)
 
 [Faiss code structure](Faiss-code-structure)
+
+[Threads and asynchronous calls](Threads-and-asynchronous-calls)
