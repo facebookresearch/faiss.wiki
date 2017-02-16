@@ -28,3 +28,5 @@
 
 [Low level benchmarks](Low-level-benchmarks)
 
+[Indexing 1M vectors)[Indexing-1M-vectors]
+
