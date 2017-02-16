@@ -1,0 +1,97 @@
+## Troubleshooting 
+
+**ImportError: No module named swigfaiss**
+
+This means that Faiss was not compiled. 
+
+## Questions on the API 
+
+**Can searches and additions be performed concurrently form several threads?**
+
+Concurrent searches are supported. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, but it is easy to maintain a lock in the calling code. 
+
+
+**Can vectors be removed from the index?**
+
+Indexes that inherit `IndexIVF` support a `remove()` operation. Note however that this is a  O(n) operation. If punctual removals are needed it is probably more efficient to maintain a blacklist of vectors outside the index code. 
+
+
+**Why are searches with a single query vector slow?**
+
+Faiss is optimized for batch search. There are three reasons for that: 
+
+- most indexes rely on a clustering of the data that at query time requires a matrix-vector multiplication (for a single query vector) or matrix-matrix multiplication (for a batch of queries). Matrix-matrix multiplications are often much faster than the corresponding amount of matrix-vector multiplications. 
+
+- search parallelization is over the queries. Doing otherwise would require to maintain several result lists per thread and merging them on output, a source of overhead.
+
+- in a multithreaded environment, several searches can be performed concurrently, to fully occupy the processing cores of the machine.
+
+We understand that this design impacts the latency of the queries. We will consider implementing multithreaded non-batch search if there is sustained demand for it. 
+
+
+**Do I need to keep a reference to the coarse quantizer around for an IndexIVFFlat/IndexIVFPQ/IndexIVFPQR index?**
+
+If you construct the coarse quantizer yourself, the code assumes by default that you will delete it. To transfer ownership to the `IndexIVF`, set `own_fields` to true. 
+
+If you constructed the index with the `index_factory` then all sub-indexes belong to the object returned by the factory, so there is no need to worry about ownership.
+
+
+## Questions about training 
+
+**Can I ignore "WARNING clustering XXX points to YYY centroids"?**
+
+When applying k-means algorithm to cluster n points to k centroids, there are several use cases: 
+
+- n < k: this crashes with an assertion because we cannot do anything meaniningful
+
+- n < min_points_per_centroid * k: this produces the warning above. It means that usually there are too few points to reliably estimate the centroids. This may still be ok if the dataset to index is as small as the training set.
+
+- n < max_points_per_centroid * k: confort zone
+
+- n > max_points_per_centroid * k: there are too many points, making k-means unnecessarily slow. Then the training set is sampled. 
+
+The k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to a `ClusteringParameters` structure that is available as `IndexPQ::pq::cp` and `IndexIVF::cp`.
+
+
+**Can I used an index trained on some kind of data to index some other type of data of the same dimension?**
+
+No.
+
+The objective of the training stage is to exploit the distribution of the data (clusters, sub-spaces) to improve the efficiency of the index. The distribution is estimated on a sample provided at train time, that should be representative of the data that is indexed. This is of course the case when the train set is the same as the added vectors.
+
+When adding data and searching, Faiss checks only whether the dimensionality of the data is correct (and this only in the Python wrappers). If the distribution is incorrect, this will result in degraded performance in terms of accuracy and/or search time. 
+
+Cases when a new training is required: 
+
+- when re-training a CNN that produces descriptors that are indexed
+
+- when the type of media you index becomes statistically different (eg. class1 grows from 1% to 90% of the data)
+
+**Is re-training an index supported?**
+
+No it is not. The state transitions for the index are: 
+
+GRAPH:
+A -"train(...)"-> B
+B -"add(...)"-> C
+C -"reset(...)"-> B
+C -"add(...)"-> C
+A "new index"
+B "trained index\nis_trained = true"
+C "index that contains vectors\nntotal > 0"
+
+
+Since a new index is just a bunch of parameters, it is not worthwhile to support "un-training" an index, it is simpler to just construct a new one.
+
+## Other questions 
+
+**How can diversity be enforced on search results? **
+
+Sometimes the results returned by queries on some index may be disappointing: if there are 100 instances of the same vector in the dataset, and a query happens to hit one of the instances, then the 99 other instances will fill the result list. From Faiss' point of view, this is the correct thing to do, because these are indeed the nearest neighbors of the query, but it is not satisfying from an application point of view.
+
+Possible solutions:
+
+- do not to add multiple instances of the same object to an index, 
+
+- query more results than you need, and post-process the result list to remove duplicates and near duplicates.
+
