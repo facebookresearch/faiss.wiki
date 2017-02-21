@@ -110,6 +110,7 @@ A set of parameters is expressed as a human-readable string ("nprobe=2,ht=52") a
 
 See `faiss/tests/demo_sift1M.cpp` for an example usage of auto-tuning. The output reads like: 
 
+```
   0/500: cno=0 nprobe=1,ht=2 bounds [perf<=1.000 t>=0.000]  perf 0.000 t 0.061
   1/500: cno=779 nprobe=2048,ht=256 bounds [perf<=1.000 t>=0.061]  perf 0.627 t 16.697 *
   ...
@@ -118,6 +119,7 @@ See `faiss/tests/demo_sift1M.cpp` for an example usage of auto-tuning. The outpu
   9/500: cno=555 nprobe=8,ht=94 bounds [perf<=0.017 t>=0.064]  perf 0.000 t 0.092
   10/500: cno=292 nprobe=16,ht=50 bounds [perf<=0.000 t>=0.061] skip
   ...
+```
 
 This means that experiment 8 tests parameter combination 247 which sets nprobe to 128 and the Hamming threshold to 42. Previous experiments show that the performance is below 0.282 and the runtime above 0.064 s. The result performance (1-recall at 1 in this case) is 0.017 obtained in 0.150s. The star at the end of the line indicates that the operating point is optimal.
 
