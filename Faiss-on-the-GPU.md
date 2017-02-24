@@ -10,6 +10,11 @@ The GPU `Index`-es can accommodate both host and device pointers as input to `ad
 
 The GPU `Index`-es should also be usable as drop-in replacements for anything that expects a CPU `Index`; copies are handled as needed. For example, a `GpuIndexFlatL2` can be used in place of an `IndexFlatL2` and will provide significant acceleration. The `GpuIndexIVFFlat` and `GpuIndexIVFPQ` deliberately do not support the full APIs of their CPU counterparts `IndexIVF`, `IndexIVFFlat` and `IndexIVFPQ` (e.g., direct manipulation of the inverted lists), but most features of the base `Index` API are supported, as well as all of the important indexing features.
 
+### Conversions
+
+Converting from/to GPU is enabled with `index_gpu_to_cpu`, `index_cpu_to_gpu` and `index_cpu_to_gpu_multiple`. The two latter ones take an optional `GpuClonerOptions` object, that can be used to adjust the way the GPU stores the objects. The defaults are appropriate for cases where memory is not a constraint. The fields can be adjusted when memory is scarse.
+
+
 ## Implemented indexes 
 
 The index types `IndexFlat`, `IndexIVFFlat` and `IndexIVFPQ` are implemented on the GPU, as `GpuIndexFlat`, `GpuIndexIVFFlat` and `GpuIndexIVFPQ`. In addition to their normal arguments, they take a resource object as input, along with index storage configuration options and float16/float32 configuration parameters. 
@@ -24,9 +29,20 @@ float16 or float32 precision options affect the storage of data in the database 
 
 `k` and `nprobe` must be <= 1024 for all indices.
 
-For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, and 64 bytes. 64 bytes per code requires use of float16 due to shared memory limitations; all others allow float16 or float32.
+For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes. 
 
-GPU memory will often be the limiting factor. Precomputed codes for `GpuIndexIVFPQ` may take up a substantial amount of memory.
+Memory is generally a scarcer resource on GPU, so there are things to take care of when using the GPU indexes: 
+
+- `GpuIndexIVFPQ` with 56 bytes per code or more requires use of float16 due to shared memory limitations;
+
+- precomputed tables for `GpuIndexIVFPQ` may take up a substantial amount of memory. If you see cudaMalloc errors, disable precomputed tables;
+
+- the indices corresponding to inverted file entries can be stored on CPU rather than on GPU, use `indices_options = INDICES_CPU`
+
+- when memory is really tight, geometric reallocation of the inverted lists can overflow the memory. To avoid this (and generally to increase add speed), call `reserveVecs` on a `GpuIndexIVFPQ` or `GpuIndexIVFFlat` if you know how big the index will be.
+
+When converting from a CPU index with `index_cpu_to_gpu`, the default `GpuClonerOptions` object is tuned to maximize speed at the cost of memory usage. 
+
 
 ### in Python 
 
@@ -47,3 +63,4 @@ Multiple device support can be obtained by:
 GPU faiss varies between 3x - 10x faster than the corresponding CPU implementation on a single GPU (see benchmarks and performance information). If multiple GPUs are available in a machine, near linear speedup over a single GPU (6 - 7x with 8 GPUs) can be obtained by using multiple GPUs and distributing queries. 
 
 All indices are mostly GPU global memory bandwidth limited rather than arithmetic throughput limited. As with CPU, performance is best with batch queries rather than query size 1. Performance suffers with larger `k` nearest neighbor selection values, especially above 512 or so.
+
