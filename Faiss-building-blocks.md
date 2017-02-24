@@ -60,7 +60,7 @@ Note that in C++, `apply_py` is replaced with `apply` (apply is a reserved word 
 
 ### PQ encoding / decoding
 
-The `ProductQuantizer` object can be used to encode or decode vectors to codes. In C++ the interface should be straightforward:
+The `ProductQuantizer` object can be used to encode or decode vectors to codes:
 
 ```python
 d = 32  # data dimension
@@ -75,20 +75,17 @@ n = 20000
 x = np.random.rand(n, d).astype('float32')
 
 pq = faiss.ProductQuantizer(d, cs, 8)
-pq.train(nt, faiss.swig_ptr(xt))
+pq.train(xt)
 
 # encode 
-codes = np.zeros((n, cs), dtype='uint8')
-pq.compute_codes(faiss.swig_ptr(x), faiss.swig_ptr(codes), n)
+codes = pq.compute_codes(x)
 
 # decode
-x2 = np.zeros((n, d), dype='float32')
-pq.decode(faiss.swig_ptr(codes), faiss.swig_ptr(x2), n)
+x2 = pq.decode(codes)
 
 # compute reconstruction error
-avg_relative_error = (x2 - x)**2 / torch.norm(x) #### FIXME
+avg_relative_error = ((x - x2)**2).sum() / (x ** 2)
+
 ```
-
-
 
 Note that in this case, the reconstruction error is not very good (around 25% error), because the data is random, so there is no data regularity the PQ can build on.
