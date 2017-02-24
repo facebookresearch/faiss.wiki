@@ -87,5 +87,3 @@ x2 = pq.decode(codes)
 avg_relative_error = ((x - x2)**2).sum() / (x ** 2)
 
 ```
-
-Note that in this case, the reconstruction error is not very good (around 25% error), because the data is random, so there is no data regularity the PQ can build on.
