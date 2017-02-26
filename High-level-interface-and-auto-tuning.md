@@ -16,7 +16,7 @@ The cloning functions are:
 
 - `Index *index_cpu_to_gpu = index_cpu_to_gpu(resource, dev_no, index)`: deep copies an index, and puts the parts that can be GPU-ified on the GPU. For example, for an `IndexPreCompute` that includes an `IndexIVFPQ`, only the `IndexIVFPQ` will be copied to GPU. A 4th argument can be provided to set the copying options (float16 precision and such)
 
-- `Index *index_cpu_to_gpu = index_gpu_to_cpu(index)`: copy in the other direction
+- `Index *index_gpu_to_cpu = index_gpu_to_cpu(index)`: copy in the other direction
 
 - `index_cpu_to_gpu_multiple`: uses an `IndexShards` or `IndexProxy` to copy the index to several GPUs. Note that `IndexShards` currently does not support adding to an index.
 
