@@ -59,7 +59,7 @@ It appears that a 1-thread run is 5x to 12x slower. To submit queries one at a t
 
 NOTE: in this plot we report the speed in QPS (queries per second) and the x-axis is the 10-precision at 10 measure (or intersection measure). This is for easy comparison with [nmslib](https://github.com/searchivarius/nmslib#nmslib-is-generic-yet-fast)
 
-A comparion with the benchmarks above is not accurate because the machines are not the same. 
+A comparison with the benchmarks above is not accurate because the machines are not the same. 
 A direct comparison with nmslib shows that nmslib is faster, but uses significantly more memory. For Faiss, the build time is sub-linear and memory usage is linear.
 
 |                      | search time | 1-R@1    | index size | index build time 
@@ -68,6 +68,8 @@ A direct comparison with nmslib shows that nmslib is faster, but uses significan
 | IVF16384,Flat        |  0.538 s    |  0.8980  | 512 + 8 MB   | 240 s
 | IVF16384,Flat (Titan X)| 0.059 s   |  0.8145  | 512 + 8 MB   | < 10 s
 | Flat (Titan X)       |  0.753 s    |  0.9935  | 512 MB     | 0 s
+
+The two last results are with a GPU (Titan X).
 
 ## Twitter glove 
 
