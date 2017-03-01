@@ -7,6 +7,13 @@ The Bigann dataset is a classical benchmark used in computer vision. It contains
 
 ![](img/sift1b_results.png)
 
+These results were obtained with [bench_polysemous_1bn.py](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_polysemous_1bn.py):
+
+```
+python bench_polysemous_1bn.py SIFT1000M OPQ8_64,IMI2x14,PQ8 autotuneMT
+```
+
+
 ## Deep1B dataset 
 
 Another research dataset that was introduced in [this CVPR'16 paper](http://sites.skoltech.ru/compvision/noimi/). It contains 1Bn 96D descriptors.
