@@ -66,7 +66,7 @@ A direct comparison with nmslib shows that nmslib is faster, but uses significan
 |----------------------|-------------|----------|------------|-----------------
 | nmslib (hnsw)        |  0.081 s    |  0.8195  | 512 + 796 MB | 173 s
 | IVF16384,Flat        |  0.538 s    |  0.8980  | 512 + 8 MB   | 240 s
-| IVF16384,Flat (Titan X)| 0.059 s   |  0.8145  | 512 + 8 MB   | < 10 s
+| IVF16384,Flat (Titan X)| 0.059 s   |  0.8145  | 512 + 8 MB   | 5 s
 | Flat (Titan X)       |  0.753 s    |  0.9935  | 512 MB     | 0 s
 
 The two last results are with a GPU (Titan X).
