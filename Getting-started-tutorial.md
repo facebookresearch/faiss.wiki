@@ -1,4 +1,4 @@
-For the following, we assume Faiss is installed. We provide code examples in C++<!--, Lua --> and Python. The code can be run by copy/pasting it or running it from the `tutorial/` subdirectory of the Faiss distribution.
+For the following, we assume Faiss is installed. We provide code examples in C++<!--, Lua --> and Python. The code can be run by copy/pasting it or running it from the [`tutorial/`](https://github.com/facebookresearch/faiss/tree/master/tutorial) subdirectory of the Faiss distribution.
 
 ## Getting some data
 
@@ -166,7 +166,7 @@ print I[-5:]                   # neighbors of the 5 last queries
     }
 ```
 
-The extract is edited because otherwise the C++ version becomes very verbose, see the full code in the `tutorial/c++` subdirectory of Faiss.
+The extract is edited because otherwise the C++ version becomes very verbose, see the full code in the [`tutorial/cpp`](https://github.com/facebookresearch/faiss/tree/master/tutorial/cpp) subdirectory of Faiss.
 
 ### Results
 
@@ -321,27 +321,27 @@ The indexes we have seen, `IndexFlatL2` and `IndexIVFFlat` both store the full v
 
 The vectors are still stored in Voronoi cells, but their size is reduced to a configurable number of bytes m (d must be a multiple of m).
 
-The compression is based on a [[https://hal.archives-ouvertes.fr/file/index/docid/514462/filename/paper_hal.pdf|product quantizer]], that can be seen as an additional level of quantization, that is applied on sub-vectors of the vectors to encode.
+The compression is based on a [Product Quantizer](https://hal.archives-ouvertes.fr/file/index/docid/514462/filename/paper_hal.pdf), that can be seen as an additional level of quantization, that is applied on sub-vectors of the vectors to encode.
 
 In this case, since the vectors are not stored exactly, the distances that are returned by the search method are also approximations.
 
 ### In Python
 
 ```python
-  nlist = 100
-  m = 8                             # number of bytes per vector
-  k = 4
-  quantizer = faiss.IndexFlatL2(d)  # this remains the same
-  index = faiss.IndexIVFPQ(quantizer, d, nlist, m, 8)
+nlist = 100
+m = 8                             # number of bytes per vector
+k = 4
+quantizer = faiss.IndexFlatL2(d)  # this remains the same
+index = faiss.IndexIVFPQ(quantizer, d, nlist, m, 8)
                                     # 8 specifies that each sub-vector is encoded as 8 bits
-  index.train(xb)
-  index.add(xb)
-  D, I = index.search(xb[:5], k) # sanity check
-  print I
-  print D
-  index.nprobe = 10              # make comparable with experiment above
-  D, I = index.search(xq, k)     # search
-  print I[-5:]
+index.train(xb)
+index.add(xb)
+D, I = index.search(xb[:5], k) # sanity check
+print I
+print D
+index.nprobe = 10              # make comparable with experiment above
+D, I = index.search(xq, k)     # search
+print I[-5:]
 ```
 
 <!--
@@ -372,7 +372,7 @@ In this case, since the vectors are not stored exactly, the distances that are r
     int m = 8;                             // bytes per vector
     faiss::IndexFlatL2 quantizer(d);       // the other index
     faiss::IndexIVFPQ index(&quantizer, d, nlist, m, 8);
-    // here we specify METRIC_L2, by default it performs inner-product search
+
     index.train(nb, xb);
     index.add(nb, xb);
     {       // sanity check
