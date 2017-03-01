@@ -30,6 +30,6 @@
 
 [Indexing 1M vectors](Indexing-1M-vectors)
 
-[Indexing 50M-1G vectors](Indexing-50M-1G-vectors)
+[Indexing 1G vectors](Indexing-1G-vectors)
 
 ## [FAQ](FAQ)
