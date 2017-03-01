@@ -5,7 +5,7 @@ The basic indexes are given hereafter:
 | Method                                     | Class name      | `index_factory` | Main parameters | Bytes/vector | Exhaustive | Comments |
 |--------------------------------------------|-----------------|-----------------|-----------------|--------------|------------|----------|
 | Exact Search for L2                        | `IndexFlatL2`   | `"Flat"`        | `d`             | `4*d`             | yes | brute-force |
-| Exact Search for Inner Product             | `IndexFlatIP`   | -               | `d`        | `4*d`             | yes | also for cosine (normalize vectors beforehand) |
+| Exact Search for Inner Product             | `IndexFlatIP`   | `"Flat"`        | `d`        | `4*d`             | yes | also for cosine (normalize vectors beforehand) |
 | Inverted file with exact post-verification | `IndexIVFFlat`  | `"IVFx,Flat"`   |`quantizer`, `d`, `nlists`, `metric`| `4*d` | no | Take another index to assign vectors to inverted lists |
 | Locality-Sensitive Hashing (binary flat index) | `IndexLSH`  | -               |`d`, `nbits` | `nbits/8` | yes | optimized by using random rotation instead of random projections |
 | Product quantizer (PQ) in flat mode         | `IndexPQ`       | `"PQx"`          |`d`, `M`, `nbits` | `M` (if nbits=8) | yes |
