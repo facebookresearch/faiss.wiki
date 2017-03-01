@@ -65,7 +65,9 @@ A direct comparison with nmslib shows that nmslib is faster, but uses significan
 |                      | search time | 1-R@1    | index size | index build time 
 |----------------------|-------------|----------|------------|-----------------
 | nmslib (hnsw)        |  0.081 s    |  0.8195  | 512 + 796 MB | 173 s
-| PCA64,IVF16384,Flat  |  0.148 s    |  0.8143  | 256 + 4 MB   | 90 s
+| IVF16384,Flat        |  0.538 s    |  0.8980  | 512 + 8 MB   | 240 s
+| IVF16384,Flat (Titan X)| 0.059 s   |  0.8145  | 512 + 8 MB   | < 10 s
+
 
 ## Twitter glove 
 
