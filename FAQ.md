@@ -12,7 +12,7 @@ cd ../python; swig -Doverride= -python -c++ -DGPU_WRAPPER -o ../python/swigfaiss
 make: *** [../python/swigfaiss_gpu_wrap.cxx] error 1
 ```
 
-This is probably because the swig version is too old, and you have probably erased the swig-generated files by doing make clean. You can restore them by
+This is probably because the swig version is too old (swig 2.0 does not parse C++11 `>>`), and you may have erased the swig-generated files by doing `make clean`. You can restore them by
 
 ```sh
 cd ../python
