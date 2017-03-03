@@ -28,6 +28,8 @@
 
 [Threads and asynchronous calls](Threads-and-asynchronous-calls)
 
+[Known issues](Known-issues)
+
 ## Typical use cases and benchmarks
 
 [Low level benchmarks](Low-level-benchmarks)
