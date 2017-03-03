@@ -1,4 +1,4 @@
-Here is an example of k-means on a single GPU, which incidentally shows how the GPU code can be a drop-in replacement for the CPU code:
+Here is a C++ example of k-means on a single GPU, which incidentally shows how the GPU code can be a drop-in replacement for the CPU code:
 
 ```
 
