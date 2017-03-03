@@ -16,9 +16,13 @@
 
 [High-level interface and auto-tuning](High-level-interface-and-auto-tuning)
 
-## Advanced topics
+## GPU Faiss
 
-[Faiss on the GPU](Faiss-on-the-GPU)
+[GPU overview](Faiss-on-the-GPU)
+
+[Sample: GPU k-means](GPU-k-means-example)
+
+## Advanced topics
 
 [Faiss code structure](Faiss-code-structure)
 
