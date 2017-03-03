@@ -29,7 +29,7 @@ float16 or float32 precision options affect the storage of data in the database 
 
 `k` and `nprobe` must be <= 1024 for all indices.
 
-For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes.  float16 IVFPQ mode must be used for code sizes larger than 48, as all of the PQ codes must fit into shared memory (e.g., 96 * 2^8 * sizeof(half) == 49152 bytes).
+For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes.  float16 IVFPQ mode must be used for code sizes larger than 48, as all of the PQ codes must fit into shared memory (e.g., 96 x 2^8 x sizeof(half) is 49152 bytes).
 
 Memory is generally a scarcer resource on GPU, so there are things to take care of when using the GPU indexes: 
 
