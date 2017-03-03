@@ -2,7 +2,7 @@ Some of the most useful indexes are implemented on GPU. The speedup is 3x-10x fo
 
 ## Supported GPUs 
 
-GPU support is via CUDA. The machine should contain at least one CUDA-capable device of minimum compute capability 3.5 (Kepler and up, K40 included). Warp shuffles (CC 3.0+) and read-only texture caching via `ld.nc`/`__ldg` (CC 3.5+) are the more exotic hardware features used, but all Nvidia GPUs in use at Facebook are supported. float16 support requires compiling with CUDA 7.5+, which is likewise satisfied within Facebook.
+GPU support is via CUDA. The machine should contain at least one CUDA-capable device of minimum compute capability 3.5 (Kepler and up, K40 included). Warp shuffles (CC 3.0+) and read-only texture caching via `ld.nc`/`__ldg` (CC 3.5+) are the more exotic hardware features used. float16 support requires compiling with CUDA 7.5+.
 
 ## CPU / GPU interoperability 
 
@@ -12,7 +12,7 @@ The GPU `Index`-es should also be usable as drop-in replacements for anything th
 
 ### Conversions
 
-Converting from/to GPU is enabled with `index_gpu_to_cpu`, `index_cpu_to_gpu` and `index_cpu_to_gpu_multiple`. The two latter ones take an optional `GpuClonerOptions` object, that can be used to adjust the way the GPU stores the objects. The defaults are appropriate for cases where memory is not a constraint. The fields can be adjusted when memory is scarse.
+Converting from/to GPU is enabled with `index_gpu_to_cpu`, `index_cpu_to_gpu` and `index_cpu_to_gpu_multiple`. The two latter ones take an optional `GpuClonerOptions` object, that can be used to adjust the way the GPU stores the objects. The defaults are appropriate for cases where memory is not a constraint. The fields can be adjusted when memory is scarce.
 
 
 ## Implemented indexes 
@@ -21,15 +21,15 @@ The index types `IndexFlat`, `IndexIVFFlat` and `IndexIVFPQ` are implemented on 
 
 The resource object contains needed resources for each GPU in use, including an allocation of temporary scratch space (by default, about 2 GB on a 12 GB GPU), cuBLAS handles and CUDA streams. The temporary scratch space via the `GpuResources` object is important for speed and to avoid unnecessary GPU/GPU and GPU/CPU synchronizations via `cudaFree`. All faiss GPU code strives to be allocation-free on the GPU, assuming temporary state (intermediate results of calculations and the like) can fit into the scratch space. The temporary space reservation can be adjusted to a fraction or absolute amount of GPU memory and even set to 0 bytes, though if too small, you may notice slowdowns due to `cudaMalloc` and `cudaFree`. The high water mark used of the scratch space can be inquired from the resources object, and so can be adjusted to suit actual needs. All GPU work is ordered with respect to the stream specified in the `GpuResources` object, not necessarily the default (aka null) stream. 
 
-There are 4 different user indices storage options available. User indices are integer values associated with vectors in the database; e.g., a fbid or other identifying value that is returned from queries. `INDICES_64_BIT` stores the user-provided indices (for indexed vectors) as a 64 bit signed integer on the GPU itself. `INDICES_32_BIT` stores the indices as 32 bit signed integers on the GPU, for a case where one knows that all indices fit in that range. The end-user API will still upcast the values to `long`. `INDICES_CPU` avoids storing any indices information on the GPU, and instead records it on the CPU. This is useful when GPU space is at a premium, but will involve GPU/CPU copies and lookups. `INDICES_IVF` is useful only for composing a GPU index with other indices that can interpret an inverted file ID and offset.
+There are 4 different user indices storage options available. User indices are integer values associated with vectors in the database. `INDICES_64_BIT` stores the user-provided indices (for indexed vectors) as a 64 bit signed integer on the GPU itself. `INDICES_32_BIT` stores the indices as 32 bit signed integers on the GPU, for a case where one knows that all indices fit in that range. The end-user API will still upcast the values to `long`. `INDICES_CPU` avoids storing any indices information on the GPU, and instead records it on the CPU. This is useful when GPU space is at a premium, but will involve GPU/CPU copies and lookups. `INDICES_IVF` is useful only for composing a GPU index with other indices that can interpret an inverted file ID and offset.
 
-float16 or float32 precision options affect the storage of data in the database (as with `GpuIndexIVFFlat`), or the storage and processing of intermediate data (as with `GpuIndexIVFPQ`). This option is available on all GPUs in use at Facebook, from Kepler (K40) to Maxwell and up. float16 is often much more performant and will reduce GPU memory consumption, at the possible cost of accuracy. Recall@N seems mostly unaffected by float16, but estimated distances are affected. GPU architectures with native float16 (aka CUDA `half`) math support, like Pascal, are taken advantage of to provide additional speed.
+float16 or float32 precision options affect the storage of data in the database (as with `GpuIndexIVFFlat`), or the storage and processing of intermediate data (as with `GpuIndexIVFPQ`). This option is available on all supported GPUs, from Kepler (K40) to Maxwell and up. float16 is often much more performant and will reduce GPU memory consumption, at the possible cost of accuracy. Recall@N seems mostly unaffected by float16, but estimated distances are affected. GPU architectures with native float16 (aka CUDA `half`) math support, like Pascal, are taken advantage of to provide additional speed. The `GpuIndexFlat` in float16 mode on Pascal will use `Hgemm`; `SgemmEx` is used on other hardware.
 
 ### Limitations 
 
 `k` and `nprobe` must be <= 1024 for all indices.
 
-For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes. 
+For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes.  float16 IVFPQ mode must be used for code sizes larger than 48, as all of the PQ codes must fit into shared memory (e.g., 96 * 2^8 * sizeof(half) == 49152 bytes).
 
 Memory is generally a scarcer resource on GPU, so there are things to take care of when using the GPU indexes: 
 
