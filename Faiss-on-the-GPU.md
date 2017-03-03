@@ -29,11 +29,11 @@ float16 or float32 precision options affect the storage of data in the database 
 
 `k` and `nprobe` must be <= 1024 for all indices.
 
-For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes.  float16 IVFPQ mode must be used for code sizes larger than 48, as all of the PQ codes must fit into shared memory (e.g., 96 x 2^8 x sizeof(half) is 49152 bytes).
+For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes.
 
 Memory is generally a scarcer resource on GPU, so there are things to take care of when using the GPU indexes: 
 
-- `GpuIndexIVFPQ` with 56 bytes per code or more requires use of float16 due to shared memory limitations;
+- `GpuIndexIVFPQ` with 56 bytes per code or more requires use of the float16 IVFPQ mode due to shared memory limitations (e.g., 48 x 2^8 x sizeof(float) is 49152 bytes);
 
 - precomputed tables for `GpuIndexIVFPQ` may take up a substantial amount of memory. If you see cudaMalloc errors, disable precomputed tables;
 
@@ -41,8 +41,9 @@ Memory is generally a scarcer resource on GPU, so there are things to take care 
 
 - when memory is really tight, geometric reallocation of the inverted lists can overflow the memory. To avoid this (and generally to increase add speed), call `reserveVecs` on a `GpuIndexIVFPQ` or `GpuIndexIVFFlat` if you know how big the index will be.
 
-When converting from a CPU index with `index_cpu_to_gpu`, the default `GpuClonerOptions` object is tuned to maximize speed at the cost of memory usage. 
+- the `StandardGpuResources` object reserves 18% of GPU memory for temporary calculation space by default. If this is too much, the size can be reduced, at the possible cost of speed.
 
+When converting from a CPU index with `index_cpu_to_gpu`, the default `GpuClonerOptions` object is tuned to maximize speed at the cost of memory usage. 
 
 ### in Python 
 
