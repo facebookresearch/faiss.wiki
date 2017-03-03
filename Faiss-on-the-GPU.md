@@ -48,7 +48,7 @@ When converting from a CPU index with `index_cpu_to_gpu`, the default `GpuCloner
 
 In Python, the GPU classes are available if GPU is compiled in.
 
-See [gpu/test/test_gpu_index.py](../gpu/test/test_gpu_index.py) for a usage example.
+See [benchs/bench_gpu_sift1m.py](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_gpu_sift1m.py) for a usage example.
 
 ## Using multiple GPUs 
 
