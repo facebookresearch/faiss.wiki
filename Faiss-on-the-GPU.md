@@ -1,4 +1,4 @@
-Some of the most useful indexes are implemented on GPU. The speedup is 5x-10x for a single GPU and multiple GPUs are supported with both replication (multiple copies of the database) and sharding (splitting large databases across multiple GPUs).
+Some of the most useful indexes are implemented on GPU.
 
 ## Supported GPUs 
 
