@@ -1,23 +1,3 @@
-## Troubleshooting 
-
-**ImportError: No module named swigfaiss**
-
-This means that Faiss was not compiled. 
-
-**SWIG error**
-
-```sh
-cd ../python; swig -Doverride= -python -c++ -DGPU_WRAPPER -o ../python/swigfaiss_gpu_wrap.cxx ../swigfaiss.swig
-../gpu/StandardGpuResources.h:67: Error: Syntax error in input(3).
-make: *** [../python/swigfaiss_gpu_wrap.cxx] error 1
-```
-
-This is probably because the swig version is too old (swig 2.0 does not parse C++11 `>>`), and you may have erased the swig-generated files by doing `make clean`. You can restore them by
-
-```sh
-cd ../python
-git checkout swigfaiss_gpu_wrap.cxx swigfaiss_gpu.py
-```
 
 ## Questions on the API 
 
