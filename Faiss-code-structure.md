@@ -64,11 +64,13 @@ There is no shared_ptr implemented, mainly for compatibility with C++03 and beca
 
 Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All functions definitions in C++ and Lua have a space before the parenthesis. All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python.
 
-### GPU Faiss coding conventions
+## GPU Faiss coding conventions
 
 GPU Faiss is written using C++11 features. End-user exposed headers (e.g., those objects exported via SWIG) attempt to stick to C++03.
 
 The GPU Faiss index objects inherit from the CPU versions and provide some (but not all) of the same interface. For various reasons, not all of the CPU interface functions could be implemented, but the main ones are implemented. Getters and setters are preferred as there are often state implications on the GPU for changes (and certain errors need to be enforced). As a result, there is some degree of mismatch between GPU and CPU APIs, which we may attempt to clean up in the future.
+
+`.cu` and `.cuh` files potentially contain CUDA and are meant for compilation (and inclusion) by `nvcc`. `.h` and `.cpp` files are meant for compilation by the host compiler.
 
 ## C++ code wrapping
 
