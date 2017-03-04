@@ -38,4 +38,8 @@
 
 [Indexing 1G vectors](Indexing-1G-vectors)
 
-## [FAQ](FAQ)
+## Additional information
+
+[FAQ](FAQ)
+
+[Troubleshooting](Troubleshooting)
