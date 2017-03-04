@@ -1,4 +1,4 @@
-Some of the most useful indexes are implemented on GPU. The speedup is 3x-10x for a single GPU and multiple GPUs are supported with near-linear speedup.
+Some of the most useful indexes are implemented on GPU. The speedup is 5x-10x for a single GPU and multiple GPUs are supported with near-linear speedup.
 
 ## Supported GPUs 
 
@@ -61,7 +61,6 @@ Multiple device support can be obtained by:
 
 ## Performance
 
-GPU faiss varies between 3x - 10x faster than the corresponding CPU implementation on a single GPU (see benchmarks and performance information). If multiple GPUs are available in a machine, near linear speedup over a single GPU (6 - 7x with 8 GPUs) can be obtained by using multiple GPUs and distributing queries. 
+GPU faiss varies between 5x - 10x faster than the corresponding CPU implementation on a single GPU (see benchmarks and performance information). If multiple GPUs are available in a machine, near linear speedup over a single GPU (6 - 7x with 8 GPUs) can be obtained by replicating over multiple GPUs. Sharding instead of replication (i.e., each of N GPUs holds 1/N of the database) results in some speedup, but is more sub-linear.
 
-All indices are mostly GPU global memory bandwidth limited rather than arithmetic throughput limited. As with CPU, performance is best with batch queries rather than query size 1. Performance suffers with larger `k` nearest neighbor selection values, especially above 512 or so.
-
+All indices (except for possibly `GpuIndexFlat*`) are mostly memory bandwidth (global or shared) limited rather than arithmetic throughput limited. As with CPU, performance is best with batch queries rather than query size 1. Performance suffers with larger `k` nearest neighbor selection values, especially above 512 or so.
