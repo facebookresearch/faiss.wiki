@@ -16,7 +16,7 @@ This is probably because the swig version is too old (swig 2.0 does not parse C+
 
 ```sh
 cd ../python
-git checkout swigfaiss_gpu_wrap.cxx swigfaiss_gpu.py
+git checkout swigfaiss_gpu_wrap.cxx swigfaiss_gpu.py swigfaiss_wrap.cxx swigfaiss.py
 ```
 
 ## `NULL/nullptr/0`
