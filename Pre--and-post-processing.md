@@ -13,9 +13,19 @@ At search time, the class will return the stored ids rather than the initial vec
 
 This index encapsulates another index and translates ids when adding and searching. It maintains a table with the mapping.
 
+For example, 
+
+```python
+index = faiss.IndexFlatL2(xb.shape[1]) 
+ids = np.arange(xb.shape[0])
+index.add_with_ids(xb, ids)  # this will crash, because IndexFlatL2 does not support add_with_ids
+index2 = faiss.IndexIDMap(index)
+index2.add_with_ids(xb, ids) # works, the vectors are stored in the underlying index
+```
+
 ### IDs in the `IndexIVF`
 
-The `IndexIVF` always stores vector IDs. Therefore, the `IndexIDMap`'s additional table is a waste of space. The `IndexIVF` offers `add_with_ids` natively. 
+The `IndexIVF` sub-classes always store vector IDs. Therefore, the `IndexIDMap`'s additional table is a waste of space. The `IndexIVF` offers `add_with_ids` natively. 
 
 ## Pre-transforming the data 
 
