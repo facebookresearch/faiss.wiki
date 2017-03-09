@@ -6,7 +6,7 @@ All the functions below produce deep copies, i.e., you don't need to care about 
 
 The I/O functions are:
 
-- `write_index("large.index", index)`: writes the given index to file large.index
+- `write_index(index, "large.index")`: writes the given index to file large.index
 
 - `Index * index = read_index("large.index")`: reads a file
 
