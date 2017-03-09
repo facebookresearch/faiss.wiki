@@ -25,4 +25,16 @@ Then `make py` again.
 
 C++ has changed several times how NULL pointers should be represented. In the C++ source, we use `nullptr`. To compile on C++03 compilers, we define `-Dnullptr=NULL` on the command line. This flag should be removed for newer compilers like GCC 6.3.1
 
-## 
+## GPU Precomputed table error
+
+If you get the following assertion error when constructing an `GpuIndexIVFPQ` with precomputed tables:
+
+```
+Faiss assertion usePrecomputed_ || IVFPQ::isSupportedNoPrecomputedSubDimSize( this->d / subQuantizers_) failed in void faiss::gpu::GpuIndexIVFPQ::assertSettings_() const at GpuIndexIVFPQ.cu:469Aborted (core dumped)
+```
+
+Then make sure that the ratio between the dimension and the PQ size (d/M) is one of the values mentioned in this function:
+ 
+https://rawgit.com/facebookresearch/faiss/master/docs/html/PQScanMultiPassNoPrecomputed_8cu_source.html#l00029
+
+If this is not the case, you can pre-process the input vectors with an OPQ transform. 
