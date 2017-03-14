@@ -86,3 +86,8 @@ Possible solutions:
 
 - query more results than you need, and post-process the result list to remove duplicates and near duplicates.
 
+**Is it possible to dynamically exclude vectors based on some criteria?**
+
+There is no easy way of restricting elements from the search. Faiss mainly relies on scanning strings of codes and computing distances. During the scan, it accesses the corresponding ID only if the code corresponds to a potentially interesting item. Skipping over some of the codes would require to do some ID-dependent operation, which slows the processing down.
+
+The most sensible thing to do is to query Faiss with a larger k than needed and filter out the irrelevant results post-hoc.
