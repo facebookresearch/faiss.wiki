@@ -4,6 +4,8 @@ Some of the most useful indexes are implemented on GPU.
 
 GPU support is via CUDA. The machine should contain at least one CUDA-capable device of minimum compute capability 3.5 (Kepler and up, K40 included). Warp shuffles (CC 3.0+) and read-only texture caching via `ld.nc`/`__ldg` (CC 3.5+) are the more exotic hardware features used. float16 support requires compiling with CUDA 7.5+.
 
+The GPUs K40, Titan X, M40 and P100 were tested extensively. We have had reports that GTX 970 or a GeForce GTX 1080 crash for some operations (issues [#8](https://github.com/facebookresearch/faiss/issues/8) and [#34](https://github.com/facebookresearch/faiss/issues/34)). We would love to hear feedback (positive or negative) on these platforms.
+
 ## CPU / GPU interoperability 
 
 The GPU `Index`-es can accommodate both host and device pointers as input to `add()` and `search()`. If the inputs to `add()` and `search()` are already on the same GPU as the index, then no copies are performed and the execution is fastest. Otherwise, a CPU -> GPU copy (or cross-device if the input is resident on a different GPU than the index) will be performed, with a copy back for any results when done (e.g., for `search()`).
