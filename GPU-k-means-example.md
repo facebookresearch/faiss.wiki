@@ -1,7 +1,6 @@
 Here is a C++ example of k-means on a single GPU, which incidentally shows how the GPU code can be a drop-in replacement for the CPU code:
 
-```
-
+``` c++
 // just generate some random vecs in a hypercube (CPU)
 std::vector<float> makeRandomVecs(size_t numVecs, int dim) {
   std::vector<float> vecs(numVecs * dim);
@@ -66,4 +65,6 @@ Of note, the actual vectors being clustered above are coming from the CPU. They 
 
 Part of the k-means code is shared between GPU and CPU (the `faiss::Clustering` object); in fact, our k-means could be made even faster by moving the CPU components to the GPU, but for very large k-means applications (e.g., the clustering for the DEEP1B k-NN graph), the CPU overhead is a small fraction (<5%) of overall work. In the meantime, `faiss::Clustering` requires CPU input and generates CPU output; unlike `GpuIndexFlatL2`, it cannot accept GPU-resident input. Converting the above to CPU k-means requires changing `GpuIndexFlatL2` to `IndexFlatL2`.
 
-TODO: show multi-GPU clustering
+Multi-GPU clustering is similar, the `GpuIndexFlatL2` must be replaced with an `IndexProxy` of `GpuIndexFlatL2`s. See [benchs/kmeans_mnist.py](https://github.com/facebookresearch/faiss/blob/master/benchs/kmeans_mnist.py) for an example in Python.
+
+TODO: show multi-GPU clustering in C++
