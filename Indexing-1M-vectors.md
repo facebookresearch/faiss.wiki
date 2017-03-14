@@ -57,7 +57,7 @@ Here we also evaluated the performance in relation with threading and batching:
 
 It appears that a 1-thread run is 5x to 12x slower. To submit queries one at a time, threading is not useful.  
 
-NOTE: in this plot we report the speed in QPS (queries per second) and the x-axis is the 10-precision at 10 measure (or intersection measure). This is for easy comparison with [nmslib](https://github.com/searchivarius/nmslib#nmslib-is-generic-yet-fast)
+NOTE: in this plot we report the speed in QPS (queries per second) and the x-axis is the 10-precision at 10 measure (or intersection measure). This is for easy comparison with [nmslib](https://github.com/searchivarius/nmslib#nmslib-is-generic-yet-fast), which is the best [library on this benchmark](https://github.com/erikbern/ann-benchmarks). 
 
 A comparison with the benchmarks above is not accurate because the machines are not the same. 
 A direct comparison with nmslib shows that nmslib is faster, but uses significantly more memory. For Faiss, the build time is sub-linear and memory usage is linear.
