@@ -62,14 +62,16 @@ NOTE: in this plot we report the speed in QPS (queries per second) and the x-axi
 A comparison with the benchmarks above is not accurate because the machines are not the same. 
 A direct comparison with nmslib shows that nmslib is faster, but uses significantly more memory. For Faiss, the build time is sub-linear and memory usage is linear.
 
-|                      | search time | 1-R@1    | index size | index build time 
-|----------------------|-------------|----------|------------|-----------------
+|                      | search time | 1-R@1    | index size   | index build time 
+|----------------------|-------------|----------|--------------|-----------------
 | nmslib (hnsw)        |  0.081 s    |  0.8195  | 512 + 796 MB | 173 s
 | IVF16384,Flat        |  0.538 s    |  0.8980  | 512 + 8 MB   | 240 s
 | IVF16384,Flat (Titan X)| 0.059 s   |  0.8145  | 512 + 8 MB   | 5 s
-| Flat (Titan X)       |  0.753 s    |  0.9935  | 512 MB     | 0 s
+|----------------------|-------------|----------|--------------|
+| Flat / Exact         |  9.100 s    |  1.0000  | 512 MB       | 0 s
+| Flat (Titan X)       |  0.753 s    |  0.9935  | 512 MB       | 0 s
 
-The two last results are with a GPU (Titan X).
+The two last results are with a GPU (Titan X). The Flat indexes are brute force indexes that return exact results (up to ties and floating-point precision issues). 
 
 ## Twitter glove 
 
