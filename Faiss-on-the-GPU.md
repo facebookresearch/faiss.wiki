@@ -43,7 +43,11 @@ Memory is generally a scarcer resource on GPU, so there are things to take care 
 
 - the `StandardGpuResources` object reserves 18% of GPU memory for temporary calculation space by default. If this is too much, the size can be reduced, at the possible cost of speed.
 
+- adding or searching a large number of vectors should be done in batches. This is not done automatically yet. Typical batch sizes are powers of two around 8192, see [this example](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_gpu_1bn.py#L77-L78).
+
 When converting from a CPU index with `index_cpu_to_gpu`, the default `GpuClonerOptions` object is tuned to maximize speed at the cost of memory usage. 
+
+The disk I/O functions do not support GPU, so a GPU index should be converted to CPU with `index_gpu_to_cpu` before storing it.
 
 ### in Python 
 
