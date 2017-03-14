@@ -1,6 +1,6 @@
 This page gives some advice and results on datasets of around 1M vectors. 
 
-## Gidelines
+## Guidelines
 
 When the dataset is around 1m vectors, the exhaustive index becomes too slow, so a good alternative is `IndexIVFFlat`. It still returns exact distances but occasionally misses a neighbor because it is non-exhaustive. 
 
