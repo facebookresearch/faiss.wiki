@@ -1,6 +1,6 @@
 ### Known issues
 
-- The error reporting facility in Faiss is `assert` which is not very friendly. Some errors can be hard to interpret. This might be fixed in the future to expose errors to the user in a more appropriate manner.
+- The error reporting facility in Faiss is `assert` which is not very friendly. We try to report readable messages, please report an issue if the source of the error is not obvious from the assertion message. This might be fixed in the future to expose errors to the user in a more appropriate manner.
 
 - Memory management and ownership of sub-objects is fragile. There is no reference counting, just raw pointer management (thus, in some cases, objects need to be destroyed in the proper order manually). A better ownership model that is SWIG-compatible will be considered.
 
