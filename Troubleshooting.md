@@ -38,3 +38,9 @@ Then make sure that the ratio between the dimension and the PQ size (d/M) is one
 https://rawgit.com/facebookresearch/faiss/master/docs/html/PQScanMultiPassNoPrecomputed_8cu_source.html#l00029
 
 If this is not the case, you can pre-process the input vectors with an OPQ transform. 
+
+## undefined reference to `operator new[]`
+
+Here you have probably erased the Faiss Makefile or forgotten to copy the `makefile.inc` as instructed in the `INSTALL` file. 
+
+What happens is that make is using a C compiler (cc) to compile C++. 
