@@ -1,6 +1,14 @@
 Here is a C++ example of k-means on a single GPU, which incidentally shows how the GPU code can be a drop-in replacement for the CPU code:
 
 ``` c++
+#include <cstdio>
+#include <vector>
+
+#include <faiss/Clustering.h>
+#include <faiss/utils.h>
+#include <faiss/gpu/GpuIndexFlat.h>
+#include <faiss/gpu/StandardGpuResources.h>
+
 // just generate some random vecs in a hypercube (CPU)
 std::vector<float> makeRandomVecs(size_t numVecs, int dim) {
   std::vector<float> vecs(numVecs * dim);
@@ -12,19 +20,19 @@ int main(int argc, char** argv) {
   // Reserves 18% of GPU memory for temporary work by default; the
   // size can be adjusted, or your own implementation of GpuResources
   // can be made to manage memory in a different way.
-  StandardGpuResources res;
+  faiss::gpu::StandardGpuResources res;
 
-  int cudaDevice = 0;
   int dim = 128;
-  bool useFloat16 = false;
   int numberOfEMIterations = 20;
   size_t numberOfClusters = 20000;
   size_t numVecsToCluster = 5000000;
 
   // generate a bunch of random vectors; note that this is on the CPU!
   std::vector<float> vecs = makeRandomVecs(numVecsToCluster, dim);
-
-  faiss::gpu::GpuIndexFlatL2 index(&res, cudaDevice, dim, false);
+  faiss::gpu::GpuIndexFlatConfig config;
+  config.device = 0;            // this is the default
+  config.useFloat16 = false;    // this is the default
+  faiss::gpu::GpuIndexFlatL2 index(&res, dim, config);
 
   faiss::ClusteringParameters cp;
   cp.niter = numberOfEMIterations;
@@ -51,6 +59,7 @@ int main(int argc, char** argv) {
 
   return 0;
 }
+
 ```
 
 On a P100-PCIe GPU, it generates output that looks like this:
