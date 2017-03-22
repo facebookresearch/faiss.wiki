@@ -44,3 +44,7 @@ If this is not the case, you can pre-process the input vectors with an OPQ trans
 Here you have probably erased the Faiss Makefile or forgotten to copy the `makefile.inc` as instructed in the `INSTALL` file. 
 
 What happens is that make is using a C compiler (cc) to compile C++. 
+
+## Slow brute-force search with OpenBLAS
+
+The search performance with OpenBLAS can degrade seriously because of a bad interaction between OpenMP and OpenBLAS threads. To avoid this, `export OMP_WAIT_POLICY=PASSIVE` before running the executable. See issue [#53](https://github.com/facebookresearch/faiss/issues/53)
