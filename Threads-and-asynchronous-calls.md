@@ -16,6 +16,18 @@ For the `add` and `search` functions, threading is over the vectors. This means 
 
 GPU Faiss for a single GPU is not internally multi-CPU threaded.
 
+## A note on performance
+
+Choosing the number of OpenMP threads is not always obvious. There are architectures where setting **fewer** threads than cores results in significantly more efficient execution. For example, on an Intel E5-2680 v2, it is useful to set the number of threads to 20 rather than the default 40.
+
+When using the OpenBLAS BLAS implementation, it is useful to set the thread policy to PASSIVE with 
+
+```
+export OMP_WAIT_POLICY=PASSIVE 
+```
+
+see the discussion on issue [#53](https://github.com/facebookresearch/faiss/issues/53)
+
 ## Asynchronous search 
 
 It can be useful to perform an `Index` search operation in parallel with some other computation including:
