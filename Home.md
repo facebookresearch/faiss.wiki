@@ -10,6 +10,8 @@ Faiss is based on years of research. Most notably it implements:
 
 * The product quantization (PQ) method from [“Product quantization for nearest neighbor search”](http://ieeexplore.ieee.org/abstract/document/5432202/), Jégou & al., PAMI 2011. This can be seen as a lossy compression technique for high-dimensional vectors, that allows relatively accurate reconstructions and distance computations in the compressed domain.
 
+* The three-level quantization (IVFADC-R aka `IndexIVFPQR`) method from ["Searching in one billion vectors: re-rank with source coding"](https://arxiv.org/pdf/1102.3828), Tavenard & al., ICASSP'11. 
+
 * The inverted multi-index from [“The inverted multi-index”](http://ieeexplore.ieee.org/abstract/document/6248038/), Babenko & Lempitsky, CVPR 2012. This method greatly improves the speed of inverted indexing for fast/less accurate operating points.
 
 * The optimized PQ from [“Optimized product quantization”](http://ieeexplore.ieee.org/abstract/document/6678503/), He & al, CVPR 2013. This method can be seen as a linear transformation of the vector space to make it more amenable for indexing with a product quantizer.
