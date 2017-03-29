@@ -1,3 +1,5 @@
+Please consider the following notes on [how to productively report bugs](http://math-atlas.sourceforge.net/faq.html#utone).
+
 ## Python errors
 
 **ImportError: No module named swigfaiss**
