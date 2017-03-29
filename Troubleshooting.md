@@ -1,4 +1,14 @@
-Please consider the following notes on [how to productively report bugs](http://math-atlas.sourceforge.net/faq.html#utone).
+We receive bug reports related to the GPU code that are not actionable because impossible to reproduce. If you start a bug report, please make sure to include (use a [gist](https://gist.github.com/) if it is too bulky): 
+
+- version of OS, type of GPU, nvidia-smi output
+
+- output of ldd on executable or `_swigfaiss_gpu.so` for the Python version
+
+- a gdb stacktrace
+
+- please open a new issue unless you are certain that you have the exact same one as an existing one. This makes it easier for us to triage.
+
+Also, please consider the following notes on [how to productively report bugs](http://math-atlas.sourceforge.net/faq.html#utone).
 
 ## Python errors
 
