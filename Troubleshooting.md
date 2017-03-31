@@ -8,7 +8,7 @@ We receive bug reports related to the GPU code that are not actionable because i
 
 - please open a new issue unless you are certain that you have the exact same one as an existing one. This makes it easier for us to triage.
 
-- I you post code, please make it self-contained and as short as possible
+- if you post code, please make it self-contained and as short as possible
 
 Also, please consider the following notes on [how to productively report bugs](http://math-atlas.sourceforge.net/faq.html#utone).
 
