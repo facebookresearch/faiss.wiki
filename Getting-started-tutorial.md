@@ -67,7 +67,7 @@ Faiss is built around the `Index` object. It encapsulates the set of database ve
 
 All indexes need to know when they are built which is the dimensionality of the vectors they operate on, `d` in our case. Then, most of the indexes also require a training phase, to analyze the distribution of the vectors. For `IndexFlatL2`, we can skip this operation.
 
-When the index is built and trained, two operations can be performed on the index: `add` and `search`. The number of vectors that
+When the index is built and trained, two operations can be performed on the index: `add` and `search`.
 
 To add elements to the index, we call `add` on `xb`. We can also display the two state variables of the index: `is_trained`, a boolean that indicates whether training is required and `ntotal`, the number of indexed vectors.
 
