@@ -83,9 +83,11 @@ By convention, Faiss .h files are referred to as `<faiss/...>`. For example, use
 
 ## C++ code wrapping
 
-The C++ code can be called in Lua and Python thanks to SWIG. SWIG parses the Faiss header files and generates classes in Lua/Python for all the C++ classes it finds. 
+The C++ code can be called in Lua and Python thanks to [SWIG](http://swig.org/exec.html). SWIG parses the Faiss header files and generates classes in Lua/Python for all the C++ classes it finds. 
 
-The SWIG module is called `swigfaiss` in Python, this is the low-lever wrapper (it also contains code for the Lua wrapper, for internal use at Facebook). The `faiss` module is an additional level of wrapping above it that exports all of swigfaiss, chooses between the GPU and CPU-only version of Faiss and adds functions and methods to Faiss classes.
+The SWIG module is called `swigfaiss` in Python, this is the low-lever wrapper (it also contains code for the Lua wrapper, for internal use at Facebook). The functions and class methods can be called transparently from Python. 
+
+The `faiss` module is an additional level of wrapping above `swigfaiss`. It that exports all of swigfaiss, chooses between the GPU and CPU-only version of Faiss and adds functions and methods to Faiss classes.
 
 ### Handling of C++ pointers
 
