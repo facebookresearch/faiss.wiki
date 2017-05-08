@@ -87,9 +87,14 @@ The C++ code can be called in Lua and Python thanks to SWIG. SWIG parses the Fai
 
 The SWIG module is called `swigfaiss` in Python, this is the low-lever wrapper (it also contains code for the Lua wrapper, for internal use at Facebook). The `faiss` module is an additional level of wrapping above it that exports all of swigfaiss, chooses between the GPU and CPU-only version of Faiss and adds functions and methods to Faiss classes.
 
-This almost works transparently. The only tricky part is when the C++ classes expect pointers to arrays. SWIG does not automatically handle these. Therefore, the Faiss SWIG wrapper adds the following: 
+### Handling of C++ pointers
 
-- a function to extract a SWIG pointer from the data in an array: this is `swig_ptr(numpy.array)`. The functions are type-checked and thy check if the array is compact, but there is no protection against NULL/nil/None and no verification of the array size, so is may cause the usual C/C++ crashes or memory corruptions.
+The only tricky part is when the C++ classes expect pointers to arrays. SWIG does not automatically handle these. Therefore, the Faiss SWIG wrapper `faiss.py` adds the following: 
 
-- for the most common functions `Index::train`, `Index::add`, `Index::search`, a specific wrapper was written to accept arrays in the scripting language directly, and verify their sizes.
+- a function to extract a SWIG pointer from the data in an array: this is `swig_ptr(numpy.array)`. The functions are type-checked and they check if the array is compact, but there is no protection against NULL/nil/None and no verification of the array size, so is may cause the usual C/C++ crashes or memory corruptions.
 
+- for the most common functions `Index::train`, `Index::add`, `Index::search`, a specific wrapper was written to accept arrays in the scripting language directly, and verify their sizes. The original function is moved aside (eg. `train` -> `train_c`) and replaced with a wrapper function that does the proper type conversion.
+
+- to convert a `std::vector<float>` to an array, use `vector_float_to_array`, this copies the data to numpy.
+
+- to create a numpy array that references a `float* x` pointer, use `rev_swig_ptr(x, 125)`. The numpy array will be 125 elements long. The data is not copied and size is not checked. To use this with `std::vector<float>`'s use the `.data()` method of the vector to get the pointer to its data.
