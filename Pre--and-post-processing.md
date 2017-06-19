@@ -83,7 +83,7 @@ This can be done with
 
 ```python
   # input is in dimension d, but we want a multiple of M
-  d2 = (d + M - 1) / M * M
+  d2 = (d + M - 1) // M * M
   remapper = faiss.RemapDimensionsTransform (d, d2, true)
   # the index in d2 dimensions  
   index_pq = faiss.IndexPQ(d2, M, 8)  
