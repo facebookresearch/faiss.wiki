@@ -10,7 +10,7 @@ The only hard dependency of Faiss is BLAS/Lapack. It was developed with Intel MK
 
 ## CPU Faiss C++ coding conventions
 
-The CPU part of Faiss is intended to be compilable with a C++03 compiler and easy to wrap in scripting languages. The GPU part of Faiss was written separately and follows different conventions (see below).
+The CPU part of Faiss is intended to be easy to wrap in scripting languages. The GPU part of Faiss was written separately and follows different conventions (see below).
 
 ### No public/private 
 
@@ -58,7 +58,7 @@ In Python:
       return index
 ```
 
-There is no shared_ptr implemented, mainly for compatibility with C++03 and because it is hard to make it work with the ref-counts managed by Lua and Python.
+There is no shared_ptr implemented, mainly because it is hard to make it work with the ref-counts managed by Lua and Python.
 
 ### Coding conventions
 
