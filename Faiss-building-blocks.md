@@ -7,10 +7,10 @@ Faiss provides an efficient k-means implementation. Cluster a set of vectors sto
 ```python
 ncentroids = 1024
 niter = 20
-verbose = true
+verbose = True
 d = x.shape[1]
 kmeans = faiss.Kmeans(d, ncentroids, niter, verbose)
-kmeans.train (x)
+kmeans.train(x)
 ```
 
 The resulting centroids are in `kmeans.centroids`. 
