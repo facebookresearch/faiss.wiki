@@ -4,7 +4,7 @@
 
 [Tutorial](./Getting-started-tutorial)
 
-[Faiss building blocks: clustering, PCA, quantization](./Faiss-building-blocks)
+[Faiss building blocks: clustering, PCA, quantization](./Faiss-building-blocks:-clustering,-PCA,-quantization)
 
 ## Faiss indexes
 
