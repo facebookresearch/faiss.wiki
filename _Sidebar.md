@@ -16,6 +16,8 @@
 
 [High-level interface and auto-tuning](High-level-interface-and-auto-tuning)
 
+[Special operations on indexes](Special-operations-on-indexes)
+
 ## GPU Faiss
 
 [GPU overview](Faiss-on-the-GPU)
