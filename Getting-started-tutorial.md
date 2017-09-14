@@ -430,6 +430,19 @@ They can be compared with the `IVFFlat` results above. For this case, most resul
 
 - for natural data, the semantic nearest neighbor is often significantly closer than irrelevant results.
 
+### Simplifying index construction
+
+Since building indexes can become complicated, there is a factory function that constructs them given a string. The indexes above can be obtained with the following shorthand:
+
+```python
+index = faiss.index_factory(d, "IVF100,PQ4")
+```
+
+```c++
+faiss::Index *index = faiss::index_factory(d, "IVF100,PQ4");
+```
+Replace `PQ4` with `Flat` to get an `IndexFlat`. The factory is particularly useful when preprocessing (PCA) is applied to the input vectors.
+
 ## Further reading
 
 Explore the next sections to get more specific information about the types of indexes, GPU faiss, coding structure, etc.
