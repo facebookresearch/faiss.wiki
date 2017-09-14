@@ -36,4 +36,4 @@ The methods:
 
 - `copy_subset_to` copies a subset of this codes to another index. Example usage: [to build indexes on a GPU and move them to CPU afterwards](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_gpu_1bn.py#L541)
 
-The functions are implemented only for `IndexIVFFlat` and `IndexIVFPQ` because they are mainly interesting for large indexes. 
+The functions are implemented only for `IndexIVF` subclasses because they are mainly interesting for large indexes. 
