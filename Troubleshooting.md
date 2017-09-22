@@ -37,7 +37,7 @@ Then `make py` again.
 
 ## `NULL/nullptr/0`
 
-C++ has changed several times how NULL pointers should be represented. In the C++ source, we use `nullptr`. 
+C++ has changed several times how NULL pointers should be represented. In the C++ source, we use `nullptr`. This is recognized by C++11 compliant compilers. If your flavor of C++ has another idea about this, pass option `-Dnullptr=NULL` to the compiler.
 
 ## GPU Precomputed table error
 
