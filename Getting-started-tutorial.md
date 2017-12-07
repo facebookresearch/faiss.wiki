@@ -441,7 +441,65 @@ index = faiss.index_factory(d, "IVF100,PQ4")
 ```c++
 faiss::Index *index = faiss::index_factory(d, "IVF100,PQ4");
 ```
-Replace `PQ4` with `Flat` to get an `IndexFlat`. The factory is particularly useful when preprocessing (PCA) is applied to the input vectors.
+Replace `PQ4` with `Flat` to get an `IndexFlat`. The factory is particularly useful when preprocessing (PCA) is applied to the input vectors. For example, the factory string to preprocess the vectors before adding is: `"PCA256,IVF100,PQ4"`. 
+
+## Moving to the GPU
+
+GPU indexes are quite similar to CPU indexes. They take normal CPU vectors on input for the usual methods and do not require explicit synchronization. They store the data on GPU and perform add and search computations on GPU.
+
+Some initializations must be performed before an index can be put on GPU. The initialization consists in building a `StandardGpuResources` object that represents temporary memory. Each GPU index uses this object. Several GPU indexes can share the same GPU resources, but in this case they should not perform operations concurrently.
+
+The flat index is changed as follows. 
+
+### In python
+
+```python
+print "number of GPUs:", faiss.get_num_gpus()
+
+index = faiss.IndexFlatL2(d)   # initialize the index
+
+resources = faiss.StandardGpuResources()  
+index = faiss.index_cpu_to_gpu(resources, 0, index) # move the index to GPU 0, using the provided resources
+
+index.add(xb)                  # add vectors to the index
+...
+del index
+del resources
+```
+If GPU support is not compiled in, `get_num_gpus` returns 0. Note that the resources should not be deallocated if an index is still using the object, this will result in a crash.
+
+### In C++ 
+
+
+
+### Results
+
+The result looks like: 
+```
+[[  0 393 363  78]
+ [  1 555 277 364]
+ [  2 304 101  13]
+ [  3 173  18 182]
+ [  4 288 370 531]]
+[[  7.62939453e-06   7.17517853e+00   7.20763206e+00   7.25116730e+00]
+ [ -7.62939453e-06   6.32356644e+00   6.68457603e+00   6.79993629e+00]
+ [  0.00000000e+00   5.79640198e+00   6.39172363e+00   7.28151703e+00]
+ [  7.62939453e-06   7.27790642e+00   7.52798462e+00   7.66284370e+00]
+ [ -3.81469727e-06   6.76380157e+00   7.29510880e+00   7.36881256e+00]]
+```
+this is the same as for the CPU version, but the distances are slightly different due to roundoff errors.
+
+## Using multiple GPUs
+
+Indexes can use multiple GPUs in two modes: 
+
+- replication: the same index is copied to all GPUs. This is useful to speed up batch searches, because the batch is split in sub-batches that are processed in parallel by the GPUs.
+
+- sharding: the dataset is split in parts, searches are performed in each shards and search results are merged. Of course this is more memory efficient.
+
+### In Python
+
+### In C++ 
 
 ## Further reading
 
