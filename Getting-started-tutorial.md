@@ -314,7 +314,6 @@ Increasing nprobe to 10 does exactly this:
 
 which is the correct result. Note that getting a perfect result in this case is merely an artifact of the data distribution, as it is has a strong component on the x-axis which makes it easier to handle. The nprobe parameter is always a way of adjusting the tradeoff between speed and accuracy of the result. Setting nprobe = nlist gives the same result as the brute-force search (but slower).
 
-
 ## This uses too much memory, how can I shrink the storage?
 
 The indexes we have seen, `IndexFlatL2` and `IndexIVFFlat` both store the full vectors. To scale up to very large datasets, Faiss offers variants that compress the stored vectors with a lossy compression based on product quantizers.
@@ -441,17 +440,17 @@ index = faiss.index_factory(d, "IVF100,PQ4")
 ```c++
 faiss::Index *index = faiss::index_factory(d, "IVF100,PQ4");
 ```
-Replace `PQ4` with `Flat` to get an `IndexFlat`. The factory is particularly useful when preprocessing (PCA) is applied to the input vectors. For example, the factory string to preprocess the vectors before adding is: `"PCA256,IVF100,PQ4"`. 
+Replace `PQ4` with `Flat` to get an `IndexFlat`. The factory is particularly useful when preprocessing (PCA) is applied to the input vectors. For example, the factory string to preprocess reduce the vectors to 23D by PCA projection is: `"PCA32,IVF100,Flat"`. 
 
 ## Moving to the GPU
 
-GPU indexes are quite similar to CPU indexes. They take normal CPU vectors on input for the usual methods and do not require explicit synchronization. They store the data on GPU and perform add and search computations on GPU.
+GPU indexes are apparently similar to CPU indexes. They take normal CPU vectors on input for the usual methods and do not require explicit synchronization. They store the data on GPU and perform add and search computations on GPU. 
 
 Some initializations must be performed before an index can be put on GPU. The initialization consists in building a `StandardGpuResources` object that represents temporary memory. Each GPU index uses this object. Several GPU indexes can share the same GPU resources, but in this case they should not perform operations concurrently.
 
-The flat index is changed as follows. 
+The flat index is changed as follows. Of course, Faiss should be compiled with GPU support.
 
-### In python
+### In Python
 
 ```python
 print "number of GPUs:", faiss.get_num_gpus()
@@ -466,7 +465,13 @@ index.add(xb)                  # add vectors to the index
 del index
 del resources
 ```
-If GPU support is not compiled in, `get_num_gpus` returns 0. Note that the resources should not be deallocated if an index is still using the object, this will result in a crash.
+A few remarks: 
+
+- if GPU support is not compiled in (or if there are not NVIDIA GPUs in the machine), `get_num_gpus` returns 0. 
+
+- the resources should not be deallocated if an index is still using the object, this will result in a crash.
+
+- in the example above, the CPU index is replaced with the GPU index when `index_cpu_to_gpu` returns. This is ok, no reference to the source index is kept.
 
 ### In C++ 
 
@@ -476,28 +481,34 @@ If GPU support is not compiled in, `get_num_gpus` returns 0. Note that the resou
 
 The result looks like: 
 ```
-[[  0 393 363  78]
- [  1 555 277 364]
- [  2 304 101  13]
- [  3 173  18 182]
- [  4 288 370 531]]
-[[  7.62939453e-06   7.17517853e+00   7.20763206e+00   7.25116730e+00]
- [ -7.62939453e-06   6.32356644e+00   6.68457603e+00   6.79993629e+00]
- [  0.00000000e+00   5.79640198e+00   6.39172363e+00   7.28151703e+00]
- [  7.62939453e-06   7.27790642e+00   7.52798462e+00   7.66284370e+00]
- [ -3.81469727e-06   6.76380157e+00   7.29510880e+00   7.36881256e+00]]
+[[ 381  207  210  477]
+ [ 526  911  142   72]
+ [ 838  527 1290  425]
+ [ 196  184  164  359]
+ [ 526  377  120  425]]
+[[ 9900 10500  9309  9831]
+ [11055 10895 10812 11321]
+ [11353 11103 10164  9787]
+ [10571 10664 10632  9638]
+ [ 9628  9554 10036  9582]]
 ```
-this is the same as for the CPU version, but the distances are slightly different due to roundoff errors.
+this is the same result as for the CPU version. Note that there are sometimes slight differences due to roundoff errors.
 
 ## Using multiple GPUs
 
 Indexes can use multiple GPUs in two modes: 
 
-- replication: the same index is copied to all GPUs. This is useful to speed up batch searches, because the batch is split in sub-batches that are processed in parallel by the GPUs.
+- replication: the same index is copied to all GPUs. This is useful to speed up batch searches, because the batch for query vectors is split in sub-batches that are processed in parallel by the GPUs.
 
-- sharding: the dataset is split in parts, searches are performed in each shards and search results are merged. Of course this is more memory efficient.
+- sharding: the dataset is split in parts, searches are performed in each shards and search results are merged. This is more memory efficient, but it does not reduce the search time.
+
+Both types of multiple GPU are implemented via meta-indexes ([`IndexProxy`](https://rawgit.com/facebookresearch/faiss/master/docs/html/classfaiss_1_1gpu_1_1IndexProxy.html) and [`IndexShards`](https://rawgit.com/facebookresearch/faiss/master/docs/html/structfaiss_1_1IndexShards.html)) that dispatch and collect the calls to the actual GPU indexes. 
+
+Managing these indexes is tedious, so there is a function that constructs them for you.
 
 ### In Python
+
+
 
 ### In C++ 
 
