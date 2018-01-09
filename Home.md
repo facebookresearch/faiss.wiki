@@ -20,6 +20,7 @@ Faiss is based on years of research. Most notably it implements:
 
 * The GPU implementation and fast k-selection is described in [“Billion-scale similarity search with GPUs”](https://arxiv.org/abs/1702.08734), Johnson & al, ArXiv 1702.08734, 2017 
 
+* The HNSW indexing method from ["Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs"] (https://arxiv.org/abs/1603.09320), Malkov & al., ArXiv 1603.09320, 2016
 
 # This wiki
 
