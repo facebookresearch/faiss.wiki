@@ -87,3 +87,73 @@ We use data sampled uniformly on a unit sphere in 128D. This is the hardest data
 ![](img/rand.png)
 
 The measured performance is recall @ 100, otherwise it would be too low. Here, for most operating points, doing a brute-force computation is the best we can do.
+
+
+# HNSW benchmarks
+
+There are several uses of HNSW as an indexing method in FAISS:
+
+- the normal HNSW that operates on full vectors
+
+- operate on quantized vectors (SQ)
+
+- as a quantizer for an IVF
+
+- as an assignment index for kmeans 
+
+The various use cases are evaluated with `benchs/bench_hnsw.py` on SIFT1M. The output looks like (P58862406):
+
+```
+  testing HNSW Flat
+  efSearch 16        0.011 ms per query, R@1 0.8740
+  efSearch 32        0.020 ms per query, R@1 0.9492
+  efSearch 64        0.033 ms per query, R@1 0.9779
+  efSearch 128       0.059 ms per query, R@1 0.9887
+  efSearch 256       0.104 ms per query, R@1 0.9920
+
+  testing HNSW with a scalar quantizer
+  efSearch 16        0.005 ms per query, R@1 0.7281
+  efSearch 32        0.008 ms per query, R@1 0.8506
+  efSearch 64        0.011 ms per query, R@1 0.9242
+  efSearch 128       0.020 ms per query, R@1 0.9566
+  efSearch 256       0.039 ms per query, R@1 0.9716
+
+  testing IVF Flat (baseline)
+  nprobe 1           0.076 ms per query, R@1 0.4085
+  nprobe 4           0.067 ms per query, R@1 0.6331
+  nprobe 16          0.078 ms per query, R@1 0.8263
+  nprobe 64          0.141 ms per query, R@1 0.9470
+  nprobe 256         0.344 ms per query, R@1 0.9861
+
+  testing IVF Flat with HNSW quantizer
+  nprobe 1           0.007 ms per query, R@1 0.4058
+  nprobe 4           0.010 ms per query, R@1 0.6305
+  nprobe 16          0.021 ms per query, R@1 0.8247
+  nprobe 64          0.063 ms per query, R@1 0.9462
+  nprobe 256         0.220 ms per query, R@1 0.9842
+```
+
+The comparisons show: 
+
+- HNSW obtains much better speed / precision operating points than IVFFlat (eg. 20 ms vs. 140 ms to get > 0.9 recall at 1), at a higher memory cost
+
+- HNSW with a scalar quantizer is better than the classical HNSW (note that that SIFT1M is originally encoded in bytes)
+
+- using HNSW as a quantizer on top of a memory-efficient IVF improves the search speed (the performance is similar to an IMI quantizer, but clusters are more balanced)
+
+Tests on kmeans clustering:
+
+```
+  performing kmeans on the sift1M vectors (baseline)
+  Clustering 1000000 points in 128D to 16384 clusters, redo 1 times, 10 iterations
+    Preprocessing in 0.17 s
+    Iteration 9 (612.53 s, search 612.18 s): objective=3.85228e+10 imbalance=1.235 nsplit=0
+
+  performing kmeans on the sift1M using HNSW assignment
+  Clustering 1000000 points in 128D to 16384 clusters, redo 1 times, 10 iterations
+    Preprocessing in 0.17 s
+    Iteration 9 (74.63 s, search 73.46 s): objective=3.85232e+10 imbalance=1.234 nsplit=0
+```
+
+ie. the clustering is 8.2x times faster than with an exhaustive assignment, without impacting the objective value or increasing the number of empty clusters (nsplit) or imbalance factor, both are signs of unhealthy clusters.
+
