@@ -6,6 +6,8 @@
 
 [Faiss building blocks: clustering, PCA, quantization](./Faiss-building-blocks:-clustering,-PCA,-quantization)
 
+[Guidelines to choose an index](./Guidelines-to-choose-an-index)
+
 ## Faiss indexes
 
 [Basic indexes](Faiss-indexes)
