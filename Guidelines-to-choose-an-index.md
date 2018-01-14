@@ -12,7 +12,7 @@ The only index that can guarantee exact results is the IndexFlatL2. It provides 
 
 # Is memory a concern? 
 
-Keep in mind that all Faiss indexes are stored in RAM. 
+Keep in mind that all Faiss indexes are stored in RAM. The following considers that if exact results are not required, RAM is the limiting factor, and that within memory constraints we optimize the precision-speed tradeoff.
 
 ## If not: `"HNSWx"` 
 
