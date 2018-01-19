@@ -59,6 +59,53 @@ Here you have probably erased the Faiss Makefile or forgotten to copy the `makef
 
 What happens is that make is using a C compiler (cc) to compile C++. 
 
+## Compile command without options 
+
+If you see
+
+```
+make
+g++ -o tests/test_blas tests/test_blas.cpp
+```
+Then something happened with the `Makefile`. You may have overwritten it with `makefile.inc` for example.
+
 ## Slow brute-force search with OpenBLAS
 
 The search performance with OpenBLAS can degrade seriously because of a bad interaction between OpenMP and OpenBLAS threads. To avoid this, `export OMP_WAIT_POLICY=PASSIVE` before running the executable. See issue [#53](https://github.com/facebookresearch/faiss/issues/53)
+
+## Crashes in pure Python code 
+
+If you build nested indexes, you have to keep track of the references, Python will not do it for you.
+
+For example, the following will crash:
+
+```python
+index = faiss.IndexIDMap(faiss.IndexFlatL2(10))    # CRASH!
+```
+because the Python garbage collector does not realize that the IDMap has a pointer to FlatL2, so it will collect it. 
+Correct version:
+
+```python
+index_sub = faiss.IndexFlatL2(10)
+index = faiss.IndexIDMap(index_sub)
+```
+
+However even this version will crash if used like:
+```python
+def make_index(): 
+  index_sub = faiss.IndexFlatL2(10)
+  index = faiss.IndexIDMap(index_sub)
+  return index    # CRASH!
+```
+On output of `make_index`, the index will be deallocated as well.
+To avoid this:
+```python
+def make_index(): 
+  index_sub = faiss.IndexFlatL2(10)
+  index = faiss.IndexIDMap(index_sub)
+  index.dont_dealloc_me = index_sub
+  return index
+```
+
+
+
