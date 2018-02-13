@@ -62,11 +62,11 @@ There is no shared_ptr implemented, mainly because it is hard to make it work wi
 
 ### Coding conventions
 
-Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All functions definitions in C++ and Lua have a space before the parenthesis. All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python.
+Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All functions definitions and calls in C++ have a space before the parenthesis. All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python.
 
 ## GPU Faiss coding conventions
 
-GPU Faiss is written using C++11 features. End-user exposed headers (e.g., those objects exported via SWIG) attempt to stick to C++03.
+GPU Faiss is written using C++11 features. End-user exposed headers (e.g., those objects exported via SWIG) attempt to stick to C++03 without templates.
 
 The GPU Faiss index objects inherit from the CPU versions and provide some (but not all) of the same interface. For various reasons, not all of the CPU interface functions could be implemented, but the main ones are implemented. Getters and setters are preferred as there are often state implications on the GPU for changes (and certain errors need to be enforced). As a result, there is some degree of mismatch between GPU and CPU APIs, which we may attempt to clean up in the future.
 
@@ -97,6 +97,6 @@ The only tricky part is when the C++ classes expect pointers to arrays. SWIG doe
 
 - for the most common functions `Index::train`, `Index::add`, `Index::search`, a specific wrapper was written to accept arrays in the scripting language directly, and verify their sizes. The original function is moved aside (eg. `train` -> `train_c`) and replaced with a wrapper function that does the proper type conversion.
 
-- to convert a `std::vector<float>` to an array, use `vector_float_to_array`, this copies the data to numpy.
+- to convert a `std::vector<>`  to an array, use `vector_to_array`, this copies the data to numpy.
 
 - to create a numpy array that references a `float* x` pointer, use `rev_swig_ptr(x, 125)`. The numpy array will be 125 elements long. The data is not copied and size is not checked. To use this with `std::vector<float>`'s use the `.data()` method of the vector to get the pointer to its data.
