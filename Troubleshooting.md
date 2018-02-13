@@ -106,6 +106,17 @@ def make_index():
   index.dont_dealloc_me = index_sub
   return index
 ```
+this just adds a dynamic field to the index object, so that the refcount does not drop to 0 when returning from the function.
 
+For completeness, this can also be done at the SWIG level with:
+```python
+def make_index(): 
+  index_sub = faiss.IndexFlatL2(10)
+  index = faiss.IndexIDMap(index_sub)
+  index_sub.this.disown()
+  index.own_fields = True
+  return index
+```
+This also applies to `IndexIVF` objects with a quantizer, to `IndexPreTransform`, etc.
 
-
+We are thinking about how to make this more transparent.
