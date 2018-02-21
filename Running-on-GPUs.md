@@ -80,6 +80,10 @@ print(I[-5:])                  # neighbors of the 5 last queries
     }
 ```
 
+### Results
+
+The results are the same as for the CPU version. Note also that the 
+performance increase will not be noticeable on a small dataset.
 
 
 ## Using multiple GPUs
