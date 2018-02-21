@@ -1,12 +1,16 @@
 [Home](./)
 
-## Basics
+## Tutorial
 
 [Getting started](./Getting-started)
 
 [Faster search](./Faster-search)
 
 [Lower memory footprint](./Lower-memory-footprint)
+
+[Running on GPUs](./Running-on-GPUs)
+
+## Basics
 
 [Faiss building blocks: clustering, PCA, quantization](./Faiss-building-blocks:-clustering,-PCA,-quantization)
 
