@@ -1,17 +1,27 @@
-Faiss can leverage your nvidia GPUs.
+Faiss can leverage your nvidia GPUs almost seamlessly.
 
 ### In Python
 
+First, declare a GPU resource:
 ```python
 print("number of GPUs:", faiss.get_num_gpus())
 
 res = faiss.StandardGpuResources()  # use a single GPU
+```
 
+Then build a (CPU) index the usual way:
+```python
 index_flat = faiss.IndexFlatL2(d)   # build a flat (CPU) index
+```
 
+Finally, build a GPU index from the GPU resource and the CPU index:
+```python
 # make it a GPU index
 gpu_index_flat = faiss.index_cpu_to_gpu(res, 0, index_flat)
+```
 
+The obtained GPU index can be used the same way as a CPU index:
+```
 gpu_index_flat.add(xb)         # add vectors to the index
 print(gpu_index_flat.ntotal)
 
@@ -23,13 +33,20 @@ print(I[-5:])                  # neighbors of the 5 last queries
 
 ### In C++
 
+First, declare a GPU resource:
 ```C++
     printf("number of GPUs: %d\n", faiss::gpu::getNumDevices());
 
     faiss::gpu::StandardGpuResources res; // use a single GPU
+```
 
+Then, build a GPU index from the GPU resource:
+```C++
     faiss::gpu::GpuIndexFlatL2 index_flat(&res, d); // build a flat GPU index
+```
 
+The obtained GPU index can be used the same way as a CPU index:
+```C++
     printf("is_trained = %s\n", index_flat.is_trained ? "true" : "false");
     index_flat.add(nb, xb);  // add vectors to the index
     printf("ntotal = %ld\n", index_flat.ntotal);
@@ -70,15 +87,17 @@ ngpus = faiss.get_num_gpus()
 
 print("number of GPUs:", ngpus)
 
-index = faiss.index_cpu_to_all_gpus( # build the index
-    faiss.IndexFlatL2(d)
+cpu_index = faiss.IndexFlatL2(d)
+
+gpu_index = faiss.index_cpu_to_all_gpus(  # build the index
+    cpu_index
 )
 
-index.add(xb)                  # add vectors to the index
-print(index.ntotal)
+gpu_index.add(xb)              # add vectors to the index
+print(gpu_index.ntotal)
 
 k = 4                          # we want to see 4 nearest neighbors
-D, I = index.search(xq, k)     # actual search
+D, I = gpu_index.search(xq, k) # actual search
 print(I[:5])                   # neighbors of the 5 first queries
 print(I[-5:])                  # neighbors of the 5 last queries
 ```
