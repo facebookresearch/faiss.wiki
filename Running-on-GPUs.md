@@ -88,6 +88,12 @@ performance increase will not be noticeable on a small dataset.
 
 ## Using multiple GPUs
 
+Making use of multiple GPUs is mainly a matter of declaring several
+GPU resources. In python, this can be done implicitly using the 
+`index_cpu_to_all_gpus` helper.
+
+Examples:
+
 ### In Python
 
 ```python
