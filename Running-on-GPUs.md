@@ -4,8 +4,6 @@ Faiss can leverage your nvidia GPUs almost seamlessly.
 
 First, declare a GPU resource:
 ```python
-print("number of GPUs:", faiss.get_num_gpus())
-
 res = faiss.StandardGpuResources()  # use a single GPU
 ```
 
@@ -35,8 +33,6 @@ print(I[-5:])                  # neighbors of the 5 last queries
 
 First, declare a GPU resource:
 ```C++
-    printf("number of GPUs: %d\n", faiss::gpu::getNumDevices());
-
     faiss::gpu::StandardGpuResources res; // use a single GPU
 ```
 
