@@ -1,25 +1,43 @@
 Faiss can leverage your nvidia GPUs almost seamlessly.
 
+First, declare a GPU resource, which encapsulates a chunk of the GPU memory:
+
 ### In Python
 
-First, declare a GPU resource:
 ```python
 res = faiss.StandardGpuResources()  # use a single GPU
 ```
 
-Then build a (CPU) index the usual way:
-```python
-index_flat = faiss.IndexFlatL2(d)   # build a flat (CPU) index
+### In C++
+
+```C++
+faiss::gpu::StandardGpuResources res;  // use a single GPU
 ```
 
-Finally, build a GPU index from the GPU resource and the CPU index:
+Then build a GPU index using the GPU resource:
+
+### In Python
+
 ```python
-# make it a GPU index
+# build a flat (CPU) index
+index_flat = faiss.IndexFlatL2(d)
+# make it into a gpu index
 gpu_index_flat = faiss.index_cpu_to_gpu(res, 0, index_flat)
 ```
 
-The obtained GPU index can be used the same way as a CPU index:
+### In C++
+
+```C++
+faiss::gpu::GpuIndexFlatL2 gpu_index_flat(&res, d);
 ```
+
+Note: a single GPU resource object can be used by multiple indices, 
+as long as they are not issuing concurrent queries.
+
+The obtained GPU index can be used the exact same way as a CPU index:
+
+### In Python
+```python
 gpu_index_flat.add(xb)         # add vectors to the index
 print(gpu_index_flat.ntotal)
 
@@ -31,28 +49,16 @@ print(I[-5:])                  # neighbors of the 5 last queries
 
 ### In C++
 
-First, declare a GPU resource:
 ```C++
-    faiss::gpu::StandardGpuResources res; // use a single GPU
-```
-
-Then, build a GPU index from the GPU resource:
-```C++
-    faiss::gpu::GpuIndexFlatL2 index_flat(&res, d); // build a flat GPU index
-```
-
-The obtained GPU index can be used the same way as a CPU index:
-```C++
-    printf("is_trained = %s\n", index_flat.is_trained ? "true" : "false");
-    index_flat.add(nb, xb);  // add vectors to the index
-    printf("ntotal = %ld\n", index_flat.ntotal);
+    gpu_index_flat.add(nb, xb);  // add vectors to the index
+    printf("ntotal = %ld\n", gpu_index_flat.ntotal);
 
     int k = 4;
     {       // search xq
         long *I = new long[k * nq];
         float *D = new float[k * nq];
 
-        index_flat.search(nq, xq, k, D, I);
+        gpu_index_flat.search(nq, xq, k, D, I);
 
         // print results
         printf("I (5 first results)=\n");
@@ -73,6 +79,8 @@ The obtained GPU index can be used the same way as a CPU index:
         delete [] D;
     }
 ```
+
+
 
 ## Using multiple GPUs
 
