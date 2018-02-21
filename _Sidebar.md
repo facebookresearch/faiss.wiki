@@ -2,7 +2,11 @@
 
 ## Basics
 
-[Tutorial](./Getting-started-tutorial)
+[Getting started](./Getting-started)
+
+[Faster search](./Faster-search)
+
+[Lower memory footprint](./Lower-memory-footprint)
 
 [Faiss building blocks: clustering, PCA, quantization](./Faiss-building-blocks:-clustering,-PCA,-quantization)
 
