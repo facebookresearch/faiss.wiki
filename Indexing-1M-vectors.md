@@ -101,7 +101,7 @@ There are several uses of HNSW as an indexing method in FAISS:
 
 - as an assignment index for kmeans 
 
-The various use cases are evaluated with `benchs/bench_hnsw.py` on SIFT1M. The output looks like:
+The various use cases are evaluated with [`benchs/bench_hnsw.py`](../../blob/master/benchs/bench_hnsw.py) on SIFT1M. The output looks like:
 
 ```
   testing HNSW Flat
