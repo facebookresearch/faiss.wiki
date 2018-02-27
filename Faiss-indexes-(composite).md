@@ -43,7 +43,7 @@ For an `IndexIVFPQ`:
 ```python
 index = faiss.IndexIVFPQ (coarse_quantizer, d, 16, 8)
 # before training
-index.polysemous_ordering = true
+index. do_polysemous_training = true
 index.train (...)
 
 # before searching
