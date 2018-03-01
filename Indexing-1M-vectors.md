@@ -101,7 +101,7 @@ There are several uses of HNSW as an indexing method in FAISS:
 
 - as an assignment index for kmeans 
 
-The various use cases are evaluated with [`benchs/bench_hnsw.py`](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_hnsw.py) on SIFT1M. The output looks like:
+The various use cases are evaluated with [`benchs/bench_hnsw.py`](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_hnsw.py) on SIFT1M. The output looks like (with 20 threads):
 
 ```
   testing HNSW Flat
@@ -135,7 +135,7 @@ The various use cases are evaluated with [`benchs/bench_hnsw.py`](https://github
 
 The comparisons show: 
 
-- HNSW obtains much better speed / precision operating points than IVFFlat (eg. 20 ms vs. 140 ms to get > 0.9 recall at 1), at a higher memory cost
+- HNSW obtains much better speed / precision operating points than IVFFlat (eg. 0.020 ms vs. 0.140 ms to get > 0.9 recall at 1), at a higher memory cost
 
 - HNSW with a scalar quantizer is better than the classical HNSW (note that that SIFT1M is originally encoded in bytes)
 
