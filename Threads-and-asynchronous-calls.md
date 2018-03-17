@@ -21,9 +21,9 @@ GPU Faiss for a single GPU is not internally multi-CPU threaded.
 
 The best performance in terms of QPS is obtained when queries are submitted by batches.
 
-If queries are submitted one by one, then it is executed in a single thread (this is currently the case for all indexes, it may change in the future). So it is also relatively efficient to have multiple threads call `search` for singleton queries. 
+If queries are submitted one by one, then they are executed in the calling thread (this is currently the case for all indexes, it may change in the future). So it is also relatively efficient to have multiple threads call `search` for singleton queries. 
 
-However it si very inefficient to call `search` from multiple threads, this will spawn more threads than cores. 
+However it si very inefficient to call batches of queries from multiple threads, this will spawn more threads than cores. 
 
 ## Performance of internal threading (OpenML)
 
