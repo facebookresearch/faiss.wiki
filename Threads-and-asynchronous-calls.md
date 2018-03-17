@@ -2,11 +2,12 @@ About threading in Faiss.
 
 ## Thread safety
 
-Faiss CPU and GPU indices are not thread-safe with respect to multiple user calling threads. Any multithreaded use of a single Faiss index needs to implement mutual exclusion.
+Faiss CPU indices are thread-safe for concurrent searches, and other operations that do not change the index.
+A multithreaded use of functions that change the index needs to implement mutual exclusion.
 
-Different CPU Faiss indices with different data can be safely used from different threads, but this is not a good idea (see below). Multi-GPU Faiss does internally run different GPU indices from different threads.
-
+Fais GPU indices are not thread-safe, even for read only functions. This is because 
 `StandardGpuResources` for GPU Faiss is not thread-safe. A single `StandardGpuResources` object must be created for each thread that is actively running a GPU Faiss index. Multiple GPU indices managed by a single CPU thread and share the same `StandardGpuResources` (and indeed should, as they can use the same temporary regions of GPU memory). A single `GpuResources` object can support multiple devices, but only from a single calling CPU thread.
+Multi-GPU Faiss does internally run different GPU indices from different threads.
 
 ## Internal threading 
 
@@ -16,7 +17,15 @@ For the `add` and `search` functions, threading is over the vectors. This means 
 
 GPU Faiss for a single GPU is not internally multi-CPU threaded.
 
-## A note on performance
+## Performance of search
+
+The best performance in terms of QPS is obtained when queries are submitted by batches.
+
+If queries are submitted one by one, then it is executed in a single thread (this is currently the case for all indexes, it may change in the future). So it is also relatively efficient to have multiple threads call `search` for singleton queries. 
+
+However it si very inefficient to call `search` from multiple threads, this will spawn more threads than cores. 
+
+## Performance of internal threading (OpenML)
 
 Choosing the number of OpenMP threads is not always obvious. There are architectures where setting **fewer** threads than cores results in significantly more efficient execution. For example, on an Intel E5-2680 v2, it is useful to set the number of threads to 20 rather than the default 40.
 
@@ -51,8 +60,3 @@ How to spawn the search thread:
 <!--
 - in Lua: it is bit more complicated because if the index was allocated in the main thread, Lua will try to serialize it, which does not work. Therefore, there is an `AsyncIndex` object that spawns a C++ thread that does the search. See the example [[https://phabricator.fb.com/diffusion/FBS/browse/master/fbcode/deeplearning/projects/faiss/tests/test_async.lua | tests/test_async.lua]].
 -->
-
-## Multiprocessing 
-
-Faiss supports multiprocessing to some extent via the `IndexIVFPQCompact` object. An `IndexIVFPQCompact` object is constructed from an `IndexIVFPQ` object, that is then frozen. After it is stored it can be memory mapped so that there is no penalty accessing it from distinct processes.
-
