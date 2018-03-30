@@ -118,13 +118,13 @@ They can be compared with the `IVFFlat` results above. For this case, most resul
 Since building indexes can become complicated, there is a factory function that constructs them given a string. The indexes above can be obtained with the following shorthand:
 
 ```python
-index = faiss.index_factory(d, "IVF100,PQ4")
+index = faiss.index_factory(d, "IVF100,PQ8")
 ```
 
 ```c++
-faiss::Index *index = faiss::index_factory(d, "IVF100,PQ4");
+faiss::Index *index = faiss::index_factory(d, "IVF100,PQ8");
 ```
-Replace `PQ4` with `Flat` to get an `IndexFlat`. The factory is particularly useful when preprocessing (PCA) is applied to the input vectors. For example, the factory string to preprocess reduce the vectors to 23D by PCA projection is: `"PCA32,IVF100,Flat"`. 
+Replace `PQ4` with `Flat` to get an `IndexFlat`. The factory is particularly useful when preprocessing (PCA) is applied to the input vectors. For example, the factory string to preprocess reduce the vectors to 32D by PCA projection is: `"PCA32,IVF100,Flat"`. 
 
 ## Further reading
 
