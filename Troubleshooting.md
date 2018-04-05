@@ -77,7 +77,7 @@ The search performance with OpenBLAS can degrade seriously because of a bad inte
 
 If you build nested indexes, you have to keep track of the references, Python will not do it for you.
 
-This applies to quantizers in of `IndexIVF` objects for resources in `GpuIndex` objects and indexes used in `IndexPreTransform` objects (unless the objects have been created by `index_factory`).
+This applies to quantizers in of `IndexIVF` objects for resources in `GpuIndex` objects and indexes used in `IndexPreTransform` objects (unless the objects have been created by `index_factory`), indexes added to `IndexProxy` or `IndexShards`.
 
 For example, the following will crash:
 
