@@ -2,14 +2,26 @@ Locality Sensitive Hashing (LSH) is an indexing method whose theoretical aspects
 
 However, most LSH papers avoid directly comparing with PQ. This is a bit surprising, since one of the main datasets that is used for comparison is SIFT1M, that was introduced simultaneously with PQ in the same paper. 
 
-In the following, we provide points of comparison with a few other papers, and with Faiss' own implementation of LSH, and short code snippets that show these results.
+In the following, we provide points of comparison with a few other papers, and with Faiss' own implementation of LSH, and short code snippets that show these results. The datasets we experiment with are SIFT1M (ref) and Glove (ref). They can be loaded with:
+
+```python
+
+
+
+```
 
 ## Comparison with classical LSH
+
+Note about symmetric vs. asymmetric PQ 
 
 
 ## Comparison with the "Fly algorithm"
 
 ## Comparison with ITQ 
+
+## A note about supervised indexing methods
+
+There are a few works that attempt to use supervision to improve similarity search. This setup was analyzed in [How should we evaluate supervised hashing? Sablayrolles & al.](https://arxiv.org/abs/1609.06753). The experimental protocol consists in defining "similar" vectors as vectors from the same class. This protocol transforms the similarity search problem into a classification problem: the optimal way of performing the search is to classify the query and database vectors.
 
 
 
