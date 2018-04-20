@@ -60,7 +60,7 @@ For example, if the input vectors are 2048D, and have to be reduced to 16 bytes,
   sub_index = faiss.IndexIVFPQ (coarse_quantizer, 256, ncoarse, 16, 8)
   # PCA 2048->256
   # also does a random rotation after the reduction (the 4th argument)
-  local pca_matrix = faiss.PCAMatrix (2048, 256, 0, True) 
+  pca_matrix = faiss.PCAMatrix (2048, 256, 0, True) 
 
   #- the wrapping index
   index = faiss.IndexPreTransform (pca_matrix, sub_index)
