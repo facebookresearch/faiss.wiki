@@ -112,7 +112,7 @@ This should just display true (the index is trained) and 100000 (vectors are sto
 
 The basic search operation that can be performed on an index is the `k`-nearest-neighbor search, ie. for each query vector, find its `k` nearest neighbors in the database.
 
-The result of this operation can be conveniently stored in an integer matrix of size `nq`-by-`k`, where row i contains the IDs of the neighbors of query vector i, sorted by increasing distance. In addition to this matrix, the `search` operation returns a `nq`-by-`k` floating-point matrix with the corresponding distances.
+The result of this operation can be conveniently stored in an integer matrix of size `nq`-by-`k`, where row i contains the IDs of the neighbors of query vector i, sorted by increasing distance. In addition to this matrix, the `search` operation returns a `nq`-by-`k` floating-point matrix with the corresponding squared distances.
 
 As a sanity check, we can first search a few database vectors, to make sure the nearest neighbor is indeed the vector itself.
 
