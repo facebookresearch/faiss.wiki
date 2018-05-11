@@ -91,6 +91,6 @@ There is no easy way of restricting elements from the search. Faiss mainly relie
 
 The most sensible thing to do is to query Faiss with a larger k than needed and filter out the irrelevant results post-hoc.
 
-** What does it mean when a search returns -1 ids? **
+**What does it mean when a search returns -1 ids?**
 
 To perform searches in an IndexIVF, the algorithm scans a finite set of elements. If there are not enough elements to fill the result list, the missing results are set to -1. You can increase the number of elements that are visited with `ParameterSpace().set_index_parameter(index, 'nprobe', 100)`. The parameter `nprobe` adjusts the speed/accuracy tradeoff of the search.
