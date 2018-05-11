@@ -3,8 +3,7 @@
 
 **Can searches and additions be performed concurrently form several threads?**
 
-Concurrent searches are supported. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, but it is easy to maintain a lock in the calling code. 
-
+Concurrent searches are supported. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, so the calling code should maintain a lock. 
 
 **Can vectors be removed from the index?**
 
@@ -86,8 +85,12 @@ Possible solutions:
 
 - query more results than you need, and post-process the result list to remove duplicates and near duplicates.
 
-**Is it possible to dynamically exclude vectors based on some criteria?**
+**Is it possible to dynamically exclude vectors based on some criterion?**
 
 There is no easy way of restricting elements from the search. Faiss mainly relies on scanning strings of codes and computing distances. During the scan, it accesses the corresponding ID only if the code corresponds to a potentially interesting item. Skipping over some of the codes would require to do some ID-dependent operation, which slows the processing down.
 
 The most sensible thing to do is to query Faiss with a larger k than needed and filter out the irrelevant results post-hoc.
+
+** What does it mean when a search returns -1 ids? **
+
+To perform searches in an IndexIVF, the algorithm scans a finite set of elements. If there are not enough elements to fill the result list, the missing results are set to -1. You can increase the number of elements that are visited with `ParameterSpace().set_index_parameter(index, 'nprobe', 100)`. The parameter `nprobe` adjusts the speed/accuracy tradeoff of the search.
