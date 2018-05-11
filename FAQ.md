@@ -29,6 +29,7 @@ If you construct the coarse quantizer yourself, the code assumes by default that
 
 If you constructed the index with the `index_factory` then all sub-indexes belong to the object returned by the factory, so there is no need to worry about ownership.
 
+See also: https://github.com/facebookresearch/faiss/wiki/Troubleshooting#crashes-in-pure-python-code
 
 ## Questions about training 
 
@@ -94,3 +95,11 @@ The most sensible thing to do is to query Faiss with a larger k than needed and 
 **What does it mean when a search returns -1 ids?**
 
 To perform searches in an IndexIVF, the algorithm scans a finite set of elements. If there are not enough elements to fill the result list, the missing results are set to -1. You can increase the number of elements that are visited with `ParameterSpace().set_index_parameter(index, 'nprobe', 100)`. The parameter `nprobe` adjusts the speed/accuracy tradeoff of the search.
+
+**Is PQ encoding with more or less than 8 bits per components supported?** 
+
+Currently, the support is: 
+- the `ProductQuantizer` object supports any code between `nbits=` 1 and 16. Codes between 1 and 8 bits will be encoded on 1 byte, codes between 9 and 16 bit will take 2 bytes, ie. space is wasted if nbit is not 8 or 16;
+- the `IndexPQ` supports the same;
+- the `IndexIVFPQ` supports only PQ with 8 bits;
+- the `MultiIndexQuantizer` supports up to 16 bits per code.
