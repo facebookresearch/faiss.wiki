@@ -8,7 +8,7 @@ Faiss is based on years of research. Most notably it implements:
 
 * The inverted file from [“Video google: A text retrieval approach to object matching in videos.”](http://ieeexplore.ieee.org/abstract/document/1238663/), Sivic & Zisserman, ICCV 2003. This is the key to non-exhaustive search in large datasets. Otherwise all searches would need to scan all elements in the index, which is prohibitive even if the operation to apply for each element is fast
 
-* The product quantization (PQ) method from [“Product quantization for nearest neighbor search”](http://ieeexplore.ieee.org/abstract/document/5432202/), Jégou & al., PAMI 2011. This can be seen as a lossy compression technique for high-dimensional vectors, that allows relatively accurate reconstructions and distance computations in the compressed domain.
+* The product quantization (PQ) method from [“Product quantization for nearest neighbor search”](https://hal.inria.fr/inria-00514462v2/document), Jégou & al., PAMI 2011. This can be seen as a lossy compression technique for high-dimensional vectors, that allows relatively accurate reconstructions and distance computations in the compressed domain.
 
 * The three-level quantization (IVFADC-R aka `IndexIVFPQR`) method from ["Searching in one billion vectors: re-rank with source coding"](https://arxiv.org/pdf/1102.3828), Tavenard & al., ICASSP'11. 
 
