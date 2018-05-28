@@ -24,7 +24,7 @@
 
 [Pre- and post-processing](Pre--and-post-processing)
 
-[High-level interface and auto-tuning](High-level-interface-and-auto-tuning)
+[Index IO, index factory, cloning and hyper parameter tuning](High-level-interface-and-auto-tuning)
 
 [Special operations on indexes](Special-operations-on-indexes)
 
