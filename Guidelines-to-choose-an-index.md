@@ -58,7 +58,7 @@ This question is used to fill in the clustering options (the `...` above). The d
 
 ## If below 1M vectors: `"...,IVFx,..."` 
 
-Where x is 4*sqrt(N) to 16*sqrt(N), with N the size of the dataset. This just clusters the vectors with k-means. You will need between 30*x and 256*x vectors for training (the more the better).
+Where x is `4*sqrt(N)` to `16*sqrt(N)`, with N the size of the dataset. This just clusters the vectors with k-means. You will need between `30*x` and `256*x` vectors for training (the more the better).
 
 _Supported on GPU: yes_
 
