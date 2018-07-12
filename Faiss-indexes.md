@@ -40,7 +40,7 @@ The constructor takes an index as a parameter, which is used to do the assignmen
 
 Typically, one would use a Flat index as coarse quantizer. The train method of the IndexIVF adds the centroids to the flat index. The `nprobe` is specified at query time (useful for measuring trade-offs between speed and accuracy).
 
-**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (ncentroids*d for a plain k-means) with the number of exact distance computations performed when parsing the inverted lists (in the order of 'kprobe/ncells*n*C', where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `ncentroids = C * sqrt (n)`.
+**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (`ncentroids * d` for a plain k-means) with the number of exact distance computations performed when parsing the inverted lists (in the order of `kprobe / ncells * n * C`, where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `ncentroids = C * sqrt (n)`.
 
 NOTE: Under the hood, `IndexIVFKmeans` and `IndexIVFSphericalKmeans` are not objects but functions that return `IndexIVFFlat` objects that a properly set up.
 
