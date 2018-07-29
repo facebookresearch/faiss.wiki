@@ -18,7 +18,7 @@ All objects are C++ structs, there is no notion of public/private fields. All fi
 
 ### Object ownership 
 
-Most often, Faiss classes are copy-constructable. There are a few exceptions, where an object A maintains a pointer to another object B. In this case, there is a boolean flag `own_fields` in A that indicates whether B should be deleted when A is deleted. The flag is always set to false (not owned) by default. This will result in a memory leak if the reference to the B is lost in the calling code. You can set it to true if you want object A to destroy object B when it is destroyed. 
+Most often, Faiss classes are copy-constructable. There are a few exceptions, where an object A maintains a pointer to another object B. In this case, there is a boolean flag `own_fields` in A that indicates whether B should be deleted when A is deleted. The flag is always set to false (not owned) by constructors. This will result in a memory leak if the reference to the B is lost in the calling code. You can set it to true if you want object A to destroy object B when it is destroyed. Library function like `index_factory` or `load_index` that construct A and B set it to true.
 
 | Class            | field    
 |------------------|----------
