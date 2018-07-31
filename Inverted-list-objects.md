@@ -1,0 +1,103 @@
+# Recap about `IndexIVF`
+
+The `IndexIVF` class (and its children) is used for all large-scale applications of Faiss. 
+It clusters all input vectors into `nlist` groups (`nlist` is a field of `IndexIVF`). 
+At add time, a vector is assigned to a groups. 
+At search time, the most similar groups to the query vector are identified and scanned exhaustively.
+
+Thus, the `IndexIVF` has two components: 
+
+- the quantizer (aka coarse quantizer) index. 
+Given a vector, the search function of the quantizer index returns the group the vector belongs to. 
+When searched with nprobe>1 results, it returns the nprobe nearest groups to the query vector (`nprobe` is a field of `IndexIVF`).
+
+- the `InvertedLists` object. 
+This object maps a group id (in 0..nlist-1), to a sequence of (code, id) pairs. 
+
+# The `InvertedLists` object
+
+Codes are arbitrary byte strings of a constant size `code_size`. 
+For example, an `IndexIVFFlat` in 36D has code_size = 36 * sizeof(float) = 144 bytes.
+Ids are arbitrary 64-bit integers (but negative values are reserved, so that's 63 useful bits).
+
+In reality the codes and ids are returned in two separate arrays because some applications may need only one of them, and the memory alignement requirements are not the same.
+
+## Methods for search
+
+The three relevant methods of the object are 
+```cpp
+/// get the size of a list
+size_t list_size(size_t list_no);
+
+/// @return codes    size list_size * code_size
+const uint8_t * get_codes (size_t list_no);
+
+/// @return ids      size list_size
+const idx_t * get_ids (size_t list_no);
+```
+There is an additional `prefetch_lists` method, that is used by the search method to inform the `InvertedLists` object that some inverted lists will be required. 
+
+Thus, the calling sequence of search looks like:
+
+```
+search(v) {
+    list_nos = quantizer->search(v, nprobe)
+    invlists->prefetch(list_nos)
+    foreach no in list_nos {
+        codes = invlists->get_codes(no)
+        // linear scan of codes
+        // select most similar codes 
+        ids = invlists->get_ids(no)
+        // convert list indexes to ids
+    }
+}
+```
+
+## Methods for add()
+
+Adding vectors requires read-write access to the InvertedLists object. 
+This is provided by the `add_entries` method. 
+Additional methods `update_entries` and `resize` are used for bulk operations like merging, splitting and removing elements.
+
+# Behavior of the InvertedLists object
+
+## Memory management
+
+The `InvertedLists` object is deleted by the `IndexIVF` destructor if `own_invlists` is true. 
+By default an `ArrayInvertedLists` object is constructed when the `IndexIVF` is instantiated, and `own_invlists` is set to true.
+The default `invliststs` can be replaced with `replace_invlists`, and the user has to decide about ownership. 
+
+## Threading
+
+Read-only multithreaded access is allowed. 
+There are some comments about concurrent read-write access in the code.
+
+## I/O
+
+The `InvertedLists` object needs not to be stored along with the index object. 
+If this is not the case, the index object just contains the necessary information to handle external storage.
+
+# Built-in `InvertedLists` classes
+
+The `InvertedLists` class is designed with extensibility in mind. 
+However, there are two built-in `InvertedLists` classes in Faiss.
+
+## ArrayInvertedLists
+
+This is basically a `std::vector<std::vector<...> >`. 
+It is the simplest in-RAM inverted lists implementation, with very little overhead and fast add times.
+It has a special status because it is instantiated automatically when an `IndexIVF` is built, so that vectors can be added right away.
+
+## OnDiskInvertedLists
+
+The inverted list data is stored on a memory-mapped file on disk.
+There is an indirection table that maps list ids to an offset in the file. 
+Since the data is memory-mapped, there is no need to explicitly fetch the data from disk.
+However, the prefetch function is useful to exploit parallel reads on distributed file systems.
+
+See here how a set of normal inverted lists can be merged into an OnDiskInvertedLists: 
+
+https://phabricator.intern.facebook.com/diffusion/FBS/browse/master/fbcode/experimental/deeplearning/faiss_100B_demo/tools/merge_to_ondisk.py
+
+Interestingly, a "normal" `IndexIVF` can be loaded into an `OnDiskInvertedLists` by setting the `IO_FLAG_MMAP` flag to `read_index`.
+This makes it possible to load an arbitrary number of indexed without worrying about whether they fit in RAM.
