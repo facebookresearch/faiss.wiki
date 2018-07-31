@@ -40,6 +40,8 @@
 
 [Threads and asynchronous calls](Threads-and-asynchronous-calls)
 
+[Inverted list objects](Inverted-list-objects)
+
 [Known issues](Known-issues)
 
 ## Typical use cases and benchmarks
