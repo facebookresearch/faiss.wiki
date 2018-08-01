@@ -3,7 +3,7 @@
 
 **Can searches and additions be performed concurrently form several threads?**
 
-Concurrent searches are supported. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, so the calling code should maintain a lock. 
+Concurrent searches are supported for the CPU code, but not the GPU code. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, so the calling code should maintain a lock. 
 
 **Can vectors be removed from the index?**
 
