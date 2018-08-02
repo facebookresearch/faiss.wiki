@@ -2,7 +2,7 @@ Choosing an index is not obvious, so here are a few essential questions that can
 
 - the `index_factory` string for each of them.
 
-- if there are parameters, we indicate it as the corresponding `ParameterSpace` argument.
+- if there are parameters, we indicate them as the corresponding `ParameterSpace` argument.
 
 # Do you need exact results?
 
