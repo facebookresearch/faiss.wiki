@@ -26,7 +26,7 @@ The method `range_search` returns all vectors within a radius around the query p
 
 - in Python, the results are returned as a triplet of 1D arrays `lims, D, I`, where result for query i is in `I[lims[i]:lims[i+1]]`, `D[lims[i]:lims[i+1]]`
 
-Supported by: `IndexFlat`, `IndexIVFFlat`.
+Supported by: `IndexFlat`, `IndexIVFFlat` (CPU only).
 
 ## Splitting and merging indexes
 
