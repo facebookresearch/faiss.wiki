@@ -32,7 +32,7 @@ Supported by: `IndexFlat`, `IndexIVFFlat` (CPU only).
 
 The methods: 
 
-- `merge_from` copies another index to this and deallocates it on-the-fly
+- `merge_from` copies another index to this and deallocates it on-the-fly. You can use `ivflib::merge_into` for `IndexIVF`s wrapped in a pre-transform.
 
 - `copy_subset_to` copies a subset of this codes to another index. Example usage: [to build indexes on a GPU and move them to CPU afterwards](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_gpu_1bn.py#L541)
 

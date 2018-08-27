@@ -109,4 +109,5 @@ The search function will fetch 4 * 10 nearest neighbors from the IndexPQ, then c
 
 ## IndexShards: combining results from several indexes 
 
-When the dataset is spread over several indexes, a query can be dispatched over them and the results can be combined with an IndexShards. This is also useful if the index is spread over several GPUs and the queries can be done in parallel. 
+When the dataset is spread over several indexes, a query can be dispatched over them and the results can be combined with an `IndexShards`. This is also useful if the index is spread over several GPUs and the queries can be done in parallel, see `index_cpu_to_gpus` with `shards` set to true in `GpuClonerOptions`. 
+

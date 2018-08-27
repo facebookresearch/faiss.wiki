@@ -7,13 +7,13 @@ A multithreaded use of functions that change the index needs to implement mutual
 
 Fais GPU indices are not thread-safe, even for read only functions. This is because 
 `StandardGpuResources` for GPU Faiss is not thread-safe. A single `StandardGpuResources` object must be created for each thread that is actively running a GPU Faiss index. Multiple GPU indices managed by a single CPU thread and share the same `StandardGpuResources` (and indeed should, as they can use the same temporary regions of GPU memory). A single `GpuResources` object can support multiple devices, but only from a single calling CPU thread.
-Multi-GPU Faiss does internally run different GPU indices from different threads.
+Multi-GPU Faiss (obtained via `index_cpu_to_gpu_multiple`) does internally run different GPU indices from different threads.
 
 ## Internal threading 
 
-Faiss itself is internally threaded in a couple of different ways. For CPU Faiss, the three basic operations on indexes (training, adding, searching) are internally multithreaded. Threading is done through OpenMP, and a multithreaded BLAS implementation, typically MKL. Faiss does not set the number of threads. The caller can adjust this number via environment variable `OMP_NUM_THREADS` or at any time by calling `omp_set_num_threads (10)`. This function is available in Python through faiss.
+Faiss itself is internally threaded in a couple of different ways. For CPU Faiss, the three basic operations on indexes (training, adding, searching) are internally multithreaded. Threading is done through OpenMP, and a multithreaded BLAS implementation. Faiss does not set the number of threads. The caller can adjust this number via environment variable `OMP_NUM_THREADS` or at any time by calling `omp_set_num_threads(10)`. This function is available in Python through faiss.
 
-For the `add` and `search` functions, threading is over the vectors. This means that querying or adding a single vector is not or only partially multi-threaded. 
+For the `add` and `search` functions, threading is over the vectors. This means that querying or adding a single vector is not multi-threaded. 
 
 GPU Faiss for a single GPU is not internally multi-CPU threaded.
 
@@ -21,13 +21,13 @@ GPU Faiss for a single GPU is not internally multi-CPU threaded.
 
 The best performance in terms of QPS is obtained when queries are submitted by batches.
 
-If queries are submitted one by one, then they are executed in the calling thread (this is currently the case for all indexes, it may change in the future). So it is also relatively efficient to have multiple threads call `search` for singleton queries. 
+If queries are submitted one by one, then they are executed in the calling thread (this is currently the case for all indexes). So it is also relatively efficient to have multiple threads call `search` for singleton queries. 
 
-However it si very inefficient to call batches of queries from multiple threads, this will spawn more threads than cores. 
+However it is very inefficient to call batches of queries from multiple threads, this will spawn more threads than cores. 
 
 ## Performance of internal threading (OpenML)
 
-Choosing the number of OpenMP threads is not always obvious. There are architectures where setting **fewer** threads than cores results in significantly more efficient execution. For example, on an Intel E5-2680 v2, it is useful to set the number of threads to 20 rather than the default 40.
+Choosing the number of OpenMP threads is not always obvious. There are architectures where setting **fewer** threads than cores results in significantly **more** efficient execution. For example, on an Intel E5-2680 v2, it is useful to set the number of threads to 20 rather than the default 40.
 
 When using the OpenBLAS BLAS implementation, it is useful to set the thread policy to PASSIVE with 
 

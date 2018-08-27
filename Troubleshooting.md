@@ -75,50 +75,5 @@ The search performance with OpenBLAS can degrade seriously because of a bad inte
 
 ## Crashes in pure Python code 
 
-If you build nested indexes, you have to keep track of the references, Python will not do it for you.
+This has been fixed in version 1.4.0, that introduced automatic tracking of c++ references in Python. If you see this error in a version >=1.4.0, please report it. 
 
-This applies to quantizers in of `IndexIVF` objects for resources in `GpuIndex` objects and indexes used in `IndexPreTransform` objects (unless the objects have been created by `index_factory`), indexes added to `IndexProxy` or `IndexShards`.
-
-For example, the following will crash:
-
-```python
-index = faiss.IndexIDMap(faiss.IndexFlatL2(10))    # CRASH!
-```
-because the Python garbage collector does not realize that the IDMap has a pointer to FlatL2, so it will collect it. 
-Correct version:
-
-```python
-index_sub = faiss.IndexFlatL2(10)
-index = faiss.IndexIDMap(index_sub)
-```
-
-However even this version will crash if used like:
-```python
-def make_index(): 
-  index_sub = faiss.IndexFlatL2(10)
-  index = faiss.IndexIDMap(index_sub)
-  return index    # CRASH!
-```
-On output of `make_index`, the index will be deallocated as well.
-To avoid this:
-```python
-def make_index(): 
-  index_sub = faiss.IndexFlatL2(10)
-  index = faiss.IndexIDMap(index_sub)
-  index.dont_dealloc_me = index_sub
-  return index
-```
-this just adds a dynamic field to the index object, so that the refcount does not drop to 0 when returning from the function.
-
-For completeness, this can also be done at the SWIG level with:
-```python
-def make_index(): 
-  index_sub = faiss.IndexFlatL2(10)
-  index = faiss.IndexIDMap(index_sub)
-  index_sub.this.disown()
-  index.own_fields = True
-  return index
-```
-This also applies to `IndexIVF` objects with a quantizer, to `IndexPreTransform`, etc.
-
-We are thinking about how to make this more transparent.

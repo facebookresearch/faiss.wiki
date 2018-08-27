@@ -20,16 +20,14 @@ Faiss is optimized for batch search. There are three reasons for that:
 
 - in a multithreaded environment, several searches can be performed concurrently, to fully occupy the processing cores of the machine.
 
-We understand that this design impacts the latency of the queries. We will consider implementing multithreaded non-batch search if there is sustained demand for it. 
 
-
-**Do I need to keep a reference to the coarse quantizer around for an IndexIVFFlat/IndexIVFPQ/IndexIVFPQR index?**
+**In C++, do I need to keep a reference to the coarse quantizer around for an IndexIVFFlat/IndexIVFPQ/IndexIVFPQR index?**
 
 If you construct the coarse quantizer yourself, the code assumes by default that you will delete it. To transfer ownership to the `IndexIVF`, set `own_fields` to true. 
 
 If you constructed the index with the `index_factory` then all sub-indexes belong to the object returned by the factory, so there is no need to worry about ownership.
 
-See also: https://github.com/facebookresearch/faiss/wiki/Troubleshooting#crashes-in-pure-python-code
+In Python, ownership management is automatic. See also: https://github.com/facebookresearch/faiss/wiki/Troubleshooting#crashes-in-pure-python-code
 
 ## Questions about training 
 

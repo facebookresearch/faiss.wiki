@@ -31,11 +31,15 @@ size_t list_size(size_t list_no);
 
 /// @return codes    size list_size * code_size
 const uint8_t * get_codes (size_t list_no);
+void release_codes (const uint8_t *codes) const;
 
 /// @return ids      size list_size
 const idx_t * get_ids (size_t list_no);
+void release_ids (const idx_t *ids) const;
 ```
-There is an additional `prefetch_lists` method, that is used by the search method to inform the `InvertedLists` object that some inverted lists will be required. 
+Pointers obtained through `get_codes` (resp `get_ids`) should be released with `release_codes` (resp `release_ids`). The object `InvertedLists::ScopedCodes` (resp `InvertedLists::ScopedIds`) can be used if you prefer [RAII](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization).
+
+There is an additional `prefetch_lists` method, that is used by the search method to inform the `InvertedLists` object that some inverted lists will be required in the near future. 
 
 Thus, the calling sequence of search looks like:
 
@@ -49,6 +53,8 @@ search(v) {
         // select most similar codes 
         ids = invlists->get_ids(no)
         // convert list indexes to ids
+        invlists->release_ids(ids)
+        invlists->release_codes(codes)
     }
 }
 ```
@@ -64,7 +70,7 @@ Additional methods `update_entries` and `resize` are used for bulk operations li
 ## Memory management
 
 The `InvertedLists` object is deleted by the `IndexIVF` destructor if `own_invlists` is true. 
-By default an `ArrayInvertedLists` object is constructed when the `IndexIVF` is instantiated, and `own_invlists` is set to true.
+By default an `ArrayInvertedLists` object is constructed when the `IndexIVF` is instanciated, and `own_invlists` is set to true.
 The default `invliststs` can be replaced with `replace_invlists`, and the user has to decide about ownership. 
 
 ## Threading
@@ -95,7 +101,9 @@ There is an indirection table that maps list ids to an offset in the file.
 Since the data is memory-mapped, there is no need to explicitly fetch the data from disk.
 However, the prefetch function is useful to exploit parallel reads on distributed file systems.
 
-TODO: example code
+See here how a set of normal inverted lists can be merged into an OnDiskInvertedLists: 
+
+https://phabricator.intern.facebook.com/diffusion/FBS/browse/master/fbcode/experimental/deeplearning/faiss_100B_demo/tools/merge_to_ondisk.py
 
 Interestingly, a "normal" `IndexIVF` can be loaded into an `OnDiskInvertedLists` by setting the `IO_FLAG_MMAP` flag to `read_index`.
-This makes it possible to load an arbitrary number of indexed without worrying about whether they fit in RAM.
+This makes it possible to load an arbitrary number of indexes without worrying about whether they fit in RAM.
