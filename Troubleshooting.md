@@ -76,4 +76,5 @@ The search performance with OpenBLAS can degrade seriously because of a bad inte
 ## Crashes in pure Python code 
 
 This has been fixed in version 1.4.0, that introduced automatic tracking of c++ references in Python. If you see this error in a version >=1.4.0, please report it as an issue. 
+ 
 
