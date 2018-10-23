@@ -118,7 +118,7 @@ index_ivf->nprobe = 123;
 or 
 ```
 auto cpu_index = faiss::read_index(faissindex_file);
-ParameterSpace().set_index_parameters(cpu_index, "nprobe", 123);
+ParameterSpace().set_index_parameter(cpu_index, "nprobe", 123);
 ```
 
 - In Python:
@@ -130,7 +130,7 @@ index_ivf.nprobe = 123;
 or 
 ```
 cpu_index = faiss.read_index(faissindex_file)
-ParameterSpace().set_index_parameters(cpu_index, "nprobe", 123)
+ParameterSpace().set_index_parameter(cpu_index, "nprobe", 123)
 ```
 WARNING: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
 This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
