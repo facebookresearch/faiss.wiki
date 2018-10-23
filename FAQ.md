@@ -101,3 +101,36 @@ Currently, the support is:
 - the `IndexPQ` supports the same;
 - the `IndexIVFPQ` supports only PQ with 8 bits;
 - the `MultiIndexQuantizer` supports up to 16 bits per code.
+
+**How can I set nprobe on an "opaque" index?**
+
+Sometimes the `IndexIVF` is opaque (ie. seen by Python as an `Index` or as an Index* in C++). 
+This is the case in particular when directly accessing `main_index.index` where `main_index` is an `IndexPreTransform`.
+
+To set the nprobe there are two possibilities. 
+
+- In C++: 
+```
+auto cpu_index = dynamic_cast<faiss::IndexPreTransform*>(faiss::read_index(faissindex_file));
+auto index_ivf = dynamic_cast<faiss::IndexIVF*>(cpu_index->index);
+index_ivf->nprobe = 123;
+```
+or 
+```
+auto cpu_index = faiss::read_index(faissindex_file);
+ParameterSpace().set_index_parameters(cpu_index, "nprobe", 123);
+```
+
+- In Python:
+```
+cpu_index = faiss.read_index(faissindex_file)
+index_ivf = faiss.downcast_index(cpu_index.index)
+index_ivf.nprobe = 123;
+```
+or 
+```
+cpu_index = faiss.read_index(faissindex_file)
+ParameterSpace().set_index_parameters(cpu_index, "nprobe", 123)
+```
+WARNING: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
+This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
