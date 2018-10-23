@@ -1,16 +1,16 @@
 
-## Questions on the API 
+# Questions on the API 
 
-**Can searches and additions be performed concurrently form several threads?**
+## Can searches and additions be performed concurrently form several threads?
 
 Concurrent searches are supported for the CPU code, but not the GPU code. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, so the calling code should maintain a lock. 
 
-**Can vectors be removed from the index?**
+## Can vectors be removed from the index?
 
 Indexes that inherit `IndexIVF` support a `remove()` operation. Note however that this is a  O(n) operation. If punctual removals are needed it is probably more efficient to maintain a blacklist of vectors outside the index code. 
 
 
-**Why are searches with a single query vector slow?**
+## Why are searches with a single query vector slow?
 
 Faiss is optimized for batch search. There are three reasons for that: 
 
@@ -21,7 +21,7 @@ Faiss is optimized for batch search. There are three reasons for that:
 - in a multithreaded environment, several searches can be performed concurrently, to fully occupy the processing cores of the machine.
 
 
-**In C++, do I need to keep a reference to the coarse quantizer around for an IndexIVFFlat/IndexIVFPQ/IndexIVFPQR index?**
+## In C++, do I need to keep a reference to the coarse quantizer around for an IndexIVFFlat/IndexIVFPQ/IndexIVFPQR index?
 
 If you construct the coarse quantizer yourself, the code assumes by default that you will delete it. To transfer ownership to the `IndexIVF`, set `own_fields` to true. 
 
@@ -29,9 +29,9 @@ If you constructed the index with the `index_factory` then all sub-indexes belon
 
 In Python, ownership management is automatic. See also: https://github.com/facebookresearch/faiss/wiki/Troubleshooting#crashes-in-pure-python-code
 
-## Questions about training 
+# Questions about training 
 
-**Can I ignore "WARNING clustering XXX points to YYY centroids"?**
+## Can I ignore "WARNING clustering XXX points to YYY centroids"?
 
 When applying k-means algorithm to cluster n points to k centroids, there are several use cases: 
 
@@ -46,7 +46,7 @@ When applying k-means algorithm to cluster n points to k centroids, there are se
 The k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to a `ClusteringParameters` structure that is available as `IndexPQ::pq::cp` and `IndexIVF::cp`.
 
 
-**Can I used an index trained on some kind of data to index some other type of data of the same dimension?**
+## Can I used an index trained on some kind of data to index some other type of data of the same dimension?
 
 No.
 
@@ -60,7 +60,7 @@ Cases when a new training is required:
 
 - when the type of media you index becomes statistically different (eg. class1 grows from 1% to 90% of the data)
 
-**Is re-training an index supported?**
+## Is re-training an index supported?
 
 No it is not. The states for the index are: 
 
@@ -72,9 +72,9 @@ No it is not. The states for the index are:
 
 Since a new index is just a bunch of parameters, it is not worthwhile to support "un-training" an index, it is simpler to just construct a new one.
 
-## Other questions 
+# Other questions 
 
-**How can diversity be enforced on search results?**
+## How can diversity be enforced on search results?
 
 Sometimes the results returned by queries on some index may be disappointing: if there are 100 instances of the same vector in the dataset, and a query happens to hit one of the instances, then the 99 other instances will fill the result list. From Faiss' point of view, this is the correct thing to do, because these are indeed the nearest neighbors of the query, but it is not satisfying from an application point of view.
 
@@ -84,17 +84,17 @@ Possible solutions:
 
 - query more results than you need, and post-process the result list to remove duplicates and near duplicates.
 
-**Is it possible to dynamically exclude vectors based on some criterion?**
+## Is it possible to dynamically exclude vectors based on some criterion?
 
 There is no easy way of restricting elements from the search. Faiss mainly relies on scanning strings of codes and computing distances. During the scan, it accesses the corresponding ID only if the code corresponds to a potentially interesting item. Skipping over some of the codes would require to do some ID-dependent operation, which slows the processing down.
 
 The most sensible thing to do is to query Faiss with a larger k than needed and filter out the irrelevant results post-hoc.
 
-**What does it mean when a search returns -1 ids?**
+## What does it mean when a search returns -1 ids?
 
 To perform searches in an IndexIVF, the algorithm scans a finite set of elements. If there are not enough elements to fill the result list, the missing results are set to -1. You can increase the number of elements that are visited with `ParameterSpace().set_index_parameter(index, 'nprobe', 100)`. The parameter `nprobe` adjusts the speed/accuracy tradeoff of the search.
 
-**Is PQ encoding with more or less than 8 bits per components supported?** 
+## Is PQ encoding with more or less than 8 bits per components supported?
 
 Currently, the support is: 
 - the `ProductQuantizer` object supports any code between `nbits=` 1 and 16. Codes between 1 and 8 bits will be encoded on 1 byte, codes between 9 and 16 bit will take 2 bytes, ie. space is wasted if nbit is not 8 or 16;
@@ -102,7 +102,7 @@ Currently, the support is:
 - the `IndexIVFPQ` supports only PQ with 8 bits;
 - the `MultiIndexQuantizer` supports up to 16 bits per code.
 
-**How can I set nprobe on an "opaque" index?**
+## How can I set nprobe on an "opaque" index?
 
 Sometimes the `IndexIVF` is opaque (ie. seen by Python as an `Index` or as an Index* in C++). 
 This is the case in particular when directly accessing `main_index.index` where `main_index` is an `IndexPreTransform`.
