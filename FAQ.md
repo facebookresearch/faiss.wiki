@@ -132,5 +132,18 @@ or
 cpu_index = faiss.read_index(faissindex_file)
 ParameterSpace().set_index_parameter(cpu_index, "nprobe", 123)
 ```
+If you use GPU indices, replace `ParameterSpace` with `GpuParmeterSpace`. 
+
 WARNING: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
 This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
+
+## How can I index vectors for cosine distance?
+
+This means "cosine similarity", in fact. 
+
+To do this: 
+- build an index with `METRIC_INNER_PRODUCT`
+- normalize the vectors prior to adding them to the index (with `faiss.normalize_L2` in Python)
+- normalize the vectors prior to searching them 
+
+Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2 = 2 - 2 * d_IP.
