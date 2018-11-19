@@ -35,7 +35,7 @@ In Python, ownership management is automatic. See also: https://github.com/faceb
 
 When applying k-means algorithm to cluster n points to k centroids, there are several use cases: 
 
-- n < k: this crashes with an assertion because we cannot do anything meaniningful
+- n < k: this crashes with an assertion because we cannot do anything meanningful
 
 - n < min_points_per_centroid * k: this produces the warning above. It means that usually there are too few points to reliably estimate the centroids. This may still be ok if the dataset to index is as small as the training set.
 
@@ -45,6 +45,11 @@ When applying k-means algorithm to cluster n points to k centroids, there are se
 
 The k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to a `ClusteringParameters` structure that is available as `IndexPQ::pq::cp` and `IndexIVF::cp`.
 
+## How many training points do I need for k-means
+
+As a rule of thumb there is no consistent improvement of the k-means quantizer beyond 20 iterations and 100 * k training points. And these number diminish when k increases (ie. when training for larger k you can do fewer iterations on fewer training points). This is why the k-means clustering function samples vectors by default (see previous question).
+
+As an example, the results you'd see from clustering 6.2B vectors to 80K centroids would probably be about the same quality-wise as sampling a random 20.48M subset to 80K centroids, so it's just saving you work (of course sampling should be unbiased). 
 
 ## Can I used an index trained on some kind of data to index some other type of data of the same dimension?
 
