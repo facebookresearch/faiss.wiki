@@ -45,7 +45,7 @@ When applying k-means algorithm to cluster n points to k centroids, there are se
 
 The k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to a `ClusteringParameters` structure that is available as `IndexPQ::pq::cp` and `IndexIVF::cp`.
 
-## How many training points do I need for k-means
+## How many training points do I need for k-means?
 
 As a rule of thumb there is no consistent improvement of the k-means quantizer beyond 20 iterations and 100 * k training points. And these number diminish when k increases (ie. when training for larger k you can do fewer iterations on fewer training points). This is why the k-means clustering function samples vectors by default (see previous question).
 
