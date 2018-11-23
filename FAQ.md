@@ -7,7 +7,7 @@ Concurrent searches are supported for the CPU code, but not the GPU code. Concur
 
 ## Can vectors be removed from the index?
 
-Indexes that inherit `IndexIVF` support a `remove()` operation. Note however that this is a  O(n) operation. If punctual removals are needed it is probably more efficient to maintain a blacklist of vectors outside the index code. 
+Indexes that inherit `IndexIVF` support a `remove()` operation. Note however that this is a  O(n) operation. If punctual removals are needed it is probably more efficient to maintain a blacklist of vectors outside the indexing code. 
 
 
 ## Why are searches with a single query vector slow?
@@ -28,6 +28,26 @@ If you construct the coarse quantizer yourself, the code assumes by default that
 If you constructed the index with the `index_factory` then all sub-indexes belong to the object returned by the factory, so there is no need to worry about ownership.
 
 In Python, ownership management is automatic. See also: https://github.com/facebookresearch/faiss/wiki/Troubleshooting#crashes-in-pure-python-code
+
+## How can I distribute index building on several machines?
+
+For this you can: 
+
+1. train an IndexIVF* on a representative sample of the data, store it.
+
+2. for each node, load the trained index, add the local data to it, store the resulting populated index
+
+3. on a central node, load all the populated indexes and merge them. Here is a C++ example on how to merge: [test_merge.cpp](https://github.com/facebookresearch/faiss/blob/master/tests/test_merge.cpp)
+
+If the data on the different machines has a different distribution, then it may be beneficial to do a separate training on each of the machines and merge the results at search time:
+
+1. on each node, train an index on this node's data + add the data to the index
+
+2. save the node's index
+
+3. load all the indexes on a central machine and combine them into an `IndexShards`.
+
+Note that if the index uses strong compression, this second solution may yield distances that are hard to compare, and thus the overall indexing accuracy may be worse than doing a common training. YMMV.
 
 # Questions about training 
 
