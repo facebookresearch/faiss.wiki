@@ -127,6 +127,29 @@ Currently, the support is:
 - the `IndexIVFPQ` supports only PQ with 8 bits;
 - the `MultiIndexQuantizer` supports up to 16 bits per code.
 
+## How can I set nprobe on the sub-indexes of an `IndexShards` or `IndexProxy`?
+
+The `nprobe` field cannot be accessed directly, so you can either loop manually over the sub-indexes or use a `ParameterSpace` object. 
+
+In C++: 
+
+```
+IndexShards index_shards = .....;
+ParameterSpace().set_index_parameter(index_shards, "nprobe", 123);
+```
+
+In Python: 
+
+```
+index_shards = faiss.IndexShards(...)
+ParameterSpace().set_index_parameter(index_shards, "nprobe", 123);
+```
+
+On GPU, `IndexShards` or `IndexProxy` objects are built automatically by the `index_cpu_to_gpu*` functions. 
+Instead of `ParameterSpace`, use `GpuParameterSpace`.
+
+**WARNING**: setting `index_shards.nprobe = 123` in Python does not generate an error, but the nprobe of the index_shards will not be set. This is because Python can add fields dynamically.
+
 ## How can I set nprobe on an "opaque" index?
 
 Sometimes the `IndexIVF` is opaque (ie. seen by Python as an `Index` or as an Index* in C++). 
@@ -159,7 +182,7 @@ ParameterSpace().set_index_parameter(cpu_index, "nprobe", 123)
 ```
 If you use GPU indices, replace `ParameterSpace` with `GpuParmeterSpace`. 
 
-WARNING: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
+**WARNING**: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
 This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
 
 ## How can I index vectors for cosine distance?
