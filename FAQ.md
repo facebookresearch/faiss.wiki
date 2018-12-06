@@ -184,7 +184,7 @@ or
 cpu_index = faiss.read_index(faissindex_file)
 ParameterSpace().set_index_parameter(cpu_index, "nprobe", 123)
 ```
-If you use GPU indices, replace `ParameterSpace` with `GpuParmeterSpace`. 
+If you use GPU indices, replace `ParameterSpace` with `GpuParameterSpace`. 
 
 **WARNING**: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
 This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
