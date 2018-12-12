@@ -1,3 +1,5 @@
+## Reporting bugs
+
 We receive bug reports that are not actionable because impossible to reproduce. If you start a bug report, please make sure to include (use a [gist](https://gist.github.com/) if it is too bulky): 
 
 - minimal code to reproduce the issue
