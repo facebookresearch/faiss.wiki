@@ -1,6 +1,216 @@
-For those datasets, compression becomes mandatory (we are talking here about 50M-1G per server). The main compression method used in Faiss is PQ (product quantizer) compression, with a pre-selection based on a coarse quantizer (see previous section).  
+For those datasets, compression becomes mandatory (we are talking here about 10M-1G per server). The main compression method used in Faiss is PQ (product quantizer) compression, with a pre-selection based on a coarse quantizer (see previous section).  When larger codes can be used a scalar quantizer is more effiicent. All methods are reported with their `index_factory` string.
 
-## Bigann dataset 
+In the tests below we use the the Deep1B (96-dim activations from a neural net) and Bigann (128-dim SIFT descriptors) datasets. 
+Both datasets have 1B database vectors and 10k queries. For smaller databases we use the N first database vectors.
+We report the 1-recall@1 measure that is most sensitive. For illustration, we also report the 1-recall@100 for a single setting: Deep100M with 64-byte codes.
+
+We tried IMI and IVFx_HNSW variants for the coarse quantizer. It turns out that the IVFx_HNSW variant almost always offers the best speed-precision tradeoff. Larger values of the number of centroids have a slightly higher asymptotic accuracy, but the index is also slower to build.
+
+Click on the triangles to see the speed vs. precision tradeoffs plots for a fixed code size. 
+The runtime was measured in batch mode on 16 threads, on machines that have 48 cores. This is to simulate an environment with a diverse set of tasks with some memory stress (in 1-thread mode the computational load is unrealistically important compared to memory access time).
+The plots report only the combinations that are optimal for at least one operating point, others are in light gray. 
+
+All experiments were performed with the code in 
+
+## 10M datasets
+
+The search-time parameters were auto-tuned. The main parameter is the nprobe. Parameters that can be adjusted but are less improtant are efSearch=64 (for the IVFx_HNSWy) and max_codes=0 (for IMI) -- the values indicated here are reasonable defaults.
+
+In terms of codes: 
+
+- the best topline precision is always obtained with a PQ as encoding
+- for faster / less accurate operating points the Scalar Quantizer (SQ4 and SQ8) variants are a good choice because they are cheap to train and to search
+- the gap narrows down for longer codes (32 and 64 bytes per code)
+- for recalls at ranks > 1 the difference is not so important. It mainly matters for 1-recall@1 performance (the one that is reported)
+
+The memory (RAM) usage consists of: 
+
+* the codes 
+* the ids corresponding to codes (8 bytes per item)
+* the quantizer's size, inverted list pointers + length (at least 16 bytes per centroid), pecomputed tabels for PQ -- note that the new default for Faiss is to not compute tables if the tables are above 2GB in size (an arbitrary number that may be too big for small indexes or could be higher for bigger indexes). The overheads are reported in the caption as + a certain %.
+* invisible overheads: vector geometric reallocation buffer, etc. These are not reported because they are difficult to measure.
+
+<details><summary>Deep10M, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png)
+
+</details>
+
+<details><summary>Deep10M, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep10M_cs16_r1.png)
+
+</details>
+
+
+<details><summary>Deep10M, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep10M_cs32_r1.png)
+
+</details>
+
+
+<details><summary>Deep10M, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep10M_cs64_r1.png)
+
+</details>
+
+<details><summary>bigann10M, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann10M_cs8_r1.png)
+
+</details>
+
+<details><summary>bigann10M, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann10M_cs16_r1.png)
+
+</details>
+
+
+<details><summary>bigann10M, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann10M_cs32_r1.png)
+
+</details>
+
+
+<details><summary>bigann10M, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann10M_cs64_r1.png)
+
+</details>
+
+## 100M datasets 
+
+As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids), IVF65536_HNSW32 and IVF262144_HNSW32.
+
+<details><summary>Deep100M, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep100M_cs8_r1.png)
+
+</details>
+
+<details><summary>Deep100M, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep100M_cs16_r1.png)
+
+</details>
+
+
+<details><summary>Deep100M, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep100M_cs32_r1.png)
+
+</details>
+
+
+<details><summary>Deep100M, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r1.png)
+
+![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r10.png)
+
+![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r100.png)
+
+</details>
+
+<details><summary>bigann100M, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann100M_cs8_r1.png)
+
+</details>
+
+<details><summary>bigann100M, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann100M_cs16_r1.png)
+
+</details>
+
+
+<details><summary>bigann100M, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann100M_cs32_r1.png)
+
+</details>
+
+
+<details><summary>bigann100M, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann100M_cs64_r1.png)
+
+</details>
+
+## 1B datasets 
+
+The datasets are 10x bigger. We also indicate the index building time (with 24 threads, excluding the training time). 
+
+Observations:
+
+- the PQ building is slowest one, but even for long codes, the difference with the SQ building is less than 2x. This is because encoding of SQ is not optimized very well (as opposed to search).
+
+- building with more centroids is slower. For example, deep1B 32-byte codes  takes 3h46 for 200k centroids vs. 6h33 with 4M. 
+
+Note that for 1M and 4M centroids we trained the vocabulary on GPU before building the index, otherwise k-means is very slow. All other operations are on CPU. 
+
+<details><summary>Deep1B, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs8_r1.png)
+
+</details>
+
+<details><summary>Deep1B, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs16_r1.png)
+
+</details>
+
+
+<details><summary>Deep1B, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs32_r1.png)
+
+</details>
+
+
+<details><summary>Deep1B, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs64_r1.png)
+
+</details>
+
+<details><summary>bigann1B, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs8_r1.png)
+
+</details>
+
+<details><summary>bigann1B, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs16_r1.png)
+
+</details>
+
+
+<details><summary>bigann1B, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs32_r1.png)
+
+</details>
+
+
+<details><summary>bigann1B, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs64_r1.png)
+
+</details>
+
+
+
+## Older results
+
+### Bigann dataset 
 
 The Bigann dataset is a classical benchmark used in computer vision. It contains 1 billion SIFT descriptors. The plot below shows that it is relatively easy to index:
 
@@ -14,7 +224,7 @@ python bench_polysemous_1bn.py SIFT1000M OPQ8_64,IMI2x14,PQ8 autotuneMT
 ```
 
 
-## Deep1B dataset 
+### Deep1B dataset 
 
 Another research dataset that was introduced in [this CVPR'16 paper](http://sites.skoltech.ru/compvision/noimi/). It contains 1Bn 96D descriptors.
 
@@ -22,9 +232,7 @@ Another research dataset that was introduced in [this CVPR'16 paper](http://site
 ![](img/deep1b_results.png)
 
 
-## Comparison with the state-of-the-art 
-
-### Bigann
+### Comparison with the state-of-the-art (Bigann)
 
 A recent CVPR'16 paper has a GPU implementation for the search. We experiment with relatively low-precision operating points (8 bytes per code) to allow for a direct comparison with published papers. Note however that for high quality neighbors, more bytes would be required (see above).   
 
@@ -39,7 +247,7 @@ A recent CVPR'16 paper has a GPU implementation for the search. We experiment wi
 (methods are described with their `index_factory` string)
 
 
-### Deep1B 
+### Comparison (Deep1B)
 
  The operating point we are interested in is one that takes ~25 GB of RAM, which corresponds to 20-byte PQ codes. The first row is the best operating point we are aware of at the time we made the comparison. The other rows correspond to different operating points achieved by CPU- and GPU-Faiss algorithms. 
 
