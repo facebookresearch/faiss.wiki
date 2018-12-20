@@ -142,6 +142,69 @@ As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids),
 
 </details>
 
+## 1B datasets 
+
+The datasets are 10x bigger. We also indicate the index building time (with 24 threads, excluding the training time). 
+
+Observations:
+
+- the PQ building is slowest one, but even for long codes, the difference with the SQ building is less than 2x. This is because encoding of SQ is not optimized very well (as opposed to search).
+
+- building with more centroids is slower. For example, deep1B 32-byte codes  takes 3h46 for 200k centroids vs. 6h33 with 4M. 
+
+Note that for 1M and 4M centroids we trained the vocabulary on GPU before building the index, otherwise k-means is very slow. All other operations are on CPU. 
+
+<details><summary>Deep1B, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs8_r1.png)
+
+</details>
+
+<details><summary>Deep1B, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs16_r1.png)
+
+</details>
+
+
+<details><summary>Deep1B, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs32_r1.png)
+
+</details>
+
+
+<details><summary>Deep1B, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_deep1B_cs64_r1.png)
+
+</details>
+
+<details><summary>bigann1B, 8 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs8_r1.png)
+
+</details>
+
+<details><summary>bigann1B, 16 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs16_r1.png)
+
+</details>
+
+
+<details><summary>bigann1B, 32 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs32_r1.png)
+
+</details>
+
+
+<details><summary>bigann1B, 64 bytes / code</summary>
+
+![](img/plots_10m_1G/tradeoffs_bigann1B_cs64_r1.png)
+
+</details>
 
 
 
