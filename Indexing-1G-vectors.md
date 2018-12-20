@@ -10,7 +10,7 @@ Click on the triangles to see the speed vs. precision tradeoffs plots for a fixe
 The runtime was measured in batch mode on 16 threads, on machines that have 48 cores. This is to simulate an environment with a diverse set of tasks with some memory stress (in 1-thread mode the computational load is unrealistically important compared to memory access time).
 The plots report only the combinations that are optimal for at least one operating point, others are in light gray. 
 
-All experiments were performed with the code in 
+All experiments were performed with the code in [bench_all_ivf](https://github.com/facebookresearch/faiss/tree/master/benchs/bench_all_ivf).
 
 ## 10M datasets
 
