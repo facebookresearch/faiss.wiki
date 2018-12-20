@@ -6,7 +6,7 @@ We report the 1-recall@1 measure that is most sensitive. For illustration, we al
 
 We tried IMI and IVFx_HNSW variants for the coarse quantizer. It turns out that the IVFx_HNSW variant almost always offers the best speed-precision tradeoff. Larger values of the number of centroids have a slightly higher asymptotic accuracy, but the index is also slower to build.
 
-Click on `[expand]` to see the speed vs. precision tradeoffs plots for a fixed code size. 
+Click on the triangles to see the speed vs. precision tradeoffs plots for a fixed code size. 
 The runtime was measured in batch mode on 16 threads, on machines that have 48 cores. This is to simulate an environment with a diverse set of tasks with some memory stress (in 1-thread mode the computational load is unrealistically important compared to memory access time).
 The plots report only the combinations that are optimal for at least one operating point, others are in light gray. 
 
