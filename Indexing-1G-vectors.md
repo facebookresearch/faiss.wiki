@@ -88,55 +88,56 @@ As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids),
 
 <details><summary>Deep100M, 8 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_deep100M_cs8_r1.png)
+![](img/plots_10M_1G/tradeoffs_deep100M_cs8_r1.png)
 
 </details>
 
 <details><summary>Deep100M, 16 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_deep100M_cs16_r1.png)
+![](img/plots_10M_1G/tradeoffs_deep100M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>Deep100M, 32 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_deep100M_cs32_r1.png)
+![](img/plots_10M_1G/tradeoffs_deep100M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>Deep100M, 64 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_deep100M_cs64_r1.png)
+![](img/plots_10M_1G/tradeoffs_deep100M_cs64_r1.png)
 
 </details>
 
 <details><summary>bigann100M, 8 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_bigann100M_cs8_r1.png)
+![](img/plots_10M_1G/tradeoffs_bigann100M_cs8_r1.png)
 
 </details>
 
 <details><summary>bigann100M, 16 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_bigann100M_cs16_r1.png)
+![](img/plots_10M_1G/tradeoffs_bigann100M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>bigann100M, 32 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_bigann100M_cs32_r1.png)
+![](img/plots_10M_1G/tradeoffs_bigann100M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>bigann100M, 64 bytes / code</summary>
 
-![](img/plots_100M_1G/tradeoffs_bigann100M_cs64_r1.png)
+![](img/plots_10M_1G/tradeoffs_bigann100M_cs64_r1.png)
 
 </details>
+
 
 
 
