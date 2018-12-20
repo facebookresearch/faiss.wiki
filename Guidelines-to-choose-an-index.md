@@ -62,22 +62,16 @@ Where x is `4*sqrt(N)` to `16*sqrt(N)`, with N the size of the dataset. This jus
 
 _Supported on GPU: yes_
 
-## If 1M - 10M: `"...,IMI2x10,..."` 
+## If 1M - 10M: `"...,IVF65536_HNSW32,..."` 
 
-(here `x` is a literal x, not a number)
+IVF in combination with HNSW uses HNSW to do the cluster assignment. You will need between 30 * 65536 and 256 * 65536 vectors for training. 
 
-IMI also performs k-means with 2^10 centroids on the training vectors, but it does so independently on the first half and the second half of the vectors. This increases the number of clusters to 2^(2*10). You will need around 64 * 2^10 vectors for training.
+_Supported on GPU: no (on GPU, use IVF as above)_
 
-_Supported on GPU: no_
+## If 10M - 100M: `"...,IVF262144_HNSW32,..."` 
 
-## If 10M - 100M: `"...,IMI2x12,..."` 
+Same as above, replace 65536 with 262144 (2^18). Note that training is going to be slow.
 
-Same as above, replace 10 with 12.
+## If 100M - 1B: `"...,IVF1048576_HNSW32,..."` 
 
-_Supported on GPU: no_
-
-## If 100M - 1B: `"...,IMI2x14,..."` 
-
-Same as above, replace 10 with 14.
-
-_Supported on GPU: no_
+Same as above, replace 65536 with 1048576 (2^20). Training will be even slower!
