@@ -110,6 +110,10 @@ As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids),
 
 ![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r1.png)
 
+![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r10.png)
+
+![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r100.png)
+
 </details>
 
 <details><summary>bigann100M, 8 bytes / code</summary>
