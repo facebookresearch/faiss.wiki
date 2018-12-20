@@ -35,7 +35,15 @@ The memory (RAM) usage consists of:
 
 <details><summary>Deep10M, 8 bytes / code</summary>
 <p>
+try try
+
+<img src="img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png" />
+
+TTX
+
 ![](img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png)
+
+xxx 
 </p>
 </details>
 
