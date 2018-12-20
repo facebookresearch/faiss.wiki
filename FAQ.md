@@ -199,3 +199,9 @@ To do this:
 - normalize the vectors prior to searching them 
 
 Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2 = 2 - 2 * d_IP.
+
+## How can I do max Inner Product search on indexes support only L2?
+
+Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations.
+
+Note however that while mathematically equivalent, this may not interact well with quantization.
