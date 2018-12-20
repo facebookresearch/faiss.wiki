@@ -31,7 +31,9 @@ The memory (RAM) usage consists of:
 * invisible overheads: vector geometric reallocation buffer, etc. These are not reported because they are difficult to measure.
 
 <details><summary>Deep10M, 8 bytes / code</summary>
+
 ![](img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png)
+
 </details>
 
 <layout type="collapsible" collapsed="true">
