@@ -82,7 +82,7 @@ The memory (RAM) usage consists of:
 
 </details>
 
-= 100M datasets =
+## 100M datasets 
 
 As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids), IVF65536_HNSW32 and IVF262144_HNSW32.
 
