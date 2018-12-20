@@ -30,21 +30,8 @@ The memory (RAM) usage consists of:
 * the quantizer's size, inverted list pointers + length (at least 16 bytes per centroid), pecomputed tabels for PQ -- note that the new default for Faiss is to not compute tables if the tables are above 2GB in size (an arbitrary number that may be too big for small indexes or could be higher for bigger indexes). The overheads are reported in the caption as + a certain %.
 * invisible overheads: vector geometric reallocation buffer, etc. These are not reported because they are difficult to measure.
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png)
-
-
 <details><summary>Deep10M, 8 bytes / code</summary>
-<p>
-try try
-
-<img src="img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png" />
-
-TTX
-
 ![](img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png)
-
-xxx 
-</p>
 </details>
 
 <layout type="collapsible" collapsed="true">
