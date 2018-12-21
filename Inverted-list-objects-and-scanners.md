@@ -110,10 +110,6 @@ There is an indirection table that maps list ids to an offset in the file.
 Since the data is memory-mapped, there is no need to explicitly fetch the data from disk.
 However, the prefetch function is useful to exploit parallel reads on distributed file systems.
 
-See here how a set of normal inverted lists can be merged into an OnDiskInvertedLists: 
-
-https://phabricator.intern.facebook.com/diffusion/FBS/browse/master/fbcode/experimental/deeplearning/faiss_100B_demo/tools/merge_to_ondisk.py
-
 Interestingly, a "normal" `IndexIVF` can be loaded into an `OnDiskInvertedLists` by setting the `IO_FLAG_MMAP` flag to `read_index`.
 This makes it possible to load an arbitrary number of indexes without worrying about whether they fit in RAM.
 
