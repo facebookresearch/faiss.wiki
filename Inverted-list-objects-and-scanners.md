@@ -1,3 +1,12 @@
+This page introduces two low-level (ie. only C++) APIs to generalize the inverted list storage. 
+This is useful eg. to store lists in a key-value database. 
+
+The `InvertedLists` abstract class defines how inverted lists are accessed from the search code. 
+Any object that offers this interface can be used to store the lists. 
+
+The `InvertedListsScanner` offers even finer-grained access because the scanning function can be called on user-provided id and code tables. 
+
+
 # Recap about `IndexIVF`
 
 The `IndexIVF` class (and its children) is used for all large-scale applications of Faiss. 
@@ -107,3 +116,104 @@ https://phabricator.intern.facebook.com/diffusion/FBS/browse/master/fbcode/exper
 
 Interestingly, a "normal" `IndexIVF` can be loaded into an `OnDiskInvertedLists` by setting the `IO_FLAG_MMAP` flag to `read_index`.
 This makes it possible to load an arbitrary number of indexes without worrying about whether they fit in RAM.
+
+
+# The `InvertedListScanner` object
+
+The inverted list scanning can be controlled outside of Faiss. 
+This makes is unnecessary to implement the list access functions as callbacks, which is not always convenient. 
+
+To support this, Faiss offers: 
+
+- an `encode_vector` function that computes the inverted list codes into an array that can be used to populate inverted lists that are not managed by Faiss
+
+- an `InvertedListScanner` object that can be obtained from an IndexIVF class. It can scan lists or compute a single query-to-code distance.
+
+This access is at a very low level, but the user has total control over the scanning without having to implement callbacks as with the `InvertedLists` object.
+
+## Encoding vectors
+
+To encode the vectors, the calling code should: 
+
+- quantize the vector to find the inverted list where it has to be stored
+
+- call `encode_vectors` to actually encode it. 
+
+Both functions operate on batches for efficiency.
+
+
+Here is a simplified code that adds `nb` vectors stored in `xb` to custom inverted lists:
+```c++
+// size nb
+idx_t *list_nos = ... ; 
+// find inverted list numbers 
+index_ivf.quantizer->assign (nb, xb, list_nos);
+
+// size index->code_size * nb
+uint8_t *codes = ...; 
+// compute the codes to store
+index->encode_vectors (nb, xb, list_nos, codes);
+
+// populate the custom inverted lists 
+for (idx_t i = 0; i < nb; i++) {
+      idx_t list_no = list_nos[i]; 
+      // allocate a new entry in the inverted list list_no
+      // get a pointer to the new entry's id and code
+      idx_t * id_ptr = ... 
+      uint8_t * code_ptr =  ...
+      // assume the vectors are numbered sequentially
+      *ids = i; 
+      memcpy (code_ptr, codes + i * index->code_size, index->code_size);
+}
+```
+
+
+See here for an example: [test_lowlevel_ivf.cpp (add)](https://github.com/facebookresearch/faiss/blob/master/tests/test_lowlevel_ivf.cpp#L115)
+
+## Searching 
+
+To perform a search, there are several loop levels. 
+
+Here is a simplified code that performs the query. It queries `nq` vectors `xq` in `index`. 
+
+```c++
+// size nprobe * nq
+float * q_dis =  ...
+idx_t *q_lists = ...
+// perform quantization manually
+index.quantizer->search (nq, xq, nprobe, q_dis, q_lists); 
+
+// get a scanner object
+scanner = index.get_InvertedListScanner();
+
+// allocate result arrays (size k * nq), properly initialized
+idx_t *I = ...
+float *D = ...
+
+// loop over queries
+for (idx_t i = 0; i < nq; i++) {
+    // set the current query
+    scanner->set_query (xq + i * d);
+
+    // loop over inverted lists for this query
+    for (int j = 0; j < nprobe; j++) {
+        // set the current inverted list
+        int list_no = q_lists[i * nprobe + j];
+        scanner->set_list (list_no, q_dis[i * nprobe + j]);
+
+        // get the inverted list from somewhere
+        long list_size = ...
+        idx_t *ids = ....
+        uint8_t *codes = ....
+        // perform the scan, updating result lists
+        scanner->scan_codes (list_size, codes, ids, D + i * k, I + i * k, k); 
+   }
+   // re-order heap in decreasing order
+   maxheap_reorder (k, D + i * k, I + i * k);
+}
+```
+
+See details here:  [test_lowlevel_ivf.cpp (search)](https://github.com/facebookresearch/faiss/blob/master/tests/test_lowlevel_ivf.cpp#L152)
+
+
+The scanner object is not thread-safe, but several of them can be used to process queries or inverted lists in parallel (see the same test for an example).
