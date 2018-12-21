@@ -158,7 +158,7 @@ for (idx_t i = 0; i < nb; i++) {
       idx_t * id_ptr = ... 
       uint8_t * code_ptr =  ...
       // assume the vectors are numbered sequentially
-      *ids = i; 
+      *id_ptr = i; 
       memcpy (code_ptr, codes + i * index->code_size, index->code_size);
 }
 ```
