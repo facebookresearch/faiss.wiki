@@ -40,7 +40,7 @@
 
 [Threads and asynchronous calls](Threads-and-asynchronous-calls)
 
-[Inverted list objects](Inverted-list-objects-and-scanners)
+[Inverted list objects and scanners](Inverted-list-objects-and-scanners)
 
 [Known issues](Known-issues)
 
