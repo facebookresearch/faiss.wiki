@@ -25,7 +25,7 @@ If queries are submitted one by one, then they are executed in the calling threa
 
 However it is very inefficient to call batches of queries from multiple threads, this will spawn more threads than cores. 
 
-## Performance of internal threading (OpenML)
+## Performance of internal threading (OpenMP)
 
 Choosing the number of OpenMP threads is not always obvious. There are architectures where setting **fewer** threads than cores results in significantly **more** efficient execution. For example, on an Intel E5-2680 v2, it is useful to set the number of threads to 20 rather than the default 40.
 
