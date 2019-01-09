@@ -1,4 +1,36 @@
 
+# Math/algorithmic questions
+
+
+## How can I index vectors for cosine distance?
+
+This means "cosine similarity", in fact. 
+
+To do this: 
+- build an index with `METRIC_INNER_PRODUCT`
+- normalize the vectors prior to adding them to the index (with `faiss.normalize_L2` in Python)
+- normalize the vectors prior to searching them 
+
+Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2 = 2 - 2 * d_IP.
+
+## How can I do max Inner Product search on indexes support only L2?
+
+Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations.
+
+Note however that while mathematically equivalent, this may not interact well with quantization.
+
+## Why do I get weird results with brute force search on vectors with large components?
+
+Keep in mind that floating-point computations are prone to round-off errors. These are particularly visible when floats of different magnitudes are added ("catastrophic cancellation"). 
+
+Two examples: 
+
+- if components of a vector are large and slightly different, and the decomposition `||x-y||^2 = ||x||^2 + ||y||^2 - 2 * <x, y>` is used (this is the case with `IndexFlat` with batches of > 20 query vectors), then the differences are may be cancelled out, see [this example](https://gist.github.com/mdouze/efc94c57e2302469287b9d1a2501d277). A workaround is to center the vector components, which does not change the distances but improves the problem's conditioning. 
+
+- if some components are much larger than others, then during accumulation of distances, smaller components may be cancelled out, see [this example](https://gist.github.com/mdouze/a1ecc330a7c0685e25916bcb526007f1). Here there is no real workaround. Fortunately it happens mostly with vectors that are far apart, and thus are typically relevant for similarity search.
+
+A formalization of finite precision computations: see chapter 2.7 in the book "Matrix computations", Golub & van Loan, Hopkins univ press.
+
 # Questions on the API 
 
 ## Can searches and additions be performed concurrently form several threads?
@@ -188,20 +220,3 @@ If you use GPU indices, replace `ParameterSpace` with `GpuParameterSpace`.
 
 **WARNING**: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
 This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
-
-## How can I index vectors for cosine distance?
-
-This means "cosine similarity", in fact. 
-
-To do this: 
-- build an index with `METRIC_INNER_PRODUCT`
-- normalize the vectors prior to adding them to the index (with `faiss.normalize_L2` in Python)
-- normalize the vectors prior to searching them 
-
-Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2 = 2 - 2 * d_IP.
-
-## How can I do max Inner Product search on indexes support only L2?
-
-Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations.
-
-Note however that while mathematically equivalent, this may not interact well with quantization.
