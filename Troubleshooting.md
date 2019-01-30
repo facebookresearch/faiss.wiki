@@ -81,4 +81,23 @@ The search performance with OpenBLAS can degrade seriously because of a bad inte
 
 This has been fixed in version 1.4.0, that introduced automatic tracking of c++ references in Python. If you see this error in a version >=1.4.0, please report it as an issue. 
  
+## No GPU Faiss
 
+The most common symptom is:
+```
+AttributeError: module 'faiss' has no attribute 'StandardGpuResources'
+```
+because `StandardGpuResources` is the GPU-specific object that is most often accessed first.
+
+The current behavior of Faiss is to try to load the GPU Faiss and fallback to CPU if that fails. 
+This is irrespective of whether Faiss was compiled with GPU support or not. 
+No error is reported in case of failure. 
+
+To actually see the error message, use
+```
+from faiss import _swigfaiss_gpu
+```
+which will output a more interpretable message like
+```
+ImportError: libcudart.so.9.2: cannot open shared object file: No such file or directory
+```
