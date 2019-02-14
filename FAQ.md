@@ -91,7 +91,7 @@ When applying k-means algorithm to cluster n points to k centroids, there are se
 
 - n < min_points_per_centroid * k: this produces the warning above. It means that usually there are too few points to reliably estimate the centroids. This may still be ok if the dataset to index is as small as the training set.
 
-- n < max_points_per_centroid * k: confort zone
+- n < max_points_per_centroid * k: comfort zone
 
 - n > max_points_per_centroid * k: there are too many points, making k-means unnecessarily slow. Then the training set is sampled. 
 
