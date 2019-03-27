@@ -25,6 +25,8 @@ This is all what Faiss is about. It can also:
 
 - perform maximum inner product search argmax_i <x, x_i> instead of minimum Euclidean search. 
 
+- return all elements that are within a given radius of the query point (range search)
+
 # Research foundations of Faiss
 
 Faiss is based on years of research. Most notably it implements: 
