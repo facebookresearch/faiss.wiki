@@ -34,3 +34,18 @@ It can be replaced with a GPU index ([example](https://github.com/facebookresear
 
 # Precomputed tables in IVFPQ 
 
+PQ search boils down to doing look-ups in distance tables (as explained in the original paper [“Product quantization for nearest neighbor search”](https://hal.inria.fr/inria-00514462v2/document)). 
+
+For the IVFPQ, an additional level of pre-computation can be done to speed up the construction of these tables. 
+This is explained in ["Billion-scale similarity search with GPUs"](https://arxiv.org/abs/1702.08734), section 5.2. 
+There is a tradeoff between memory usage to store the additional tables and speed: 
+
+- on CPU, it is governed by `IndexIVFPQ.use_precomputed_table`. It takes 4 possible values: -1=disable, 0=decide heuristically (default: use tables only if they are < `IndexIVFPQ::precomputed_tables_max_bytes`, set to 2GB by default); 1=enable (size 256 * nlist * M); 2=specific version for the `MultiIndexQuantizer` that is much more compact. 
+Calling `precompute_table()` takes `use_precomputed_table` into account and updates the data for the next search.
+
+- on GPU, precomputed tables are enabled if the `GpuIndexIVFConfig::usePrecomputedTables` is set to true at construction. 
+The setting can be changed at runtime with `GpuIndexIVF::setPrecomputedCodes(bool enable)`. 
+
+
+
+
