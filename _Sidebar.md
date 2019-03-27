@@ -42,7 +42,7 @@
 
 [Inverted list objects and scanners](Inverted-list-objects-and-scanners)
 
-[Known issues](Known-issues)
+[Implementation notes](Implementation-notes)
 
 ## Typical use cases and benchmarks
 
