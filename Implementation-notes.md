@@ -19,7 +19,18 @@ Note that solution 2 may be less stable numerically than 1 for vectors of very d
 
 # k-means implementation
 
+k-means is implemented in the [Clustering object](https://github.com/facebookresearch/faiss/blob/master/Clustering.h)
 
+After initialization, the k-means iterates two operations: 
+ 
+- assign training points to centroids
+
+- recompute centroids as the center of mass of the points they are assigned to.
+
+In terms of performance, the first operation is the most costly (by far). 
+Incidentally, it can be performed by any index, since it is a nearest-neighbor search of the vectors to the centroids. 
+Therefore the index is a parameter of the Clustering train method.
+It can be replaced with a GPU index ([example](https://github.com/facebookresearch/faiss/blob/master/benchs/kmeans_mnist.py#L45)) or a HNSW index ([example](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_hnsw.py#L172)). 
 
 # Precomputed tables in IVFPQ 
 
