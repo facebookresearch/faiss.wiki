@@ -42,6 +42,8 @@
 
 [Inverted list objects and scanners](Inverted-list-objects-and-scanners)
 
+[Brute force search without an index](Brute-force-search-without-an-index)
+
 [Implementation notes](Implementation-notes)
 
 ## Typical use cases and benchmarks
