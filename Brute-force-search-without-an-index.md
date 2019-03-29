@@ -23,3 +23,14 @@ An additional advantage is that it takes both CPU and GPU resident data as input
 
 An example usage in python, from pytorch GPU data is here: [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/gpu/test/test_pytorch_faiss.py)
 
+Note that on GPU, the synchronization is needed because Faiss uses a non-default CUDA stream. 
+The easiest workaround is to force it to use the default stream. This is done via  
+```
+res = faiss.StandardGpuResources()
+res.setDefaultNullStreamAllDevices()
+```
+Also, by default the amount of memory allocated by the resource object is too large for simple brute force. You can set: 
+```
+res.setTempMemory(64 * 1024 * 1024)
+```
+ie. use only 64M (if that is not enough, try a few other values, according to some reports setting to 0 works just fine).
