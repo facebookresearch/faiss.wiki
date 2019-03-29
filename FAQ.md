@@ -19,6 +19,14 @@ Vectors can be transformed by adding one dimension so that max IP search becomes
 
 Note however that while mathematically equivalent, this may not interact well with quantization.
 
+## How can I get constructive criticism about my data?
+
+To analyze a matrix, print
+
+`MatrixStats(my_matrix).comments`
+
+this will output some (hopefully readable) comments on the matrix content: are there NaNs? Duplicate vectors? Constant dimensions? Are the vectors normalized? It is always useful to run this when faced with some weird behavior in Faiss.
+
 ## Why do I get weird results with brute force search on vectors with large components?
 
 Keep in mind that floating-point computations are prone to round-off errors. These are particularly visible when floats of different magnitudes are added ("catastrophic cancellation"). 
