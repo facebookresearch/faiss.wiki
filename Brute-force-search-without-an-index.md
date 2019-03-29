@@ -14,7 +14,7 @@ The functions take a matrix of database vectors and a matrix of query vectors an
 
 On CPU, the relevant function is `knn_L2sqr` or `knn_inner_product`.
 
-Example usage: TODO
+Example usage in Python: [this gist](https://gist.github.com/mdouze/8e47d8a5f28280df7de7841f8d77048d)
 
 ## Brute force search on GPU 
 
