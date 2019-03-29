@@ -4,7 +4,7 @@ This makes it possible to:
 
 - avoid having two copies of the same data in memory
 
-- do updated on the data between searches. 
+- do updates on the data between searches. 
 
 Faiss provides low-level functions to do the brute-force search in this context. 
 
