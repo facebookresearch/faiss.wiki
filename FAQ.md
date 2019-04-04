@@ -23,7 +23,10 @@ Note however that while mathematically equivalent, this may not interact well wi
 
 To analyze a matrix, print
 
-`MatrixStats(my_matrix).comments`
+
+`MatrixStats(my_matrix).comments` (Python)
+
+`MatrixStats(n, d, my_matrix).comments` (C++)
 
 this will output some (hopefully readable) comments on the matrix content: are there NaNs? Duplicate vectors? Constant dimensions? Are the vectors normalized? It is always useful to run this when faced with some weird behavior in Faiss.
 
