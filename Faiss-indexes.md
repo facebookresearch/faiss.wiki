@@ -18,7 +18,7 @@ The basic indexes are given hereafter:
 The index can be constructed explicitly with the class constructor, or by using `index_factory`.
 
 
-## Cell-probe methods
+## Cell-probe methods (`IndexIVF*` indexes) 
 
 A typical way to speed-up the process at the cost of loosing the guarantee to find the nearest neighbor is to employ a partitioning technique such as k-means. The corresponding algorithms are sometimes referred to as cell-probe methods.
 
@@ -29,31 +29,41 @@ We use a partition-based method based on Multi-probing (a reminiscent variant of
 - At query time, a set of `nprobe` inverted lists is selected
 - The query is compared to each of the database vector assigned to these lists.
 
-Doing so, only a fraction of the database is compared to the query: as a first approximation, this fraction is `nprobe/ncells`, but note that this approximation is usually under-estimated because the inverted lists have not equal lengths.
+Doing so, only a fraction of the database is compared to the query: as a first approximation, this fraction is `nprobe/ncells`, but this approximation is usually under-estimated because the inverted lists have not equal lengths.
 The failure case appears when the cell of the nearest neighbor of a given query is not selected.
 
-In C++, the corresponding index is the index `IndexIVFFlat`.
+The constructor takes an index as a parameter (the `quantizer` or coarse quantizer), which is used to do the assignment to the inverted lists. The query is searched in this index, and the returned vector id(s) are the inverted list(s) that should be visited.
 
-The constructor takes an index as a parameter, which is used to do the assignment to the inverted lists. The query is searched in this index, and the returned vector id(s) are the inverted list(s) that should be visited.
-
-## Cell probe method with a flat index as coarse quantizer
+### Cell probe method with a flat index as coarse quantizer
 
 Typically, one would use a Flat index as coarse quantizer. The train method of the IndexIVF adds the centroids to the flat index. The `nprobe` is specified at query time (useful for measuring trade-offs between speed and accuracy).
 
-**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (`ncentroids * d` for a plain k-means) with the number of exact distance computations performed when parsing the inverted lists (in the order of `kprobe / ncells * n * C`, where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `ncentroids = C * sqrt (n)`.
-
-NOTE: Under the hood, `IndexIVFKmeans` and `IndexIVFSphericalKmeans` are not objects but functions that return `IndexIVFFlat` objects that a properly set up.
+**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (`ncentroids * d` for a plain k-means) with the number of distance computations performed when parsing the inverted lists (in the order of `kprobe / ncells * n * C`, where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `ncentroids = C * sqrt (n)`.
 
 WARNING: partitioning methods are prone to suffer the curse of dimensionality. For truly high-dimensional data, achieving good recall requires to have a very large number of probes.
 
-### Relationship with LSH
+### Encoding of vectors in an `IndexIVF`
+
+The elements of inverted lists are encoded vectors (+ the corresponding vector id). 
+The encoding is mainly to make the vectors more compact.
+Those elements are just scanned sequentially, and the search function returns the top-k smallest distances seen so far.
+
+The available encodings are (from least to strongest compression): 
+
+- no encoding at all (`IndexIVFFlat`): the vectors are stored without compression;
+- 16-bit float encoding (`IndexIVFScalarQuantizer` with `QT_fp16`): the vectors are compressed to 16-bit floats, which may cause some loss of precision;
+- 8-bit integer encoding (`IndexIVFScalarQuantizer` with `QT_8bit`): the vector elements are quantized uniformly in 256 levels;
+- 4-bit integer encoding (`IndexIVFScalarQuantizer` with `QT_4bit`): vectors quantized to 16 levels;
+- PQ encoding (`IndexIVFPQ`): vectors are split into sub-vectors that are each quantized to a 8-bit integer. See the example below.
+
+## Relationship with LSH
 
 The most popular cell-probe method is probably the original Locality Sensitive Hashing method referred to as  [E2LSH] (http://www.mit.edu/~andoni/LSH/). However this method and its derivatives suffer from two drawbacks:
 
 - They require a lot of hash functions (=partitions) to achieve acceptable results, leading to a lot of extra memory. Memory is not cheap.
 - The hash function are not adapted to the input data. This is good for proofs but leads to suboptimal choice results in practice.
 
-## Binary codes
+### Binary codes
 
 In C++, a LSH index (binary vector mode, See Charikar STOC'2002) is declared as follows:
 
