@@ -46,6 +46,14 @@ Calling `precompute_table()` takes `use_precomputed_table` into account and upda
 - on GPU, precomputed tables are enabled if the `GpuIndexIVFConfig::usePrecomputedTables` is set to true at construction. 
 The setting can be changed at runtime with `GpuIndexIVF::setPrecomputedCodes(bool enable)`. 
 
+# PCA matrix computation
+
+The PCA matrix is computed by: 
+
+- if there are more training points than dimensions: compute the covariance matrix, then use the LAPACK dsyev to extract the eigenvalues and vectors.
+
+- if there are more dimensions than training points: compute the Gram matrix (pairwise dot products of training vectors), and extract the eigenvalues and vectors from that. 
+
 
 
 
