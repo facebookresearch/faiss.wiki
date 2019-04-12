@@ -20,6 +20,8 @@
 
 [Basic indexes](Faiss-indexes)
 
+[Binary indexes](Binary-indexes)
+
 [Composite indexes](Faiss-indexes-(composite))
 
 [Pre- and post-processing](Pre--and-post-processing)
