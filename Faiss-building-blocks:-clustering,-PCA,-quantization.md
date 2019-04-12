@@ -9,7 +9,7 @@ ncentroids = 1024
 niter = 20
 verbose = True
 d = x.shape[1]
-kmeans = faiss.Kmeans(d, ncentroids, niter, verbose)
+kmeans = faiss.Kmeans(d, ncentroids, niter=niter, verbose=verbose)
 kmeans.train(x)
 ```
 
