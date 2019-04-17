@@ -1,6 +1,6 @@
 # Overview
 
-Binary embeddings are used for several applications at Facebook, most notably Xrayhash and Facer embeddings. Faiss supports indexing binary vectors (with Hamming distance) natively, with the `IndexBinaryFlat` and `IndexBinaryIVF` indexes (both inheriting from `IndexBinary`). 
+Faiss supports indexing binary vectors (with Hamming distance) natively, with the `IndexBinaryFlat` and `IndexBinaryIVF` indexes (both inheriting from `IndexBinary`). 
 
 Those indexes store the vectors as arrays of bytes, so that a vector of size `d` takes only `d / 8` bytes in memory. Note that at the moment, only vectors with sizes multiple of `8` are supported. Of course, you can round up the vector length if needed.
 
