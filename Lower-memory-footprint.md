@@ -12,7 +12,7 @@ In this case, since the vectors are not stored exactly, the distances that are r
 
 ```python
 nlist = 100
-m = 8                             # number of bytes per vector
+m = 8                             # number of subquantizers
 k = 4
 quantizer = faiss.IndexFlatL2(d)  # this remains the same
 index = faiss.IndexIVFPQ(quantizer, d, nlist, m, 8)
