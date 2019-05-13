@@ -32,7 +32,7 @@ print(I[-5:])
 
 ```lua
   nlist = 100
-  m = 8                             -- bytes per vector
+  m = 8                             -- number of subquantizers
   k = 4
   quantizer = faiss.IndexFlatL2(d)  -- this remains the same
   index = faiss.IndexIVFPQ(quantizer, d, nlist, m, 8)
@@ -52,7 +52,7 @@ print(I[-5:])
 ```c++
     int nlist = 100;
     int k = 4;
-    int m = 8;                             // bytes per vector
+    int m = 8;                             // number of subquantizers
     faiss::IndexFlatL2 quantizer(d);       // the other index
     faiss::IndexIVFPQ index(&quantizer, d, nlist, m, 8);
 
