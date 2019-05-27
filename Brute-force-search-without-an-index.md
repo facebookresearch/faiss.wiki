@@ -34,3 +34,12 @@ Also, by default the amount of memory allocated by the resource object is too la
 res.setTempMemory(64 * 1024 * 1024)
 ```
 ie. use only 64M (if that is not enough, try a few other values, according to some reports setting to 0 works just fine).
+
+## Combining the results from several searches
+
+When the number of query vectors is limited, the best indexing method is to not index at all and use brute force search. 
+This can be problematic when the dataset vectors do not fit in RAM or GPU RAM. 
+In that case, it is efficient to search the `xq` vectors in slices `xb` of the database vectors. 
+To maintain the top-k nearest neighbors seen so far, use a `ResultHeap` structure: 
+
+https://github.com/facebookresearch/faiss/blob/master/benchs/bench_all_ivf/datasets.py#L75
