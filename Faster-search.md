@@ -16,8 +16,7 @@ There are two parameters to the search method: `nlist`, the number of cells, and
 nlist = 100
 k = 4
 quantizer = faiss.IndexFlatL2(d)  # the other index
-index = faiss.IndexIVFFlat(quantizer, d, nlist, faiss.METRIC_L2)
-       # here we specify METRIC_L2, by default it performs inner-product search
+index = faiss.IndexIVFFlat(quantizer, d, nlist)
 assert not index.is_trained
 index.train(xb)
 assert index.is_trained
