@@ -124,3 +124,49 @@ This shows up as an impressive 83TiB memory map in top on the machine we run it 
 ```
 This just works from a python notebook on a modest server, no need for special server daemons because the distribution is taken care of by the distributed FS.
 
+# Search performance and statistics
+
+At this stage, the search performance of this index is quite low. A single query can take up to a few minutes. So now we have to improve that performance. 
+
+## Read patterns and speed
+
+Let's read a few hundred random rows from the matrix from several threads. For example for 16 threads this can be visualized as:
+
+[[1Tpage/gantt.png]]
+
+The x-axis is time (seconds) and the y-axis is what each thread is busy with. In blue is the time spent waiting for the first byte to arrive, and in green is the subsequent time spent to read the whole inverted list. Since there is more green than blue, it is obvious that throughput is more important than latency (seek time). We also observed that to read a fixed number of inverted lists, 32 threads are optimal.
+
+## Impact on search speed
+
+Each search retrieves nprobe inverted lists and scans them to compute distances. Each distance computation requires to read 54 bytes. Thus, the number of distances and amount of memory scanned is not uniform across queries. To investigate search time in real cases, we look at the search time as a function of the number of computed distances, over a few hundred queries at `nprobe=64`. This gives: 
+
+[[1Tpage/query_time_nbdistances.png]]
+
+o it turns out that there are a few queries that are very slow. They scan almost 1B elements sequentially! In fact, reading 1B elements, or 54GB of data, in 120 s is actually quite efficient (500 MiB/s from disk). Why are they reading so much data? 
+It turns out that the inverted lists sizes are unbalanced. The list lengths, sorted by size look like: 
+
+[[1Tpage/invlist_size.png]]
+
+ie. there are <10 lists that have more than 100M elements, when the average list length is 150k! 
+However, how comes that these lists appear in 4 out of a few hundred queries? If list sampling was uniform, they should not be hit so often? 
+
+This is a well known effect in inverted files: the longest inverted lists are also the ones that are most likely to be accessed. Since the inverted list sizes reflect the data distribution, an imbalance in the list sizes has a quadratic effect on search time. 
+
+To work around the performance issue, we de-duplicated the 30 largest inverted lists. In addition to some tweaking of the threading, and a proper warm-up of the memory maps, this brings down the average search time to ~2s for nprobe=64 or ~20s for nprobe=512. 
+
+This is a data transfer rate of 250-300 MiB / s, which is already high, so it is unlikely we can do much better on a single machine. However, it would be nice it we could be a little faster than that, because in reality we will use it at nprobe=512.
+
+## Distributed setting
+
+Since the limiting factor is data access, the obvious workaround is to distribute the search over several machines and recombine the results. Thus, we implemented a client-server version of the search, and started up 20 servers. The master and the 20 slaves operate on exactly the same index. 
+
+At query time, the master finds the 512 lists to scan. Then it instructs the 20 slaves to scan each a subset of the lists.  The load is balanced so that each server has approximately the same amount of data to load. They then send back the the results to the main machine. 
+
+This results in a search speed of 2 to 6s per query for `nprobe=512`. When batching the searches and setting `nprobe=64`, this can be reduced to 1s per query.
+
+# Conclusion
+
+This study is a proof-of-concept for the PhotoDNA index. It showed that vanilla Faiss with an on-disk file-based storage can be used with interactive performance. 
+
+The code for these experiments can be found here: TODO. 
+It runs at scale 1/1000th on the Deep1B dataset.
