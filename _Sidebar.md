@@ -56,7 +56,7 @@
 
 [Indexing 1G vectors](Indexing-1G-vectors)
 
-[Indexing 1T vectprs](Indexing-1T-vectors)
+[Indexing 1T vectors](Indexing-1T-vectors)
 
 ## Additional information
 
