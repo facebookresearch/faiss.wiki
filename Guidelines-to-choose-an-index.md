@@ -46,9 +46,9 @@ If storing the whole vectors is too expensive, this performs two operations:
 
 Therefore the total storage is `x` bytes per vector. 
 
-`SQ4` and `SQ6` are aslo supported (for 4 or 6 bits per vector component). 
+`SQ4` and `SQ6` are also supported (for 4 or 6 bits per vector component). 
 
-_Supported on GPU: no_
+_Supported on GPU: yes (except SQ6)_
 
 ## If very important, then `"OPQx_y,...,PQx"`
 
