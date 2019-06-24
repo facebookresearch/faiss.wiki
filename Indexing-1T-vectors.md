@@ -1,4 +1,5 @@
 This is a case study on how to index 1T vectors.
+1 trillion is 1000 billion vectors. Because it is so large scale, we did not do a grid search on parameters to select the best type of index. Instead we run small-scale experiments to validate the approach before building the final index in one pass.
 
 ## Context
 
@@ -55,7 +56,8 @@ a spectral hashing codec: vectors are transformed by a random rotation. Then eac
 variants of the scalar quantizer: we added a 6-bit per component variant, and a variant where the vectors are not encoded relative to the centroid. 
 We then use the codecs in an IndexIVF with K=10M centroids, and nprobe=512. We do experiments on just 10M queries and 10M database. This gives a precision-recall plot:
 
-[[img/1Tpage/pr_plot.png]]
+[[img/1Tpage/pr_plot.jpg]]
+
 _(Precision-recall. Note that the different codecs also have very different code sizes.)_
 
 
