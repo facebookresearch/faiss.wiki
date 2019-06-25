@@ -1,9 +1,9 @@
-This is a case study on how to index 1T vectors.
+This is a case study on how to index 1.5T vectors.
 1 trillion is 1000 billion vectors. Because it is so large scale, we did not do a grid search on parameters to select the best type of index. Instead we run small-scale experiments to validate the approach before building the final index in one pass.
 
 ## Context
 
-We are given a database of 1T vectors of 144 dimensions. The vectors are already quantized with a scalar quantizer to 1 uint8 per component (ie. the vectors occupy 144 bytes).
+We are given a database of 1.5T vectors of 144 dimensions. The vectors are already quantized with a scalar quantizer to 1 uint8 per component (ie. the vectors occupy 144 bytes).
 
 The context is quite specific because the requirements are unusual: 
 - storage is on disk instead of in RAM. Flash vs. spinning disk can be discussed, but we cannot afford to put the index in RAM.
@@ -77,13 +77,13 @@ We chose the codec that offers precision > 90% and recall> 99.9% for the lowest 
 
 ## Conclusion
 
-This is the end of the small-scale experiments. We chose the partition and the codec, resulting in a setting that will hopefully scale to 1T vectors. 
+This is the end of the small-scale experiments. We chose the partition and the codec, resulting in a setting that will hopefully scale to 1.5T vectors. 
 
 The result of this stage is an empty Faiss index with the proper preprocessing, quantizer, and codec, ready for use. 
 
 # Building the index
 
-It is helpful to see the index of 1T vectors as a 10M-by-1T sparse matrix. Each vector in the index corresponds to one column with a single non-empty entry corresponding to the centroid that vector was assigned to. The entry contains the 54-byte code and a 8-byte fbid for the entry. 
+It is helpful to see the index of 1.5T vectors as a 10M-by-1.5T sparse matrix. Each vector in the index corresponds to one column with a single non-empty entry corresponding to the centroid that vector was assigned to. The entry contains the 54-byte code and a 8-byte id for the entry. 
 Thus, the matrix will occupy 84TiB on disk. Of course, we use a large distributed file system to store this data. Note that in these experiments, we use relatively cheap spinning disk because we do not need fast random access to the data.
 
 The storage of the matrix is in Compressed Sparse Row (CSR) format. This is equivalent to an inverted index, where each row corresponds to an inverted lists (aka posting list). 
@@ -100,7 +100,7 @@ We run 2000 cluster jobs to index the fractions. They just pull the data from th
 At this point we are moving to an on-disk representation (`OnDiskInvertedLists`). This means that the data of an index is stored on disk, and memory mapped. This makes it possible to have indexes larger than RAM, at the cost of slower accesses. Also, the limiting factor of all operations is read and write speed on disk. To set expectations: for sequential reads on a quiet day, our distributed FS can sustain 200-700 MiB / s from a single host. 
 
 Faiss now has a functionality where `OnDiskInvertedList`'s can be concatenated into a big index (as in `numpy.hstack`), so the 2000 indexes can already be used as a single index. However: 
-- the metatdata of 2000 indexes (begin and end pointer of each list) is too large to fit in a 256G RAM server!
+- the metatdata of 2000 indexes (begin and end pointer of each list) is too large to fit in a server with 256G RAM!
 - even if it would fit, the search would be horribly slow because scanning a single row of the matrix would require 2000 disk seeks.
 
 Therefore, the data needs to be re-organized.
@@ -143,7 +143,7 @@ The x-axis is time (seconds) and the y-axis is what each thread is busy with. In
 
 ## Impact on search speed
 
-Each search retrieves nprobe inverted lists and scans them to compute distances. Each distance computation requires to read 54 bytes. Thus, the number of distances and amount of memory scanned is not uniform across queries. To investigate search time in real cases, we look at the search time as a function of the number of computed distances, over a few hundred queries at `nprobe=64`. This gives: 
+Each search retrieves `nprobe` inverted lists and scans them to compute distances. Each distance computation requires to read 54 bytes. Thus, the number of distances and amount of memory scanned is not uniform across queries. To investigate search time in real cases, we look at the search time as a function of the number of computed distances, over a few hundred queries at `nprobe=64`. This gives: 
 
 [[img/1Tpage/query_time_nbdistances.jpg]]
 
@@ -157,9 +157,9 @@ However, how comes that these lists appear in 4 out of a few hundred queries? If
 
 This is a well known effect in inverted files: the longest inverted lists are also the ones that are most likely to be accessed. Since the inverted list sizes reflect the data distribution, an imbalance in the list sizes has a quadratic effect on search time. 
 
-To work around the performance issue, we de-duplicated the 30 largest inverted lists. In addition to some tweaking of the threading, and a proper warm-up of the memory maps, this brings down the average search time to ~2s for nprobe=64 or ~20s for nprobe=512. 
+To work around the performance issue, we de-duplicated the 30 largest inverted lists. In addition to some tweaking of the threading, and a proper warm-up of the memory maps, this brings down the average search time to ~2s for `nprobe`=64 or ~20s for `nprobe`=512. 
 
-This is a data transfer rate of 250-300 MiB / s, which is already high, so it is unlikely we can do much better on a single machine. However, it would be nice it we could be a little faster than that, because in reality we will use it at nprobe=512.
+This is a data transfer rate of 250-300 MiB / s, which is already high, so it is unlikely we can do much better on a single machine. However, it would be nice it we could be a little faster than that, because in reality we will use it at `nprobe`=512.
 
 ## Distributed setting
 
@@ -171,7 +171,7 @@ This results in a search speed of 2 to 6s per query for `nprobe=512`. When batch
 
 # Conclusion
 
-This study is a proof-of-concept for the PhotoDNA index. It showed that vanilla Faiss with an on-disk file-based storage can be used with interactive performance. 
+This study is a proof-of-concept for the index. It showed that vanilla Faiss with an on-disk file-based storage can be used with interactive performance. 
 
 The code for these experiments can be found here: TODO. 
 It runs at scale 1/1000th on the Deep1B dataset.
