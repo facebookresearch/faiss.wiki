@@ -16,6 +16,8 @@ We receive bug reports that are not actionable because impossible to reproduce. 
 
 Also, please consider the following notes on [how to productively report bugs](http://math-atlas.sourceforge.net/faq.html#utone).
 
+Do not send e-mails for Faiss support (or call us on the phone (!)): we will redirect you to the issues page of Faiss.
+
 ## Python errors
 
 **ImportError: No module named swigfaiss**
