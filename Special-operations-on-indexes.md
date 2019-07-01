@@ -18,6 +18,12 @@ Example: [test_index_composite.py](https://github.com/facebookresearch/faiss/blo
 
 Supported by `IndexFlat`, `IndexIVFFlat`, `IndexIVFPQ`, `IDMap`. 
 
+Note that there is a semantic difference when removing ids from sequential indexes vs. when removing them from an `IndexIVF`: 
+
+- for sequential indexes (`IndexFlat`, `IndexPQ`, `IndexLSH`), the removal operation shifts the ids of vectors above the removed vector id.
+
+- the `IndexIVF`s store the ids of vectors explicitly, so the ids of other vectors are not changed.
+
 ## Range search
 
 The method `range_search` returns all vectors within a radius around the query point (as opposed to the k nearest ones). Since the result lists for each query are of different sizes, it must be handled specially: 
