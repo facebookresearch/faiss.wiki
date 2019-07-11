@@ -1,7 +1,6 @@
 
 # Math/algorithmic questions
 
-
 ## How can I index vectors for cosine distance?
 
 This means "cosine similarity", in fact. 
@@ -41,6 +40,18 @@ Two examples:
 - if some components are much larger than others, then during accumulation of distances, smaller components may be cancelled out, see [this example](https://gist.github.com/mdouze/a1ecc330a7c0685e25916bcb526007f1). Here there is no real workaround. Fortunately it happens mostly with vectors that are far apart, and thus are hopefully not relevant for similarity search.
 
 A formalization of finite precision computations: see chapter 2.7 in the book "Matrix computations", Golub & van Loan, Hopkins univ press.
+
+## Analyzing accuracy issues with `IndexIVFPQ`
+
+`IndexIVFPQ` (aka `"IVFx,PQy"`) relies on vector compression and an inverted list that restricts the distance computations to just a fraction of the dataset. 
+If the accuracy of an `IndexIVFPQ` is too low:
+
+- set the `nprobe` to the number of centroids to scan the whole dataset instead, and see how it performs. Note that the default `nprobe` is 1, which is on the low side.
+
+- build `IndexIVFFlat` (aka `"IVFx,Flat"`) instead of `IndexIVFPQ` to see how much is lost in the vector compression. 
+
+The combination of both should yield 100% accuracy.
+
 
 # Questions on the API 
 
@@ -169,7 +180,7 @@ The proper choice of `nprobe` for IVF will depend upon your speed/accuracy trade
 ## Is PQ encoding with more or less than 8 bits per components supported?
 
 Currently, the support is: 
-- the `ProductQuantizer` object supports any code between `nbits=` 1 and 16. Codes between 1 and 8 bits will be encoded on 1 byte, codes between 9 and 16 bit will take 2 bytes, ie. space is wasted if nbit is not 8 or 16;
+- the `ProductQuantizer` object supports any code between `nbits=` 1 and 16. The code size of the M PQ indices is rounded up to a whole number of bytes, ie. PQ3x4 uses 2 bytes;
 - the `IndexPQ` supports the same;
 - the `IndexIVFPQ` supports only PQ with 8 bits;
 - the `MultiIndexQuantizer` supports up to 16 bits per code.
