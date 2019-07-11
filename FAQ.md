@@ -1,29 +1,3 @@
-- [Math/algorithmic questions](#math-algorithmic-questions)
-  * [How can I index vectors for cosine distance?](#how-can-i-index-vectors-for-cosine-distance-)
-  * [How can I do max Inner Product search on indexes support only L2?](#how-can-i-do-max-inner-product-search-on-indexes-support-only-l2-)
-  * [How can I get constructive criticism about my data?](#how-can-i-get-constructive-criticism-about-my-data-)
-  * [Why do I get weird results with brute force search on vectors with large components?](#why-do-i-get-weird-results-with-brute-force-search-on-vectors-with-large-components-)
-  * [Analyzing accuracy issues with `IndexIVFPQ`](#analyzing-accuracy-issues-with--indexivfpq-)
-- [Questions on the API](#questions-on-the-api)
-  * [Can searches and additions be performed concurrently form several threads?](#can-searches-and-additions-be-performed-concurrently-form-several-threads-)
-  * [Can vectors be removed from the index?](#can-vectors-be-removed-from-the-index-)
-  * [Why are searches with a single query vector slow?](#why-are-searches-with-a-single-query-vector-slow-)
-  * [In C++, do I need to keep a reference to the coarse quantizer around for an IndexIVFFlat/IndexIVFPQ/IndexIVFPQR index?](#in-c----do-i-need-to-keep-a-reference-to-the-coarse-quantizer-around-for-an-indexivfflat-indexivfpq-indexivfpqr-index-)
-  * [How can I distribute index building on several machines?](#how-can-i-distribute-index-building-on-several-machines-)
-- [Questions about training](#questions-about-training)
-  * [Can I ignore "WARNING clustering XXX points to YYY centroids"?](#can-i-ignore--warning-clustering-xxx-points-to-yyy-centroids--)
-  * [How many training points do I need for k-means?](#how-many-training-points-do-i-need-for-k-means-)
-  * [Can I used an index trained on some kind of data to index some other type of data of the same dimension?](#can-i-used-an-index-trained-on-some-kind-of-data-to-index-some-other-type-of-data-of-the-same-dimension-)
-  * [Is re-training an index supported?](#is-re-training-an-index-supported-)
-- [Other questions](#other-questions)
-  * [How can diversity be enforced on search results?](#how-can-diversity-be-enforced-on-search-results-)
-  * [Is it possible to dynamically exclude vectors based on some criterion?](#is-it-possible-to-dynamically-exclude-vectors-based-on-some-criterion-)
-  * [What does it mean when a search returns -1 ids?](#what-does-it-mean-when-a-search-returns--1-ids-)
-  * [Is PQ encoding with more or less than 8 bits per components supported?](#is-pq-encoding-with-more-or-less-than-8-bits-per-components-supported-)
-  * [How can I set nprobe on the sub-indexes of an `IndexShards` or `IndexProxy`?](#how-can-i-set-nprobe-on-the-sub-indexes-of-an--indexshards--or--indexproxy--)
-  * [How can I set nprobe on an "opaque" index?](#how-can-i-set-nprobe-on-an--opaque--index-)
-
-<!-- generated with https://ecotrust-canada.github.io/markdown-toc/ -->
 
 # Math/algorithmic questions
 
