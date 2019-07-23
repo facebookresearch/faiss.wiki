@@ -79,7 +79,7 @@ _Supported on GPU: no (on GPU, use IVF as above)_
 ## If 10M - 100M: `"...,IVF262144_HNSW32,..."` 
 
 Same as above, replace 65536 with 262144 (2^18). Note that training is going to be slow. 
-It is possible to do just the training on GPU, see XXXX.
+It is possible to do just the training on GPU, everything else running on CPU, see https://gist.github.com/mdouze/46d6bbbaabca0b9778fca37ed2bcccf6.
 
 ## If 100M - 1B: `"...,IVF1048576_HNSW32,..."` 
 
