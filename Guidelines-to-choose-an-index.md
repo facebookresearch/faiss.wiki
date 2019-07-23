@@ -58,7 +58,7 @@ _Supported on GPU: yes (except SQ6)_
 - `y` <= d, with d the dimension of the input vectors (preferable)
 - y <= 4*x (preferable)
 
-_Supported on GPU: yes (note: the OPQ transform is done in software, but it is not performance critical)_
+_Supported on GPU: yes (note: the OPQ transform is done on CPU, but it is not performance critical)_
 
 # How big is the dataset? 
 
@@ -78,7 +78,8 @@ _Supported on GPU: no (on GPU, use IVF as above)_
 
 ## If 10M - 100M: `"...,IVF262144_HNSW32,..."` 
 
-Same as above, replace 65536 with 262144 (2^18). Note that training is going to be slow.
+Same as above, replace 65536 with 262144 (2^18). Note that training is going to be slow. 
+It is possible to do just the training on GPU, see XXXX.
 
 ## If 100M - 1B: `"...,IVF1048576_HNSW32,..."` 
 
