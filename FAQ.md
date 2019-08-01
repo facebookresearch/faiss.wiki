@@ -14,7 +14,9 @@ Note that this is equivalent to using an index with `METRIC_L2`, except that the
 
 ## How can I do max Inner Product search on indexes support only L2?
 
-Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations.
+Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations. 
+See an implementation here [demo_IP_to_L2.ipynb](https://gist.github.com/mdouze/e4bdb404dbd976c83fe447e529e5c9dc)
+
 
 Note however that while mathematically equivalent, this may not interact well with quantization.
 
