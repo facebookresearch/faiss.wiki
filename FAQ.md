@@ -109,7 +109,7 @@ Note that if the index uses strong compression, this second solution may yield d
 
 Faiss does not support string ids for vectors (or any datatype other than 64-bit ints). 
 It is unlikely that this will change. 
-See #641 for a discussion of this topic.
+See [issue #641](https://github.com/facebookresearch/faiss/issues/641) for a discussion of this topic.
 
 # Questions about training 
 
