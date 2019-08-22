@@ -105,6 +105,12 @@ If the data on the different machines has a different distribution, then it may 
 
 Note that if the index uses strong compression, this second solution may yield distances that are hard to compare, and thus the overall indexing accuracy may be worse than doing a common training. YMMV.
 
+## Does Faiss support string ids?
+
+Faiss does not support string ids for vectors (or any datatype other than 64-bit ints). 
+It is unlikely that this will change. 
+See #641 for a discussion of this topic.
+
 # Questions about training 
 
 ## Can I ignore "WARNING clustering XXX points to YYY centroids"?
