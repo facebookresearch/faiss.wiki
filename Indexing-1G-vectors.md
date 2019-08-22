@@ -14,7 +14,7 @@ All experiments were performed with the code in [bench_all_ivf](https://github.c
 
 ## 10M datasets
 
-The search-time parameters were auto-tuned. The main parameter is the nprobe. Parameters that can be adjusted but are less improtant are efSearch=64 (for the IVFx_HNSWy) and max_codes=0 (for IMI) -- the values indicated here are reasonable defaults.
+The search-time parameters were auto-tuned. The main parameter is the nprobe. Parameters that can be adjusted but are less important are efSearch=64 (for the IVFx_HNSWy) and max_codes=0 (for IMI) -- the values indicated here are reasonable defaults.
 
 In terms of codes: 
 
