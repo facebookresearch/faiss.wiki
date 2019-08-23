@@ -49,7 +49,7 @@ For this case, we chose to use 10M centroids. This is more flexible than 1M. For
 
 ## Choosing the encoding 
 
-When stored at full size, the vectors takes 144 bytes per vector (+ 8 bytes for the fbid).  This is too big, so we are going to evaluate if some lossy compression would be acceptable.
+When stored at full size, the vectors takes 144 bytes per vector (+ 8 bytes for the id).  This is too big, so we are going to evaluate if some lossy compression would be acceptable.
 
 Faiss offers several encoding options, see here. In addition to the existing options, we tested:
 a spectral hashing codec: vectors are transformed by a random rotation. Then each component is quantized uniformly to an integer and the only the least significant bit is stored. The idea is that since we are interested only in very nearby vectors, this will act as a locality-sensitive hash. The main parameter is the period of the uniform quantizer. 
