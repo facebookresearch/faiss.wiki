@@ -22,6 +22,7 @@ GPU Faiss for a single GPU is not internally multi-CPU threaded.
 The best performance in terms of QPS is obtained when queries are submitted by batches.
 
 If queries are submitted one by one, then they are executed in the calling thread (this is currently the case for all indexes). So it is also relatively efficient to have multiple threads call `search` for singleton queries. 
+Python interface releases the Global Interpreter Lock for all calls, so using python multithreading will effectively use several cores. 
 
 However it is very inefficient to call batches of queries from multiple threads, this will spawn more threads than cores. 
 
