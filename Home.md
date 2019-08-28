@@ -4,14 +4,15 @@ Faiss is a library for efficient similarity search and clustering of dense vecto
 
 # What is similarity search?
 
-Given a set of vectors x_i in dimension d, Faiss build a data structure from it. 
+Given a set of vectors x_i in dimension d, Faiss build a data structure in RAM from it. 
 After the structure is constructed, when given a new vector x in dimension d it performs efficiently the operation:
 
 i = argmin_i ||x - x_i||
 
 where ||.|| is the Euclidean distance (L2).
 
-If Faiss terms, the data structure is an _index_, an object that has an _add_ method to add x_i vectors. Note that the x_i's are assumed to be fixed. 
+If Faiss terms, the data structure is an _index_, an object that has an _add_ method to add x_i vectors. 
+Note that the x_i's are assumed to be fixed. 
 
 Computing the argmin is the _search_ operation on the index. 
 
@@ -23,9 +24,11 @@ This is all what Faiss is about. It can also:
 
 - trade precision for speed, ie. give an incorrect result 10% of the time with a method that's 10x faster or uses 10x less memory
 
-- perform maximum inner product search argmax_i <x, x_i> instead of minimum Euclidean search. 
+- perform maximum inner product search argmax_i <x, x_i> instead of minimum Euclidean search. There is also limited support for other distances (L1, Linf, etc.). 
 
 - return all elements that are within a given radius of the query point (range search)
+
+- store the index on disk rather than in RAM.
 
 # Research foundations of Faiss
 
