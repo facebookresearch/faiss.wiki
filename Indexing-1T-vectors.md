@@ -173,5 +173,5 @@ This results in a search speed of 2 to 6s per query for `nprobe=512`. When batch
 
 This study is a proof-of-concept for the index. It showed that vanilla Faiss with an on-disk file-based storage can be used with interactive performance. 
 
-The code for these experiments can be found here: TODO. 
+The code for these experiments can be found here: [Distributed on-disk index](https://github.com/facebookresearch/faiss/tree/master/benchs/distributed_ondisk). 
 It runs at scale 1/1000th on the Deep1B dataset.
