@@ -12,7 +12,16 @@ To do this:
 
 Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2 = 2 - 2 * d_IP.
 
-## How can I do max Inner Product search on indexes support only L2?
+## How can I index vectors for Mahalanobis distance?
+
+The Mahalanobis distance is equivalent to L2 distance in a transformed space. 
+To transform to that space: 
+- compute the covariance matrix of the data 
+- multiply all vectors (query and database) by the inverse of the Cholesky decomposition of the covariance matrix. 
+
+Example here: [mahalnobis_to_L2.ipynb](https://gist.github.com/mdouze/6cc12fa967e5d9911580ef633e559476)
+
+## How can I do max Inner Product search on indexes that support only L2?
 
 Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations. 
 See an implementation here [demo_IP_to_L2.ipynb](https://gist.github.com/mdouze/e4bdb404dbd976c83fe447e529e5c9dc).
