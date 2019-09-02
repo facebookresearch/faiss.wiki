@@ -18,6 +18,7 @@ The Mahalanobis distance is equivalent to L2 distance in a transformed space.
 To transform to that space: 
 - compute the covariance matrix of the data 
 - multiply all vectors (query and database) by the inverse of the Cholesky decomposition of the covariance matrix. 
+- index in a METRIC_L2 index.
 
 Example here: [mahalnobis_to_L2.ipynb](https://gist.github.com/mdouze/6cc12fa967e5d9911580ef633e559476)
 
