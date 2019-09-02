@@ -255,3 +255,7 @@ This is because `index.index` is seen by Python as a generic `Index` to which it
 
 See [get_matrix_from_PCA.ipynb](https://gist.github.com/mdouze/ca65bce66f77cd2ef4df8769e19443a9).
 This applies to any `LinearTransform` object. 
+
+## How can I get / change the centroids from a ProductQuantizer object?
+
+See [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219545aff9ba7221c0). 
