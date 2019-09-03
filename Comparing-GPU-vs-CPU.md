@@ -1,6 +1,6 @@
 ## GPU versus CPU: performance
 
-The GPU usually represents a significant speedup over the CPU implementations, but ther
+The GPU usually represents a significant speedup over the CPU implementations, but there are two issues to keep in mind:
 
 - **Overhead of CPU <-> GPU copies**
 
