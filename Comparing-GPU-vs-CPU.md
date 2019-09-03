@@ -29,7 +29,7 @@ The GPU indices support query data coming from the host CPU or from GPU memory. 
 
 The GPU indices implement the same algorithms as the CPU, but may or may not return the exact same results. there are three main things to keep in mind:
 
-- **Floating point reduction order**
+- **floating point reduction order**
   
   Floating point arithmetic is not associative by default. The order of operations in the GPU code is liable to be quite different than the CPU version, so the final reported distance results or order of elements returned could differ from those reported by the GPU. Even in the simplest case of a CPU `IndexFlatIP` versus GPU `GpuIndexFlatIP` could report different results due to floating point reduction differences in the respective matrix multiplication kernels.
 
