@@ -34,6 +34,8 @@
 
 [GPU overview](Faiss-on-the-GPU)
 
+[GPU versus CPU](Comparing-GPU-vs-CPU)
+
 [Sample: GPU k-means](GPU-k-means-example)
 
 ## Advanced topics
