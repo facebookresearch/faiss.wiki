@@ -48,7 +48,7 @@ For the refinement, it supports:
 
 ### Examples 
 
-`index = index_factory(128, "PCA80,Flat")`: produces an index for 128D vectors that resduces them to 80D by PCA then does exhaustive search.
+`index = index_factory(128, "PCA80,Flat")`: produces an index for 128D vectors that reduces them to 80D by PCA then does exhaustive search.
 
 `index = index_factory(128, "OPQ16_64,IMI2x8,PQ8+16")`: takes 128D vectors, applies an OPQ transform to 16 blocks in 64D, uses an inverted multi-index of 2x8 bits (= 65536 inverted lists), and refines with a PQ of size 8, then 16 bytes.
 
