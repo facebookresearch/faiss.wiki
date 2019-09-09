@@ -71,10 +71,7 @@ The combination of both should yield 100% accuracy.
 
 Concurrent searches are supported for the CPU code, but not the GPU code. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, so the calling code should maintain a lock. 
 
-## Can vectors be removed from the index?
-
-Indexes that inherit `IndexIVF` support a `remove()` operation. Note however that this is a  O(n) operation. If punctual removals are needed it is probably more efficient to maintain a blacklist of vectors outside the indexing code. 
-
+See #492 for workarounds. 
 
 ## Why are searches with a single query vector slow?
 
