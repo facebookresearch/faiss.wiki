@@ -140,7 +140,7 @@ In that case, the appropriate `ClusteringIndex` is accessible as `IndexPQ::pq::c
 
 ## How many training points do I need for k-means?
 
-As a rule of thumb there is no consistent improvement of the k-means quantizer beyond 20 iterations and 100 * k training points. And these number diminish when k increases (ie. when training for larger k you can do fewer iterations on fewer training points). This is why the k-means clustering function samples vectors by default (see previous question).
+As a rule of thumb there is no consistent improvement of the k-means quantizer beyond 20 iterations and 1000 * k training points. And these number diminish when k increases (ie. when training for larger k you can do fewer iterations on fewer training points). This is why the k-means clustering function samples vectors by default (see previous question).
 
 As an example, the results you'd see from clustering 6.2B vectors to 80K centroids would probably be about the same quality-wise as sampling a random 20.48M subset to 80K centroids, so it's just saving you work (of course sampling should be unbiased). 
 
