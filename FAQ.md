@@ -124,7 +124,7 @@ See [issue #641](https://github.com/facebookresearch/faiss/issues/641) for a dis
 
 When applying k-means algorithm to cluster n points to k centroids, there are several use cases: 
 
-- n < k: this crashes with an assertion because we cannot do anything meanningful
+- n < k: this raises an exception with an assertion because we cannot do anything meaningful
 
 - n < min_points_per_centroid * k: this produces the warning above. It means that usually there are too few points to reliably estimate the centroids. This may still be ok if the dataset to index is as small as the training set.
 
@@ -132,7 +132,11 @@ When applying k-means algorithm to cluster n points to k centroids, there are se
 
 - n > max_points_per_centroid * k: there are too many points, making k-means unnecessarily slow. Then the training set is sampled. 
 
-The k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to a `ClusteringParameters` structure that is available as `IndexPQ::pq::cp` and `IndexIVF::cp`.
+The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to the [`ClusteringParameters`](https://github.com/facebookresearch/faiss/blob/master/Clustering.h) structure. 
+In the python KMeans object the fields can be set as parameters to the constructor.
+
+For indexes, the k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. 
+In that case, the appropriate `ClusteringIndex` is accessible as `IndexPQ::pq::cp` and `IndexIVF::cp`.
 
 ## How many training points do I need for k-means?
 
