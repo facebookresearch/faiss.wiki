@@ -67,7 +67,7 @@ This is a dataset of 2048-dim vectors produced by the average pooling layer of a
 ![](standalone_codec_resnet50.png)
 
 | factory key | code size | codec size | recons error | sym recall @ 1 | asym  recall @ 1 | encode time | decode time |
-|:------|-------|------:|
+|:------------|----------:|-----------:|-------------:|---------------:|-----------------:|------------:|------------:|
 | ITQ64,LSH                      |    8 |     536 k |        - |  0.028 |      - |  42.41 |      - |
 | OPQ8_48,PQ8                    |    8 |     432 k |    11.14 |  0.049 |  0.086 |  18.95 |   1.91 |
 | PCAR24,ZnLattice1x54_6         |    8 |     16.2 M  |    12.67 |  0.045 |  0.060 |  18.93 |   1.21 |
@@ -131,7 +131,7 @@ This is a dataset with 1024-dim German sentences from the [LASER toolkit](https:
 ![](standalone_codec_sentences_de.png)
 
 | factory key | code size | codec size | recons error | sym recall @ 1 | asym  recall @ 1 | encode time | decode time |
-|:------|-------|------:|
+|:------------|----------:|-----------:|-------------:|---------------:|-----------------:|------------:|------------:|
 | ITQ64,LSH                      |    8 |     276 k |        - |  0.025 |      - |  43.36 |      - |
 | OPQ8_48,PQ8                    |    8 |     240 k |  0.04436 |  0.034 |  0.062 |   9.93 |   1.82 |
 | PCAR24,ZnLattice1x54_6         |    8 |      4.1 M  |  0.04515 |  0.030 |  0.038 |   9.56 |   1.75 |
