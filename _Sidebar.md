@@ -46,7 +46,7 @@
 
 [Inverted list objects and scanners](Inverted-list-objects-and-scanners)
 
-[Vector codec](Faiss-codecs)
+[Vector codecs](Faiss-codecs)
 
 [Brute force search without an index](Brute-force-search-without-an-index)
 
@@ -61,6 +61,8 @@
 [Indexing 1G vectors](Indexing-1G-vectors)
 
 [Indexing 1T vectors](Indexing-1T-vectors)
+
+[Vector codec benchmarks](Vector-codec-benchmarks)
 
 ## Additional information
 
