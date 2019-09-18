@@ -20,7 +20,7 @@ The example below gets 1000 float vectors in 20D and compresses them to 4 bits p
 
 * In Python: the data and codes are matrices, `float32` for data and `uint8` for codes. All sizes are managed automatically
 
-```
+```python
 # generate some data
 x = np.random.rand(1000, 20).astype('float32')
 # prepare codec
@@ -34,7 +34,7 @@ x_decoded = codec.decode(code)
 ```
 * In C++: the data and codes are floating-point and uint8_t buffers respectively.
 
-```
+```C++
 // prepare data
 std::vector<float> x(1000 * 20); 
 for (int i = 0; i < 1000 * 20; i++) x[i] = drand48();
