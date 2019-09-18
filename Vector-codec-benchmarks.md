@@ -20,8 +20,9 @@ This is a very classical academic dataset of 1M SIFT vectors in 128D. The vector
 
 The table below reports the most interesting operating points:
 
+
 | factory key | code size | codec size | recons error | sym recall @ 1 | asym  recall @ 1 | decode time |
-|:------|-------|------:|
+|:------------|----------:|-----------:|-------------:|---------------:|-----------------:|------------:|
 | ITQ64,LSH                      |     8 |    48.7 k |      - |  0.051 |      - |      - |
 | OPQ8_48,PQ8                    |     8 |    72.2 k |  308.2 |  0.141 |  0.220 |   0.23 |
 | PCAR24,ZnLattice1x54_6         |    8 |     77.3 k  |      364 |  0.101 |  0.145 |   0.20 |   0.18 |
