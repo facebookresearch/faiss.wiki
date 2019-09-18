@@ -46,7 +46,7 @@
 
 [Inverted list objects and scanners](Inverted-list-objects-and-scanners)
 
-[Vector codecs](Faiss-codecs)
+[Vector codecs](Vector-codecs)
 
 [Brute force search without an index](Brute-force-search-without-an-index)
 
