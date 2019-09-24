@@ -61,13 +61,13 @@ Choosing a codec means striking a tradeoff between:
 * **size of the codec**. To get self-contained compressed data, the serialized codec needs to be transmitted along with the codes, so it should not be too large. 
 * **timings for training / compression / decompression**: this is usually less important than for the indexing use cases, because for codes the dominant factor is usually I/O. However it is still useful to keep it in mind.
 
-See also the [Vector codecs benchmarks](https://our.intern.facebook.com/intern/wiki/Faiss/Vector_codec_benchmarks/) section for an extensive comparison of the codecs on a few representative use cases.
+See also the [Vector codecs benchmarks](https://github.com/facebookresearch/faiss/wiki/Vector-codec-benchmarks) section for an extensive comparison of the codecs on a few representative use cases.
 
 ## Types of codecs
 
 The codecs are most often made of one or several pre-processing steps, that transform the vectors into smaller vectors, followed by a quantization step, that reduces the vectors to integers that can be stored. In the factory string, the pre-processing and quantization are strings separated by commas.
 
-Below, we present the compression options from least to strongest compression. See the [benchmarks page](https://our.intern.facebook.com/intern/wiki/Faiss/Vector_codec_benchmarks/) for a detailed comparison on realistic datasets.
+Below, we present the compression options from least to strongest compression. See the [benchmarks page](https://github.com/facebookresearch/faiss/wiki/Vector-codec-benchmarks) for a detailed comparison on realistic datasets.
 
 ## Very mild compression
 
