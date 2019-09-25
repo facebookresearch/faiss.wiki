@@ -54,6 +54,14 @@ The PCA matrix is computed by:
 
 - if there are more dimensions than training points: compute the Gram matrix (pairwise dot products of training vectors), and extract the eigenvalues and vectors from that. 
 
+# Statistics for non-exhaustive search
 
+Non-exhaustive search means that only part of the database vectors are compared with. 
+This is the case with `IndexIVF` variants and `IndexHSNW` variants. 
+
+The number of distances that are effectively computed are collected in global variables. 
+For `IndexIVF` this is `indexIVF_stats.ndis`, for `HNSW` it is `hnsw_stats.ndis`. 
+
+To access the variables in Python, just prefix with `faiss.cvar`, eg. `faiss.cvar.indexIVF_stats.ndis` will contain the number of distances computed so far.
 
 
