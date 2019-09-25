@@ -118,6 +118,14 @@ Faiss does not support string ids for vectors (or any datatype other than 64-bit
 It is unlikely that this will change. 
 See [issue #641](https://github.com/facebookresearch/faiss/issues/641) for a discussion of this topic.
 
+## Why does python Faiss not accept `float64`/`float32`/`float16` vectors or `uint64` ids or non-contiguous arrays?
+
+Python Faiss is intended to be a shallow wrapper above C++. 
+Therefore the choice was to not implicitly convert data when the C++ API does not support them. 
+
+Then why does the C++ layer not support double precision? 
+Because Faiss is a performance-oriented and double precision is slower with almost no benefit in precision. 
+
 # Questions about training 
 
 ## Can I ignore "WARNING clustering XXX points to YYY centroids"?
