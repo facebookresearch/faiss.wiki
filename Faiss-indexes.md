@@ -21,6 +21,20 @@ The index can be constructed explicitly with the class constructor, or by using 
 
 Flat indexes just encode the vectors into codes of a fixed size and store them in an array of `ntotal * code_size` bytes. 
 
+### Supported operations
+
+Flat indexes are similar to C++ vectors. 
+They do not store vector ids, since in many cases sequential numbering is enough. 
+Therefore: 
+
+- they don't support `add_with_id` (but they can be wrapped in an `IndexIDMap` to add that functionality).
+
+- they do support efficient direct vector access (with `reconstruct` and `reconstruct_n`)
+
+- they support removal with `remove`. Note that this shrinks the index and changes the numbering.
+
+### Vectors encodings
+
 The available encodings are (from least to strongest compression): 
 
 - no encoding at all (`IndexFlat`): the vectors are stored without compression;
