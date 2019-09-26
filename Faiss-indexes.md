@@ -79,7 +79,7 @@ Those elements are just scanned sequentially, and the search function returns th
 
 The supported codes are the same as for the Flat index, just convert the name of the index class by inserting `IVF`: `IndexFlat` becomes `IndexIVFFlat`.
 
-## Relationship of cell-probe methods with LSH
+## `IndexLSH` and its relationship with cell-probe methods 
 
 The most popular cell-probe method is probably the original Locality Sensitive Hashing method referred to as  [E2LSH] (http://www.mit.edu/~andoni/LSH/). However this method and its derivatives suffer from two drawbacks:
 
@@ -87,6 +87,9 @@ The most popular cell-probe method is probably the original Locality Sensitive H
 - The hash function are not adapted to the input data. This is good for proofs but leads to suboptimal choice results in practice.
 
 ### Binary LSH codes
+
+In Faiss, the `IndedLSH` is just a Flat index with binary codes. 
+The database vectors and query vectors are hashed into binary codes that are compared with Hamming distances. 
 
 In C++, a LSH index (binary vector mode, See Charikar STOC'2002) is declared as follows:
 
