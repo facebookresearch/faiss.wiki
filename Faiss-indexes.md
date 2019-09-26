@@ -79,6 +79,28 @@ Those elements are just scanned sequentially, and the search function returns th
 
 The supported codes are the same as for the Flat index, just convert the name of the index class by inserting `IVF`: `IndexFlat` becomes `IndexIVFFlat`.
 
+## `IndexHNSW` variants
+
+The Hierarchical Navigable Small World indexing method is based on a graph built on the indexed vectors. 
+At search time, the graph is explored in a way that converges to the nearest neighbors as quickly as possible. 
+The `IndexHNSW` uses a flat index as underlying storage to quickly access the database vectors and abstract the compression / decompression of vectors. 
+HNSW depends on a few important parameters: 
+
+- `M` is the number of neighbors used in the graph. A larger M is more accurate but uses more memory
+
+- `efConstruction` is the depth of exploration at add time
+
+- `efSearch` is the depth of exploration of the search 
+
+### Supported encodings
+
+`IndexHNSW` supports the following Flat indexes: `IndexHNSWFlat` (no encoding), `IndexHNSWSQ` (scalar quantizer), `IndexHNSWPQ` (product quantizer), `IndexHNSW2Level` (two-level encoding).
+
+### Supported operations
+
+In addition to the restrictions of the Flat index HNSW uses, HNSW does not support removing vectors from the index. 
+This would destroy the graph structure. 
+
 ## `IndexLSH` and its relationship with cell-probe methods 
 
 The most popular cell-probe method is probably the original Locality Sensitive Hashing method referred to as  [E2LSH] (http://www.mit.edu/~andoni/LSH/). However this method and its derivatives suffer from two drawbacks:
