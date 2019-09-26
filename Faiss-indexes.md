@@ -39,8 +39,7 @@ The available encodings are (from least to strongest compression):
 
 - no encoding at all (`IndexFlat`): the vectors are stored without compression;
 - 16-bit float encoding (`IndexScalarQuantizer` with `QT_fp16`): the vectors are compressed to 16-bit floats, which may cause some loss of precision;
-- 8-bit integer encoding (`IndexScalarQuantizer` with `QT_8bit`): the vector elements are quantized uniformly in 256 levels;
-- 4-bit integer encoding (`IndexScalarQuantizer` with `QT_4bit`): vectors quantized to 16 levels;
+- 8/6/4-bit integer encoding (`IndexScalarQuantizer` with `QT_8bit`/`QT_6bit`/`QT_4bit`): vectors quantized to 256/64/16 levels;
 - PQ encoding (`IndexPQ`): vectors are split into sub-vectors that are each quantized to a few bits (usually 8). See the example below.
 
 ## Cell-probe methods (`IndexIVF*` indexes) 
@@ -75,14 +74,14 @@ Those elements are just scanned sequentially, and the search function returns th
 
 The supported codes are the same as for the Flat index, just convert the name of the index class by inserting `IVF`: `IndexFlat` becomes `IndexIVFFlat`.
 
-## Relationship with LSH
+## Relationship of cell-probe methods with LSH
 
 The most popular cell-probe method is probably the original Locality Sensitive Hashing method referred to as  [E2LSH] (http://www.mit.edu/~andoni/LSH/). However this method and its derivatives suffer from two drawbacks:
 
 - They require a lot of hash functions (=partitions) to achieve acceptable results, leading to a lot of extra memory. Memory is not cheap.
 - The hash function are not adapted to the input data. This is good for proofs but leads to suboptimal choice results in practice.
 
-### Binary codes
+### Binary LSH codes
 
 In C++, a LSH index (binary vector mode, See Charikar STOC'2002) is declared as follows:
 
@@ -106,7 +105,7 @@ D, I = lsh.search (x_query, k)
 **NOTE:** The algorithm is **not** vanilla-LSH, but a better choice. Instead of set of orthogonal projectors is used if n_bits <= d, or a tight frame if n_bits > d.
 
 
-## Quantization-based approaches
+## Indexes based on Product Quantization codes 
 
 In C++, the indexes based on product quantization are identified by the keyword PQ. For instance, the most common indexes based on product quantization are declared as follows:
 
@@ -142,7 +141,7 @@ D, I = pq.search (x_query, k)            # Perform a search
 
 The number of bits `n_bits` must be equal to 8, 12 or 16. The dimension `d` should be a multiple of `m`
 
-## Inverted file with PQ refinement
+### Inverted file with PQ refinement
 
 The `IndexIVFPQ` is probably the most useful indexing structure for large-scale search. It is used like
 
