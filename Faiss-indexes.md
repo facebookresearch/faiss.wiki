@@ -21,6 +21,9 @@ The index can be constructed explicitly with the class constructor, or by using 
 
 Flat indexes just encode the vectors into codes of a fixed size and store them in an array of `ntotal * code_size` bytes. 
 
+At search time, all the indexed vectors are decoded sequentially and compared to the query vectors. 
+For the `IndexPQ` the comparison is done in the compressed domain, which is faster.
+
 ### Supported operations
 
 Flat indexes are similar to C++ vectors. 
