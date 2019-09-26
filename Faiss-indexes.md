@@ -44,7 +44,7 @@ The available encodings are (from least to strongest compression):
 
 ## Cell-probe methods (`IndexIVF*` indexes) 
 
-A typical way to speed-up the process at the cost of loosing the guarantee to find the nearest neighbor is to employ a partitioning technique such as k-means. The corresponding algorithms are sometimes referred to as cell-probe methods.
+A typical way to speed-up the process at the cost of loosing the guarantee to find the nearest neighbor is to employ a partitioning technique such as k-means. The corresponding algorithms are sometimes referred to as _cell-probe methods_.
 
 We use a partition-based method based on Multi-probing (a reminiscent variant of best-bin KD-tree).
 
@@ -62,9 +62,11 @@ The constructor takes an index as a parameter (the `quantizer` or coarse quantiz
 
 Typically, one would use a Flat index as coarse quantizer. The train method of the IndexIVF adds the centroids to the flat index. The `nprobe` is specified at query time (useful for measuring trade-offs between speed and accuracy).
 
-**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (`nlist * d` for a plain k-means) with the number of distance computations performed when parsing the inverted lists (in the order of `kprobe / nlist * n * C`, where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `ncentroids = C * sqrt (n)`.
+**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (`nlist * d` for a plain k-means) with the number of distance computations performed when parsing the inverted lists (in the order of `nprobe / nlist * n * C`, where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `nlist = C * sqrt (n)`.
 
-WARNING: partitioning methods are prone to suffer the curse of dimensionality. For truly high-dimensional data, achieving good recall requires to have a very large number of probes.
+### Other types of coarse quantizers
+
+In some contexts it is beneficial to use other types of quantizers, for example a GPU based quantizer, a `MultiIndexQuantizer` or a HNSW based quantizer. 
 
 ### Encoding of vectors in an `IndexIVF`
 
