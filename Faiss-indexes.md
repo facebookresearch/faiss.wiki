@@ -117,6 +117,8 @@ D, I = lsh.search (x_query, k)
 
 In C++, the indexes based on product quantization are identified by the keyword PQ. For instance, the most common indexes based on product quantization are declared as follows:
 
+<details><summary>C++ PQ example</summary>
+
 ```c++
   #include <faiss/IndexPQ.h>
   #include <faiss/IndexIVFPQ.h>
@@ -136,7 +138,11 @@ In C++, the indexes based on product quantization are identified by the keyword 
   faiss::IndexIVFPQR * ivfpqr = new faiss::IndexIVFPQR (quantizer, d, nclust, M, nbits, M_refine, nbits);
 ```
 
+</details>
+
 In Python, a product quantizer is defined by:
+
+<details><summary>Python PQ example</summary>
 
 ```python
 m = 16                                   # number of subquantizers
@@ -146,6 +152,7 @@ pq.train (x_train)                       # Training
 pq.add (x_base)                          # Populate the index
 D, I = pq.search (x_query, k)            # Perform a search
 ```
+</details>
 
 The number of bits `n_bits` must be equal to 8, 12 or 16. The dimension `d` should be a multiple of `m`
 
