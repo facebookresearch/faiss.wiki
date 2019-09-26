@@ -24,12 +24,12 @@ A typical way to speed-up the process at the cost of loosing the guarantee to fi
 
 We use a partition-based method based on Multi-probing (a reminiscent variant of best-bin KD-tree).
 
-- The feature space is partitioned into `ncells` cells.
-- The database vectors are assigned to one of these cells thanks to a hashing function (in the case of k-means, the assignment to the centroid closest to the query), and stored in an inverted file structure formed of `ncells` inverted lists.
+- The feature space is partitioned into `nlist` cells.
+- The database vectors are assigned to one of these cells thanks to a hashing function (in the case of k-means, the assignment to the centroid closest to the query), and stored in an inverted file structure formed of `nlist` inverted lists.
 - At query time, a set of `nprobe` inverted lists is selected
 - The query is compared to each of the database vector assigned to these lists.
 
-Doing so, only a fraction of the database is compared to the query: as a first approximation, this fraction is `nprobe/ncells`, but this approximation is usually under-estimated because the inverted lists have not equal lengths.
+Doing so, only a fraction of the database is compared to the query: as a first approximation, this fraction is `nprobe/nlist`, but this approximation is usually under-estimated because the inverted lists have not equal lengths.
 The failure case appears when the cell of the nearest neighbor of a given query is not selected.
 
 The constructor takes an index as a parameter (the `quantizer` or coarse quantizer), which is used to do the assignment to the inverted lists. The query is searched in this index, and the returned vector id(s) are the inverted list(s) that should be visited.
@@ -38,7 +38,7 @@ The constructor takes an index as a parameter (the `quantizer` or coarse quantiz
 
 Typically, one would use a Flat index as coarse quantizer. The train method of the IndexIVF adds the centroids to the flat index. The `nprobe` is specified at query time (useful for measuring trade-offs between speed and accuracy).
 
-**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (`ncentroids * d` for a plain k-means) with the number of distance computations performed when parsing the inverted lists (in the order of `kprobe / ncells * n * C`, where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `ncentroids = C * sqrt (n)`.
+**NOTE:** As a rule of thumb, denoting by `n` the number of points to be indexed, a typical way to select the number of centroids is to aim at balancing the cost of the assignment to the centroids (`nlist * d` for a plain k-means) with the number of distance computations performed when parsing the inverted lists (in the order of `kprobe / nlist * n * C`, where the constant accounts for the uneven distribution of the list and the fact that a single vector comparison is done more efficiently when done by batch with centroids, say C=10 to give an idea). This leads to a number of centroids of the form `ncentroids = C * sqrt (n)`.
 
 WARNING: partitioning methods are prone to suffer the curse of dimensionality. For truly high-dimensional data, achieving good recall requires to have a very large number of probes.
 
