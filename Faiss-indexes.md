@@ -17,6 +17,17 @@ The basic indexes are given hereafter:
 
 The index can be constructed explicitly with the class constructor, or by using `index_factory`.
 
+## Flat indexes
+
+Flat indexes just encode the vectors into codes of a fixed size and store them in an array of `ntotal * code_size` bytes. 
+
+The available encodings are (from least to strongest compression): 
+
+- no encoding at all (`IndexFlat`): the vectors are stored without compression;
+- 16-bit float encoding (`IndexScalarQuantizer` with `QT_fp16`): the vectors are compressed to 16-bit floats, which may cause some loss of precision;
+- 8-bit integer encoding (`IndexScalarQuantizer` with `QT_8bit`): the vector elements are quantized uniformly in 256 levels;
+- 4-bit integer encoding (`IndexScalarQuantizer` with `QT_4bit`): vectors quantized to 16 levels;
+- PQ encoding (`IndexPQ`): vectors are split into sub-vectors that are each quantized to a few bits (usually 8). See the example below.
 
 ## Cell-probe methods (`IndexIVF*` indexes) 
 
@@ -48,13 +59,7 @@ The elements of inverted lists are encoded vectors (+ the corresponding vector i
 The encoding is mainly to make the vectors more compact.
 Those elements are just scanned sequentially, and the search function returns the top-k smallest distances seen so far.
 
-The available encodings are (from least to strongest compression): 
-
-- no encoding at all (`IndexIVFFlat`): the vectors are stored without compression;
-- 16-bit float encoding (`IndexIVFScalarQuantizer` with `QT_fp16`): the vectors are compressed to 16-bit floats, which may cause some loss of precision;
-- 8-bit integer encoding (`IndexIVFScalarQuantizer` with `QT_8bit`): the vector elements are quantized uniformly in 256 levels;
-- 4-bit integer encoding (`IndexIVFScalarQuantizer` with `QT_4bit`): vectors quantized to 16 levels;
-- PQ encoding (`IndexIVFPQ`): vectors are split into sub-vectors that are each quantized to a 8-bit integer. See the example below.
+The supported codes are the same as for the Flat index, just convert the name of the index class by inserting `IVF`: `IndexFlat` becomes `IndexIVFFlat`.
 
 ## Relationship with LSH
 
