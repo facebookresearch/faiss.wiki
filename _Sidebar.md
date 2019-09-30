@@ -28,7 +28,7 @@
 
 [The index factory](The-index-factory)
 
-[Index IO, index factory, cloning and hyper parameter tuning](Index-IO,-cloning-and-hyper-parameter-tuning)
+[Index IO, cloning and hyper parameter tuning](Index-IO,-cloning-and-hyper-parameter-tuning)
 
 [Special operations on indexes](Special-operations-on-indexes)
 
