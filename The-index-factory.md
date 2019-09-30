@@ -1,5 +1,6 @@
 The `index_factory` function interprets a string to produce a composite Faiss index. The string is a comma-separated list of components. 
-It typically includes a preprocessing component, and inverted file and an encoding component. 
+It is intended to facilitate the construction of index structures, especially if they are nested. 
+The `index_factory` argument typically includes a preprocessing component, and inverted file and an encoding component. 
 This page summarizes the `index_factory` components and arguments.
 
 ## Prefixes 
