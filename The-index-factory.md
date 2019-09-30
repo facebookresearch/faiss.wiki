@@ -20,7 +20,7 @@ These strings map to `VectorTransform` objects that can be applied on vectors be
 | OPQ16, OPQ16_64  |  `OPQMatrix` | d, 64 | Rotates the vectors so that they can be encoded efficiently by a PQ to 16 subvectors. 64 is the output dimension, because it is often beneficial to also reduce the number of dimensions. If the output dimensions not specified, it is the same as the input dimension. |
 | RR64             | `RandomRotation` | 64 | Random rotation on the input data. The dimension can increase or decrease wrt. the input |
 | L2norm           | `NormalizationTransform` | d | L2-normalizes the input vectors |
-| ITQ256, ITQ      | `ITQMatrix`              | 256, d | Applies an ITQ transformation to the input vectors, see ["Iterative quantization: A procrustean approach to learning binary codes for large-scale image retrieval" by Gong et al.](http://slazebni.cs.illinois.edu/publications/ITQ.pdf). This is useful when the vectors are further indexed with LSH. |
+| ITQ256, ITQ      | `ITQMatrix`              | 256, d | Applies an ITQ transformation to the input vectors, see ["Iterative quantization: A procrustean approach to learning binary codes for large-scale image retrieval" by Gong et al.](http://slazebni.cs.illinois.edu/publications/ITQ.pdf). This is useful when the vectors are encoded with LSH. |
 | Pad128           | `RemapDimensionsTransform` | 128 | Pad the input vectors with 0s to 128 dim |
 
 
@@ -37,11 +37,14 @@ For the inverted file, it supports:
 
 ## Encodings
 
-- with "Flat" stores the full vectors. Implemented with `IndexFlat` or `IndexIVFFlat`
+| String | Class name (Flat/IVF) | code size (bytes) | Comments |
+|--------|------------|------------------|--------------| 
+| Flat   | `IndexFlat`, `IndexIVFFlat` | 4 * d | The vectors are stored as is, without any encoding |
+| PQ16, PQ16x12 | `IndexPQ`, `IndexIVFPQ` | 16, ceil(16 * 12 / 8) | Uses Product Quantization codes with 16 codes of 12 bits each. When the number of bits is omitted, it is set to 8 (`IndexIVFPQ` supports only 8-bit encodings. With suffix "np" does not train the Polysemous permutation, which can be slow. |
+| SQ4, SQ8, SQ6, SQfp16 | `IndexScalarQuantizer`, `IndexIVFScalarQuantizer` | `4*d/8`, d, `6*d/8`, `d*2` | Scalar quantizer encoding | 
 
-- with "PQ16", uses 16 bytes of PQ refinement codes. Implemented with `IndexPQ` or `IndexIVFPQ`
-
-- with "PQ8+16", works only after an inverted file option, using 8 bytes stored in the inverted index and 16 bytes of refinement. Implemented with `IndexIVFPQR`
+<!-- 
+- with "PQ8+16", works only after an inverted file option, using 8 bytes stored in the inverted index and 16 bytes of refinement. Implemented with `IndexIVFPQR` --> 
 
 
 ## Suffixes
