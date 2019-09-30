@@ -26,7 +26,7 @@ These strings map to `VectorTransform` objects that can be applied on vectors be
 | Pad128           | `RemapDimensionsTransform` | 128 | Pad the input vectors with 0s to 128 dim |
 
 
-## Inverted file components 
+## Non-exhaustive search components 
 
 For the inverted file, it supports: 
 
@@ -34,8 +34,9 @@ For the inverted file, it supports:
 
 - the inverted multi-index "IMI2x8" means building an inverted file of size 2^(2*8) with an inverted multi-index quantizer using 2x8 bits (uses a `MultiIndexQuantizer`)
 
-- if you do not plan to use an inverted file but need `add_with_ids`, you can set "IDMap" to make `IndexIDMap` that encapsulates the index.
+For HNSW: 
 
+- xxx
 
 ## Encodings
 
