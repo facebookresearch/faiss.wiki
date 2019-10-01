@@ -39,11 +39,11 @@ The non-exhaustive component specifies what the coarse quantizer (first paramete
 
 HNSW indexes inherit from `IndexHNSW`. 
 The `IndexHNSW` relies on a flat storage that stores the actual vectors. 
-The `HNSW32` 
+In `HNSW32`, 32 encodes the number of links, the lowest level that uses most memory has 32 * 2 links, or 32 * 2 * 4 = 256 bytes per vector.
 
 | String | Storage class | Comment | 
 |--------|---------------|---------|
-| HNSW32 | `IndexFlatL2` | 32 is the number of links in the upper levels of the HNSW, the lowest level that uses most memory has 32 * 2 links, or 32 * 2 * 4 = 256 bytes per vector. This applies to other HSNW variants. | 
+| HNSW32 | `IndexFlatL2` | Arguably the most useful HNSW variant, because when the links are stored, it does not make much sense to compress the vectors. | 
 | HNSW32_SQ8 | `IndexScalarQuantizer` | SQ8 scalar quantizer | 
 | HNSW32_PQ12 | `IndexPQ`             | PQ12x8 index | 
 | HNSW32_16384+PQ12 | `Index2Layer`   | 1st layer is a flat index, the PQ encodes the residual of the quantizer | 
