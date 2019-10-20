@@ -1,0 +1,25 @@
+This page references other projects and repositories that use Faiss or that are related to it. 
+They are unaffiliated the main Faiss, so any issue with those should be redirected to the respective packages
+If you did something interesting with Faiss and you want to add a link to your project, just ask us (via an issue).
+
+# Bindings to other languages
+
+There are projects to interface Faiss with other languages, see 
+
+- the Rust bindings at https://github.com/Enet4/faiss-rs
+
+- the .NET Core 3.0 bindings at https://gitlab.com/josetruyol/faisssharp
+
+# Alternative packages
+
+There are many approximate nearest neighbor search libraries. 
+You may be interested in:
+
+- NMSLib (An efficient similarity search library and a toolkit for evaluation of k-NN methods for generic non-metric spaces): https://github.com/nmslib/nmslib
+
+- an implementation of IVF-HNSW https://github.com/dbaranchuk/ivf-hnsw
+
+- Annoy (Approximate Nearest Neighbors in C++/Python): https://github.com/spotify/annoy
+
+- Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks
+
