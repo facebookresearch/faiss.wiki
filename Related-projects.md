@@ -10,6 +10,10 @@ There are projects to interface Faiss with other languages, see
 
 - the .NET Core 3.0 bindings at https://gitlab.com/josetruyol/faisssharp
 
+# Packages that use or extend Faiss
+
+- pgANN: Approximate Nearest Neighbor (ANN) searches with a PostgreSQL database.  https://github.com/netrasys/pgANN
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
