@@ -14,6 +14,8 @@ There are projects to interface Faiss with other languages, see
 
 - pgANN: Approximate Nearest Neighbor (ANN) searches with a PostgreSQL database.  https://github.com/netrasys/pgANN
 
+- milvus offers a uniform interface to Faiss + other packages and manages it like a database engine (client/server and the like): https://github.com/milvus-io/milvus
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
