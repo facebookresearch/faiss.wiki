@@ -24,6 +24,8 @@ xb[:, 0] += np.arange(nb) / 1000.
 xq = np.random.random((nq, d)).astype('float32')
 xq[:, 0] += np.arange(nq) / 1000.
 ```
+In Python, the matrices are always represented as numpy arrays.
+The data type `dtype` must be `float32`.
 
 <!--
 ### In Lua
