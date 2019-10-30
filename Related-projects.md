@@ -18,6 +18,8 @@ There are projects to interface Faiss with other languages, see
 
 - milvus offers a uniform interface to Faiss + other packages and manages it like a database engine (client/server and the like): https://github.com/milvus-io/milvus
 
+- port of (an old version of) Faiss to Windows: https://github.com/bitsun/faiss-windows
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
