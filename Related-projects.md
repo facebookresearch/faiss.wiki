@@ -12,6 +12,8 @@ There are projects to interface Faiss with other languages, see
 
 # Packages that use or extend Faiss
 
+- QuickerADC, an implementation of IVFPQ variants using SIMD with better precision/speed operating points: https://github.com/technicolor-research/faiss-quickeradc See also the paper [Quicker ADC : Unlocking the hidden potential of Product Quantization with SIMD](https://arxiv.org/abs/1812.09162), André et al.
+
 - pgANN: Approximate Nearest Neighbor (ANN) searches with a PostgreSQL database.  https://github.com/netrasys/pgANN
 
 - milvus offers a uniform interface to Faiss + other packages and manages it like a database engine (client/server and the like): https://github.com/milvus-io/milvus
