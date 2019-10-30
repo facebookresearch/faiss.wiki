@@ -1,5 +1,5 @@
 This page references other projects and repositories that use Faiss or that are related to it. 
-They are unaffiliated the main Faiss, so any issue with those should be redirected to the respective packages
+They are unaffiliated the main Faiss, so any issue with those should be redirected to the respective packages.
 If you did something interesting with Faiss and you want to add a link to your project, just ask us (via an issue).
 
 # Bindings to other languages
