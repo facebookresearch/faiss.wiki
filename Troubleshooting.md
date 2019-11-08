@@ -18,6 +18,21 @@ Also, please consider the following notes on [how to productively report bugs](h
 
 Do not send e-mails for Faiss support (or call us on the phone (!)): we will redirect you to the issues page of Faiss.
 
+## Our issue workflow
+
+We monitor issues actively. 
+We label issues as: 
+- *question*    = you asked a question
+- *help wanted* = very basic question, maybe the community can help? 
+- *bug*         = we verified there is a bug
+- *install*     = install-time problem (compile, etc.)
+- *GPU*         = GPU-specific issue
+- *cant-repro*  = we cannot repro because there is insufficient info or the bug does not appear when we test
+- *enhancement* = we will consider implementing a fix (not necessarily soon)
+
+We aggressively close issues after 15 days of inactivity, even if they are not fixed. 
+Feel free to re-open if you have the exact same problem.
+
 ## Python errors
 
 **ImportError: No module named swigfaiss**
