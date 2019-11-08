@@ -6,7 +6,7 @@ Faiss CPU indices are thread-safe for concurrent searches, and other operations 
 A multithreaded use of functions that change the index needs to implement mutual exclusion.
 
 Fais GPU indices are not thread-safe, even for read only functions. This is because 
-`StandardGpuResources` for GPU Faiss is not thread-safe. A single `StandardGpuResources` object must be created for each thread that is actively running a GPU Faiss index. Multiple GPU indices managed by a single CPU thread and share the same `StandardGpuResources` (and indeed should, as they can use the same temporary regions of GPU memory). A single `GpuResources` object can support multiple devices, but only from a single calling CPU thread.
+`StandardGpuResources` for GPU Faiss is not thread-safe, as it manages a region of temporary memory on the GPU which can only have a single user at a time. A single `StandardGpuResources` object must be created for each CPU thread that is actively running a GPU Faiss index. Multiple GPU indices managed by a single CPU thread and share the same `StandardGpuResources` (and indeed should, as they can use the same temporary regions of GPU memory). A single `GpuResources` object can support multiple devices, but only from a single calling CPU thread.
 Multi-GPU Faiss (obtained via `index_cpu_to_gpu_multiple`) does internally run different GPU indices from different threads.
 
 ## Internal threading 
