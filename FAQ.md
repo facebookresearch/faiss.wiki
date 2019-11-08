@@ -152,6 +152,21 @@ As a rule of thumb there is no consistent improvement of the k-means quantizer b
 
 As an example, the results you'd see from clustering 6.2B vectors to 80K centroids would probably be about the same quality-wise as sampling a random 20.48M subset to 80K centroids, so it's just saving you work (of course sampling should be unbiased). 
 
+## How can I do unbiased sampling form a large set of vectors?
+
+If the set fits in RAM, the answer is easy, just sample elements without replacement.
+
+In Python
+```python
+rs = np.random.RandomState(123)
+idx = rs.choice(nt_sample, size=nt, replace=False)
+xt = xt[idx]
+```
+
+In C++ there is a helper function: [`fvecs_maybe_subsample`](https://github.com/facebookresearch/faiss/blob/36ddba9196f19b640d5ba2ead558d50e02ecde89/utils/utils.h#L150).
+
+If the dataset does not fit in RAM and/or comes from a stream, you need reservoir sampling, see https://en.wikipedia.org/wiki/Reservoir_sampling
+
 ## Can I used an index trained on some kind of data to index some other type of data of the same dimension?
 
 No.
