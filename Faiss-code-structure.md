@@ -2,7 +2,7 @@ A few words on the coding conventions
 
 ## Compilation 
 
-A Makefile compiles Faiss and its Python interface. It depends on Makefile variables that set various flags (BLAS library, optimization, etc.), and that are set in makefile.inc. See [INSTALL](../../INSTALL) on how to set the proper flags.
+A Makefile compiles Faiss and its Python interface. It depends on Makefile variables that set various flags (BLAS library, optimization, etc.), and that are set in makefile.inc. See [INSTALL](../../INSTALL.md) on how to set the proper flags.
 
 ## Dependencies 
 
