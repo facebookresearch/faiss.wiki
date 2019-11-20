@@ -20,11 +20,30 @@ Converting from/to GPU is enabled with `index_gpu_to_cpu`, `index_cpu_to_gpu` an
 
 Pytorch tensors can be input directly to `search()` and `add()`, see [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/gpu/test/test_pytorch_faiss.py)
 
+## The GpuResources object
+
+All GPU indexes are built with a `StandardGpuResources` object (which is an implementation of the abstract class `GpuResources`).
+The resource object contains needed resources for each GPU in use, including an allocation of temporary scratch space (by default, about 2 GB on a 12 GB GPU), cuBLAS handles and CUDA streams. 
+
+### Scratch memory
+
+The temporary scratch space via the `GpuResources` object is important for speed and to avoid unnecessary GPU/GPU and GPU/CPU synchronizations via `cudaFree`. All faiss GPU code strives to be allocation-free on the GPU, assuming temporary state (intermediate results of calculations and the like) can fit into the scratch space. The temporary space reservation can be adjusted to an amount of GPU memory and even set to 0 bytes via the `setTempMemory` method. 
+
+If the scratch memory is too small, you may notice slowdowns due to `cudaMalloc` and `cudaFree`. The high water mark used of the scratch space can be inquired from the resources object, and so can be adjusted to suit actual needs. 
+
+### CUDA streams
+
+All GPU work is ordered with respect to the stream specified in the `GpuResources` object, not necessarily the default (aka null) stream. 
+Note that when interfacing with eg. Pytorch without passing data through CPU memory, you should either: 
+
+- force the Faiss `GpuResources` object to use the default stream via `setDefaultNullStreamAllDevices`, or
+
+- add explicit synchronization between the streams
+
+
 ## Implemented indexes 
 
 The index types `IndexFlat`, `IndexIVFFlat` and `IndexIVFPQ` are implemented on the GPU, as `GpuIndexFlat`, `GpuIndexIVFFlat` and `GpuIndexIVFPQ`. In addition to their normal arguments, they take a resource object as input, along with index storage configuration options and float16/float32 configuration parameters. 
-
-The resource object contains needed resources for each GPU in use, including an allocation of temporary scratch space (by default, about 2 GB on a 12 GB GPU), cuBLAS handles and CUDA streams. The temporary scratch space via the `GpuResources` object is important for speed and to avoid unnecessary GPU/GPU and GPU/CPU synchronizations via `cudaFree`. All faiss GPU code strives to be allocation-free on the GPU, assuming temporary state (intermediate results of calculations and the like) can fit into the scratch space. The temporary space reservation can be adjusted to a fraction or absolute amount of GPU memory and even set to 0 bytes, though if too small, you may notice slowdowns due to `cudaMalloc` and `cudaFree`. The high water mark used of the scratch space can be inquired from the resources object, and so can be adjusted to suit actual needs. All GPU work is ordered with respect to the stream specified in the `GpuResources` object, not necessarily the default (aka null) stream. 
 
 There are 4 different user indices storage options available. User indices are integer values associated with vectors in the database. `INDICES_64_BIT` stores the user-provided indices (for indexed vectors) as a 64 bit signed integer on the GPU itself. `INDICES_32_BIT` stores the indices as 32 bit signed integers on the GPU, for a case where one knows that all indices fit in that range. The end-user API will still upcast the values to `long`. `INDICES_CPU` avoids storing any indices information on the GPU, and instead records it on the CPU. This is useful when GPU space is at a premium, but will involve GPU/CPU copies and lookups. `INDICES_IVF` is useful only for composing a GPU index with other indices that can interpret an inverted file ID and offset.
 
