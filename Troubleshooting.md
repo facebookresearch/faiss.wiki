@@ -30,8 +30,10 @@ We label issues as:
 - *cant-repro*  = we cannot repro because there is insufficient info or the bug does not appear when we test
 - *enhancement* = we will consider implementing a fix (not necessarily soon)
 
-We aggressively close issues after 15 days of inactivity, even if they are not fixed. 
+We expect users to close the issues they open. 
+However, we aggressively close issues after 15 days of inactivity, even if they are not fixed. 
 Feel free to re-open if you have the exact same problem.
+
 
 ## Python errors
 
