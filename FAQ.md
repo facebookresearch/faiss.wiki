@@ -193,6 +193,22 @@ No it is not. The states for the index are:
 
 Since a new index is just a bunch of parameters, it is not worthwhile to support "un-training" an index, it is simpler to just construct a new one.
 
+# Extracting information from a C++ Index object
+
+## How can I get the PCA matrix in numpy from a PCA object?
+
+See [get_matrix_from_PCA.ipynb](https://gist.github.com/mdouze/ca65bce66f77cd2ef4df8769e19443a9).
+This applies to any `LinearTransform` object. 
+
+## How can I get / change the centroids from a ProductQuantizer object?
+
+See [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219545aff9ba7221c0). 
+
+## Faiss/pytorch interop: how can I use a PQ codec with without leaving the GPU?
+
+See [PQ_codec_pytorch.ipynb](https://gist.github.com/mdouze/94bd7a56d912a06ac4719c50fa5b01ac).
+
+
 # Other questions 
 
 ## How can diversity be enforced on search results?
@@ -285,11 +301,3 @@ If you use GPU indices, replace `ParameterSpace` with `GpuParameterSpace`.
 **WARNING**: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
 This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
 
-## How can I get the PCA matrix in numpy from a PCA object?
-
-See [get_matrix_from_PCA.ipynb](https://gist.github.com/mdouze/ca65bce66f77cd2ef4df8769e19443a9).
-This applies to any `LinearTransform` object. 
-
-## How can I get / change the centroids from a ProductQuantizer object?
-
-See [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219545aff9ba7221c0). 
