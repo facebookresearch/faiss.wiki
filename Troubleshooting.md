@@ -1,4 +1,6 @@
-## Reporting bugs
+# Reporting issues
+
+## Things to report 
 
 We receive bug reports that are not actionable because impossible to reproduce. If you start a bug report, please make sure to include (use a [gist](https://gist.github.com/) if it is too bulky): 
 
@@ -17,6 +19,7 @@ We receive bug reports that are not actionable because impossible to reproduce. 
 Also, please consider the following notes on [how to productively report bugs](http://math-atlas.sourceforge.net/faq.html#utone).
 
 Do not send e-mails for Faiss support (or call us on the phone (!)): we will redirect you to the issues page of Faiss.
+Do not send screen shots of text, copy-paste text instead.
 
 ## Our issue workflow
 
@@ -34,14 +37,26 @@ We expect users to close the issues they open.
 However, we aggressively close issues after 15 days of inactivity, even if they are not fixed. 
 Feel free to re-open if you have the exact same problem.
 
+# Compile errors
 
-## Python errors
 
-**ImportError: No module named swigfaiss**
+### undefined reference to `operator new[]`
 
-This means that Faiss was not compiled. 
+Here you have probably erased the Faiss Makefile or forgotten to copy the `makefile.inc` as instructed in the `INSTALL` file. 
 
-## SWIG error
+What happens is that make is using a C compiler (cc) to compile C++. 
+
+### Compile command without options 
+
+If you see
+
+```
+make
+g++ -o tests/test_blas tests/test_blas.cpp
+```
+Then something happened with the `Makefile`. You may have overwritten it with `makefile.inc` for example.
+
+### SWIG error
 
 ```sh
 cd ../python; swig -Doverride= -python -c++ -DGPU_WRAPPER -o ../python/swigfaiss_gpu_wrap.cxx ../swigfaiss.swig
@@ -58,11 +73,20 @@ git checkout swigfaiss_gpu_wrap.cxx swigfaiss_gpu.py swigfaiss_wrap.cxx swigfais
 
 Then `make py` again. 
 
-## `NULL/nullptr/0`
+### `NULL/nullptr/0`
 
 C++ has changed several times how NULL pointers should be represented. In the C++ source, we use `nullptr`. This is recognized by C++11 compliant compilers. If your flavor of C++ has another idea about this, pass option `-Dnullptr=NULL` to the compiler.
 
-## GPU Precomputed table error
+# Runtime errors
+
+### Missing module
+
+**ImportError: No module named swigfaiss**
+
+This means that Faiss was not compiled. 
+
+
+### GPU Precomputed table error
 
 If you get the following assertion error when constructing an `GpuIndexIVFPQ` with precomputed tables:
 
@@ -76,31 +100,16 @@ https://rawgit.com/facebookresearch/faiss/master/docs/html/PQScanMultiPassNoPrec
 
 If this is not the case, you can pre-process the input vectors with an OPQ transform. 
 
-## undefined reference to `operator new[]`
 
-Here you have probably erased the Faiss Makefile or forgotten to copy the `makefile.inc` as instructed in the `INSTALL` file. 
-
-What happens is that make is using a C compiler (cc) to compile C++. 
-
-## Compile command without options 
-
-If you see
-
-```
-make
-g++ -o tests/test_blas tests/test_blas.cpp
-```
-Then something happened with the `Makefile`. You may have overwritten it with `makefile.inc` for example.
-
-## Slow brute-force search with OpenBLAS
+### Slow brute-force search with OpenBLAS
 
 The search performance with OpenBLAS can degrade seriously because of a bad interaction between OpenMP and OpenBLAS threads. To avoid this, `export OMP_WAIT_POLICY=PASSIVE` before running the executable. See issue [#53](https://github.com/facebookresearch/faiss/issues/53)
 
-## Crashes in pure Python code 
+### Crashes in pure Python code 
 
 This has been fixed in version 1.4.0, that introduced automatic tracking of c++ references in Python. If you see this error in a version >=1.4.0, please report it as an issue. 
  
-## No GPU Faiss
+### No GPU Faiss
 
 The most common symptom is:
 ```
@@ -121,7 +130,13 @@ which will output a more interpretable message like
 ImportError: libcudart.so.9.2: cannot open shared object file: No such file or directory
 ```
 
-### Known issues
+### Slow GPU intialization
+
+The first time you access a Faiss GPU function may be very slow. 
+This is due to the CUDA caching system that precompiles kernels and stores them to `~/.nv`. 
+If that directory is not writable or a dangling symlink or a very slow disk, then the slowness will happen every time Faiss is started, so it is useuful to make sure the directory is accessible.
+
+## Known GPU issues
 
 - For GPU faiss, `add` and `search` API calls need to be restructured somewhat to handle massive inputs in some cases, due to 32/64 bit integer confusion in various places. 32 bit integer math is much faster on the GPU, and this fact sadly leaked to the CPU side of GPU faiss. This is on the TODO list. Ideally, GPU faiss will handle any paging needed (so you can, say, pass a pointer to a 1 TB region of memory-mapped vectors to `add` or `search` and it would just work), but this requires some cleanup.
 
