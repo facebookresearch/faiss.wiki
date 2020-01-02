@@ -38,6 +38,19 @@ export OMP_WAIT_POLICY=PASSIVE
 
 see the discussion on issue [#53](https://github.com/facebookresearch/faiss/issues/53)
 
+## Reproducibility with multiple threads
+
+The general design of Faiss is that by default random seeds are fixed so that computations are deterministic. 
+When computations are multi-threaded, this is true as well, since most computations can be balanced statically (`omp schedule static`).
+Therefore, several runs of the same operation with the same number of threads give the same result bitwise. 
+The known exceptions are: 
+
+- functionalities that require LAPACK eigenvalue extraction are not reproducible exactly because the `esyev` function is not reproducible exactly (with MKL). This function is used in the training of `PCAMatrix` and `OPQMatrix`. The difference between different runs is in the order of the machine precision. 
+
+- the `HNSW` add function is performed in an unspecified order. Implementing it with a static thread scheduling is too inefficient. Search is deterministic.
+
+For these two cases, several runs will give different results. 
+
 ## Asynchronous search 
 
 It can be useful to perform an `Index` search operation in parallel with some other computation including:
