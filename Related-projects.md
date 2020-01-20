@@ -10,6 +10,8 @@ There are projects to interface Faiss with other languages, see
 
 - the .NET Core 3.0 bindings at https://gitlab.com/josetruyol/faisssharp
 
+Faiss is reported to work on Raspberry Pi (see https://github.com/facebookresearch/faiss/issues/1071)
+
 # Packages that use or extend Faiss
 
 - QuickerADC, an implementation of IVFPQ variants using SIMD with better precision/speed operating points: https://github.com/technicolor-research/faiss-quickeradc See also the paper [Quicker ADC : Unlocking the hidden potential of Product Quantization with SIMD](https://arxiv.org/abs/1812.09162), André et al.
@@ -35,3 +37,4 @@ You may be interested in:
 
 - Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks
 
+- A promising GPU index here (vaporware as of 2020-01-20): https://github.com/cgtuebingen/ggnn 
