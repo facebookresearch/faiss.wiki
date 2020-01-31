@@ -124,7 +124,19 @@ Python Faiss is intended to be a shallow wrapper above C++.
 Therefore the choice was to not implicitly convert data when the C++ API does not support them. 
 
 Then why does the C++ layer not support double precision? 
-Because Faiss is a performance-oriented and double precision is slower with almost no benefit in precision. 
+Because Faiss is a performance-oriented library and double precision is slower with almost no benefit in precision. 
+
+## Searching duplicate vectors is slow
+
+The `IndexIVF` and `IndexHSNW` variants have trouble indexing large numbers of identical vectors. 
+In the `IndexIVF` case this is because they all end up in the same inverted list, that must then be scanned sequentially. 
+See #1097 for an analysis of the `IndexHNSW` case. 
+This also applies to near-duplicate vectors.
+
+The workaround to this is to de-duplicate vectors prior to indexing. 
+Faiss does not do that by default because it would have a run-time and memory impact for use cases where there are no duplicates. 
+However, the `IndexFlatDedup` index does de-duplication. 
+Also, `MatrixStats` will find whether a dataset has duplicates.
 
 # Questions about training 
 
@@ -305,5 +317,6 @@ ParameterSpace().set_index_parameter(cpu_index, "nprobe", 123)
 If you use GPU indices, replace `ParameterSpace` with `GpuParameterSpace`. 
 
 **WARNING**: setting `cpu_index.index.nprobe = 123` does not generate an error, but the nprobe of the index_ivf will not be set.
-This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically.
+This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically. 
+This happens for any SWIG-wrapped object.
 
