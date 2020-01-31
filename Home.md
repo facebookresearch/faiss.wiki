@@ -52,7 +52,7 @@ Faiss is based on years of research. Most notably it implements:
 
 A general paper about product quantization and related methods: ["A Survey of Product Quantization"](https://www.jstage.jst.go.jp/article/mta/6/1/6_2/_pdf), Yusuke Matsui, Yusuke Uchida, Hervé Jégou,
 Shin’ichi Satoh, ITE transactions on MTA, 2018. 
-The overview image below is from that paper (boxes in red are the papers that are implemented in Faiss): 
+The overview image below is from that paper (boxes in red are the methods that are implemented in Faiss): 
 
 [[PQ_variants_Faiss_annotated.png]]
 
