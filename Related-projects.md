@@ -2,7 +2,7 @@ This page references other projects and repositories that use Faiss or that are 
 They are unaffiliated the main Faiss, so any issue with those should be redirected to the respective packages.
 If you did something interesting with Faiss and you want to add a link to your project, just ask us (via an issue).
 
-# Bindings to other languages
+# Bindings to other languages and porting to other platforms
 
 There are projects to interface Faiss with other languages, see 
 
@@ -10,7 +10,13 @@ There are projects to interface Faiss with other languages, see
 
 - the .NET Core 3.0 bindings at https://gitlab.com/josetruyol/faisssharp
 
-Faiss is reported to work on Raspberry Pi (see https://github.com/facebookresearch/faiss/issues/1071)
+- the Java interface at https://github.com/gameofdimension/jni-faiss
+
+Other platforms: 
+
+- Faiss is reported to work on Raspberry Pi (see https://github.com/facebookresearch/faiss/issues/1071)
+
+- Faiss compiles on PowerPC, see issues [#529](https://github.com/facebookresearch/faiss/issues/529) and [#1098](https://github.com/facebookresearch/faiss/issues/1098)
 
 # Packages that use or extend Faiss
 
