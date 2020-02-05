@@ -18,6 +18,12 @@ Other platforms:
 
 - Faiss compiles on PowerPC, see issues [#529](https://github.com/facebookresearch/faiss/issues/529) and [#1098](https://github.com/facebookresearch/faiss/issues/1098)
 
+Other packages: 
+
+- Faiss C++ on CPU is available via a Brew package: https://github.com/Homebrew/homebrew-core/pull/49235
+
+- Faiss is reported to work on Google collab: https://stackoverflow.com/questions/47967252/installing-faiss-on-google-colaboratory
+
 # Packages that use or extend Faiss
 
 - QuickerADC, an implementation of IVFPQ variants using SIMD with better precision/speed operating points: https://github.com/technicolor-research/faiss-quickeradc See also the paper [Quicker ADC : Unlocking the hidden potential of Product Quantization with SIMD](https://arxiv.org/abs/1812.09162), André et al.
