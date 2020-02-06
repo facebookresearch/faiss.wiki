@@ -5,7 +5,7 @@ Pre- and post-processing is used to: remap vector ids, apply transformations to 
 By default Faiss assigns a sequential id to vectors added to the indexes. This page explains how to change this to arbitrary ids.
 
 Some `Index` classes implement a `add_with_ids` method, where 64-bit vector ids can be provided in addition to the the vectors. 
-At search time, the class will return the stored ids rather than the initial vectors. 
+At search time, the class will return the stored ids rather than the sequential vector ids. 
 
 <!-- WARNING: in Lua, the search function adds 1 to the search results by default, to account for Lua 1-based indexing. Calling the search function with `search (queries, k, false)` cancels this behaviour and return the raw ids.  -->
 
