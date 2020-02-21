@@ -7,7 +7,7 @@ We are given a database of 1.5T vectors of 144 dimensions. The vectors are alrea
 
 The context is quite specific because the requirements are unusual: 
 - storage is on disk instead of in RAM. Flash vs. spinning disk can be discussed, but we cannot afford to put the index in RAM.
-- we search the vectors with a fixed range rather than by k-nearest neighbors. Faiss supports range search, but it was not supported for all index types and not tested as thoroughly.
+- we search the vectors with a fixed range rather than by k-nearest neighbors.
 - a latency of < 1 min per query is acceptable, ie. a user can wait for the query to finish. 
 - given the L2 distance ground-truth, a high precision and recall are required. Recall 99.9%: almost no near vector should be missed. Precision 90%: a post-verification on the descriptors can be applied, but since it is expensive, it should not be fed with too many false positives. 
 
@@ -41,6 +41,7 @@ We observe that the IMI variants are cheap to assign to and require a very small
 This is a problem: what's the point of visiting few subsets if the subsets are too large? To evaluate the tradeoff, we measure how many distances should be computed to get a certain recall when varying the nprobe:
 
 [[img/1Tpage/nprobeplot.jpg]]
+
 _(Number of comparisons required to obtain a certain recall. Note the unusual scaling on the x-axis)_
 
 So this tells a different story: IMI is actually worse in terms of number of distance computations. We already observed this, but not in the high-accuracy regime.
@@ -51,9 +52,12 @@ For this case, we chose to use 10M centroids. This is more flexible than 1M. For
 
 When stored at full size, the vectors takes 144 bytes per vector (+ 8 bytes for the id).  This is too big, so we are going to evaluate if some lossy compression would be acceptable.
 
-Faiss offers several encoding options, see here. In addition to the existing options, we tested:
-a spectral hashing codec: vectors are transformed by a random rotation. Then each component is quantized uniformly to an integer and the only the least significant bit is stored. The idea is that since we are interested only in very nearby vectors, this will act as a locality-sensitive hash. The main parameter is the period of the uniform quantizer. 
-variants of the scalar quantizer: we added a 6-bit per component variant, and a variant where the vectors are not encoded relative to the centroid. 
+Faiss offers several encoding options, see [here](https://github.com/facebookresearch/faiss/wiki/The-index-factory). In addition to the existing options, we tested:
+
+- a spectral hashing codec: vectors are transformed by a random rotation. Then each component is quantized uniformly to an integer and the only the least significant bit is stored. The idea is that since we are interested only in very nearby vectors, this will act as a locality-sensitive hash. The main parameter is the period of the uniform quantizer. 
+
+- variants of the scalar quantizer: we added a 6-bit per component variant, and a variant where the vectors are not encoded relative to the centroid. 
+
 We then use the codecs in an IndexIVF with K=10M centroids, and nprobe=512. We do experiments on just 10M queries and 10M database. This gives a precision-recall plot:
 
 [[img/1Tpage/pr_plot.jpg]]
