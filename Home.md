@@ -115,7 +115,7 @@ Zhang+, “Efficient Large-scale Approximate Nearest Neighbor Search on OpenCL F
 ```
 </details>
 
-(image credit: Yusuke Matsui, thanks for allowing us to use it!)
+Image credit: [Yusuke Matsui](http://yusukematsui.me/), thanks for allowing us to use it!
 
 # This wiki
 
