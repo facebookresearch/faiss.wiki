@@ -6,7 +6,7 @@ These are operations that rely on id-based access on the dataset.
 
 ## Direct Map for an `IndexIVF`
 
-The vector ids for an `IndexIVF` are stored in the inverted lists. 
+The vector ids for an `IndexIVF` (and `IndexBinaryIVF`) are stored in the inverted lists. 
 Therefore there is no way to map back from an id to the entry in the index. 
 To support removal or updates on `IndexIVF`, the `DirectMap` field of the `IndexIVF` object stores a mapping from id to the location where it is stored in the index. 
 It can have 3 values: 
