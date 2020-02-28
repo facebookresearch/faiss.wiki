@@ -24,9 +24,9 @@ Set or change the DirectMap type with `index.set_direct_map_type(DirectMap.Array
 This function reconstructs all vectors from a range of contiguous ids. 
 ids that are not present in the dataset are untouched on output.
 
-## Reconstruct a some vectors
+## Reconstruct some vectors
 
-Example usage: [test_index_composite.py(https://github.com/facebookresearch/faiss/blob/master/tests/test_index_composite.py#L35)
+Example usage: [test_index_composite.py](https://github.com/facebookresearch/faiss/blob/master/tests/test_index_composite.py)
 
 This is supported for all types of indexes. Make sure to enable the direct map for the `IndexIVF` index types.
 
