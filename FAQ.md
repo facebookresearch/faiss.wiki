@@ -10,7 +10,7 @@ To do this:
 - normalize the vectors prior to adding them to the index (with `faiss.normalize_L2` in Python)
 - normalize the vectors prior to searching them 
 
-Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2 = 2 - 2 * d_IP.
+Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2^2 = 2 - 2 * d_IP.
 
 ## How can I index vectors for Mahalanobis distance?
 
