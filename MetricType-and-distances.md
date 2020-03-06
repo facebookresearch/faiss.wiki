@@ -39,6 +39,8 @@ To transform to that space:
 
 Example here: [mahalnobis_to_L2.ipynb](https://gist.github.com/mdouze/6cc12fa967e5d9911580ef633e559476)
 
+How to whiten data with Faiss and compute Mahalnobis distance: [demo_whitening.ipynb](https://gist.github.com/mdouze/33fc39927c343c4ca003f1d8f5a412ef)
+
 ## How can I do max Inner Product search on indexes that support only L2?
 
 Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations. 
