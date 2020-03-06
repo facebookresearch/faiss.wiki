@@ -1,6 +1,8 @@
 # Notes on `MetricType` and distances
 
-There are two primary methods supported by Faiss indices, L2 and inner product.
+There are two primary methods supported by Faiss indices, L2 and inner product. Others are supported by `IndexFlat`.
+
+For the full list of metrics, [see here](https://github.com/facebookresearch/faiss/blob/master/Index.h#L44).
 
 ## METRIC_L2
 
