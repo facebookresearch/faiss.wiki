@@ -4,6 +4,8 @@
 
 [Getting started](./Getting-started)
 
+[Metrics and distances](./Metrics-and-distances)
+
 [Faster search](./Faster-search)
 
 [Lower memory footprint](./Lower-memory-footprint)
