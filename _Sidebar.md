@@ -4,7 +4,7 @@
 
 [Getting started](./Getting-started)
 
-[Metrics and distances](./Metrics-and-distances)
+[MetricType and distances](./MetricType-and-distances)
 
 [Faster search](./Faster-search)
 
