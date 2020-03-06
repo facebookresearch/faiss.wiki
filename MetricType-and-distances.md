@@ -29,7 +29,7 @@ Additional metrics are only supported by `IndexFlat`, and soon by `GpuIndexFlat`
 
 ## How can I index vectors for Mahalanobis distance?
 
-The Mahalanobis distance is equivalent to L2 distance in a transformed space. 
+The [Mahalanobis distance](https://en.wikipedia.org/wiki/Mahalanobis_distance) is equivalent to L2 distance in a transformed space. 
 To transform to that space: 
 - compute the covariance matrix of the data 
 - multiply all vectors (query and database) by the inverse of the Cholesky decomposition of the covariance matrix. 
