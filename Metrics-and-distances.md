@@ -10,9 +10,7 @@ Faiss reports squared Euclidean (L2) distance, avoiding the square root. This is
 
 This is typically used for maximum inner product search. This is not by itself cosine similarity, unless the vectors are normalized (lie on the surface of a unit hypersphere; see cosine similarity below).
 
-## How can I index vectors for cosine distance?
-
-This means "cosine similarity", in fact. 
+## How can I index vectors for cosine similarity?
 
 To do this: 
 - build an index with `METRIC_INNER_PRODUCT`
@@ -23,11 +21,11 @@ Note that this is equivalent to using an index with `METRIC_L2`, except that the
 
 ## Additional metrics
 
-Additional metrics are only supported by IndexFlat.
+Additional metrics are only supported by `IndexFlat`, and soon by `GpuIndexFlat`.
 
-L_1 (`METRIC_L1`), L_\infty (`METRIC_Linf`) and L_p (`METRIC_Lp`) metrics are supported. `METRIC_Lp` includes use of `Index::metric_arg` to set the power.
+L_1 (`METRIC_L1`), L_\infty (`METRIC_Linf`) and L_p (`METRIC_Lp`) metrics are supported. `METRIC_Lp` includes use of `Index::metric_arg` (C++) / `index.metric_arg` (Python) to set the power.
 
-METRIC_Canberra, METRIC_BrayCurtis and METRIC_JensenShannon are available as well for probability distance metrics. For Mahalanobis see below.
+`METRIC_Canberra`, `METRIC_BrayCurtis` and `METRIC_JensenShannon` are available as well for probability distance metrics. For Mahalanobis see below.
 
 ## How can I index vectors for Mahalanobis distance?
 
