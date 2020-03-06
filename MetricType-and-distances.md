@@ -23,9 +23,9 @@ Note that this is equivalent to using an index with `METRIC_L2`, except that the
 
 Additional metrics are only supported by `IndexFlat`, and soon by `GpuIndexFlat`.
 
-[L_1](https://en.wikipedia.org/wiki/Taxicab_geometry) (`METRIC_L1`), [L_∞](https://en.wikipedia.org/wiki/Chebyshev_distance) (`METRIC_Linf`) and [L_p](https://en.wikipedia.org/wiki/Lp_space) (`METRIC_Lp`) metrics are supported. `METRIC_Lp` includes use of `Index::metric_arg` (C++) / `index.metric_arg` (Python) to set the power.
+[`METRIC_L1`](https://en.wikipedia.org/wiki/Taxicab_geometry), [`METRIC_Linf`](https://en.wikipedia.org/wiki/Chebyshev_distance) and [`METRIC_Lp`](https://en.wikipedia.org/wiki/Lp_space) metrics are supported. `METRIC_Lp` includes use of `Index::metric_arg` (C++) / `index.metric_arg` (Python) to set the power.
 
-`METRIC_Canberra`, `METRIC_BrayCurtis` and `METRIC_JensenShannon` are available as well for probability distance metrics. For Mahalanobis see below.
+[`METRIC_Canberra`](https://en.wikipedia.org/wiki/Canberra_distance), [`METRIC_BrayCurtis`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.braycurtis.html) and [`METRIC_JensenShannon`](https://en.wikipedia.org/wiki/Jensen%E2%80%93Shannon_divergence) are available as well. For Mahalanobis see below.
 
 ## How can I index vectors for Mahalanobis distance?
 
