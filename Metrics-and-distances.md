@@ -23,7 +23,7 @@ Note that this is equivalent to using an index with `METRIC_L2`, except that the
 
 Additional metrics are only supported by `IndexFlat`, and soon by `GpuIndexFlat`.
 
-L_1 (`METRIC_L1`), L_\infty (`METRIC_Linf`) and L_p (`METRIC_Lp`) metrics are supported. `METRIC_Lp` includes use of `Index::metric_arg` (C++) / `index.metric_arg` (Python) to set the power.
+[L_1](https://en.wikipedia.org/wiki/Taxicab_geometry) (`METRIC_L1`), [L_∞](https://en.wikipedia.org/wiki/Chebyshev_distance) (`METRIC_Linf`) and [L_p](https://en.wikipedia.org/wiki/Lp_space) (`METRIC_Lp`) metrics are supported. `METRIC_Lp` includes use of `Index::metric_arg` (C++) / `index.metric_arg` (Python) to set the power.
 
 `METRIC_Canberra`, `METRIC_BrayCurtis` and `METRIC_JensenShannon` are available as well for probability distance metrics. For Mahalanobis see below.
 
