@@ -12,6 +12,8 @@ There are projects to interface Faiss with other languages, see
 
 - the Java interface at https://github.com/gameofdimension/jni-faiss
 
+- ruby wrapper here https://github.com/ankane/faiss
+
 Other platforms: 
 
 - Faiss is reported to work on Raspberry Pi (see https://github.com/facebookresearch/faiss/issues/1071)
