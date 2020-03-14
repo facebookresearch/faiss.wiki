@@ -51,4 +51,6 @@ You may be interested in:
 
 - Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks
 
+- Another benchmark: https://github.com/matsui528/annbench
+
 - A promising GPU index here (vaporware as of 2020-01-20): https://github.com/cgtuebingen/ggnn 
