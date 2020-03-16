@@ -14,7 +14,11 @@ The GPU `Index`-es should also be usable as drop-in replacements for anything th
 
 ### Conversions
 
-Converting from/to GPU is enabled with `index_gpu_to_cpu`, `index_cpu_to_gpu` and `index_cpu_to_gpu_multiple`. The two latter ones take an optional `GpuClonerOptions` object, that can be used to adjust the way the GPU stores the objects. The defaults are appropriate for cases where memory is not a constraint. The fields can be adjusted when memory is scarce.
+Converting from/to GPU is enabled with `index_gpu_to_cpu`, `index_cpu_to_gpu` and `index_cpu_to_gpu_multiple`. 
+
+The two functions that transfer to GPU take an optional `GpuClonerOptions` object, that can be used to adjust the way the GPU stores the objects. The defaults are appropriate for cases where memory is not a constraint. The fields can be adjusted when memory is scarce.
+
+The `GpuClonerOptions` are defined in [gpu/GpuClonerOptions.h](https://github.com/facebookresearch/faiss/blob/master/gpu/GpuClonerOptions.h). 
 
 ### Passing in Pytorch tensors 
 
@@ -83,9 +87,14 @@ See [benchs/bench_gpu_sift1m.py](https://github.com/facebookresearch/faiss/blob/
 
 Multiple device support can be obtained by:
 
-- copying the dataset over several GPUs and splitting searches over those datasets with an `IndexProxy`.
+- copying the dataset over several GPUs and splitting searches over those datasets with an `IndexReplicas`.
 
 - splitting the dataset over the GPUs with an `IndexShards`.
+
+This is done automatically when transferring an index to GPU with `index_cpu_to_gpu_multiple`. 
+By default, it builds an `IndexReplicas`. 
+To build an `IndexShards` instead, pass a `GpuMultipleClonerOptions` argument with the field `shards` set to `true`.
+
 
 ## Performance
 
