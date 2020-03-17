@@ -39,7 +39,8 @@ D, I = index.search (kmeans.centroids, 15)
 
 ### Clustering on the GPU
 
-Clustering on one or several GPUs requires to adapt the indexing object a bit. 
+Clustering on one or several GPUs can be done via the `gpu=True` (use all gpus) or `gpu=3` (use 3 gpus) constructor option in the `KMeans` object.
+
 
 ## Computing a PCA 
 
