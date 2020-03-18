@@ -197,6 +197,16 @@ See here:
 
 See [PQ_codec_pytorch.ipynb](https://gist.github.com/mdouze/94bd7a56d912a06ac4719c50fa5b01ac).
 
+## How to explore the contents of an opaque index?
+
+We have an index file but don't know what's in it. 
+When accessing the `Index` fields of a wrapper index, they show up as a plain `Index` object. 
+The `downcast_index` converts this plain index to the "leaf" class the index belongs to.
+This snippet is a demo on how to use `downcast_index` to extract all info from it: 
+[demo_explore_indedex.ipynb](https://gist.github.com/mdouze/95b4bb74dbb4c7e2387efc14486e23ba)
+
+
+
 # Other questions 
 
 ## How can diversity be enforced on search results?
