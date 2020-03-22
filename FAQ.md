@@ -238,8 +238,8 @@ The proper choice of `nprobe` for IVF will depend upon your speed/accuracy trade
 Currently, the support is: 
 - the `ProductQuantizer` object supports any code between `nbits=` 1 and 16. The code size of the M PQ indices is rounded up to a whole number of bytes, ie. PQ3x4 uses 2 bytes;
 - the `IndexPQ` supports the same;
-- the `IndexIVFPQ` supports only PQ with 8 bits;
-- the `MultiIndexQuantizer` supports up to 16 bits per code.
+- the `IndexIVFPQ` supports the same (Faiss < 1.6.2 supports only PQ with 8 bits);
+- the `MultiIndexQuantizer` supports up to 16 bits per code;
 
 ## How can I set nprobe on the sub-indexes of an `IndexShards` or `IndexProxy`?
 
