@@ -73,7 +73,7 @@ It seems that IVF has a few interesting operating points, but these are for 4096
 
 To measure the performance as a function of the radius, we fix the target recall at 99% and pick the "cheapest" (lowest nprobe/nhash) operating point that obtains this recall for each radius.
 
-![](img/binhash/distcomp_f_radius.png)
+![](img/binhash/distcom_f_radius.png)
 
 Observations: 
 
