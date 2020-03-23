@@ -1,10 +1,11 @@
 # Overview
 
-Faiss supports indexing binary vectors (with Hamming distance) natively, with the `IndexBinaryFlat` and `IndexBinaryIVF` indexes (both inheriting from `IndexBinary`). 
+Faiss supports indexing binary vectors (with Hamming distance), with the `IndexBinaryFlat`, `IndexBinaryIVF` and `IndexBinaryHNSW` and `IndexBinaryHash/IndexBinaryMultiHash` indexes (all inheriting from `IndexBinary`). 
 
 Those indexes store the vectors as arrays of bytes, so that a vector of size `d` takes only `d / 8` bytes in memory. Note that at the moment, only vectors with sizes multiple of `8` are supported. Of course, you can round up the vector length if needed.
 
 The input to the `add()` and `search()` methods are also byte arrays ("uint8_t" in C++, "uint8" in numpy).
+The returned indices are 64-bit ints, distances are 32-bit ints.
 
 The Hamming distance computations are optimized using `popcount` CPU instructions.
 
@@ -21,7 +22,10 @@ The values of `hamming_batch_size` and `faiss::IndexBinaryFlat#query_batch_size`
 
 ## Example
 
-### C++
+The examples show how to pass in binary data and how to query the index.
+
+<details><summary>In C++</summary>
+
 ```cpp
 #include <faiss/IndexBinaryFlat.h>
 
@@ -54,8 +58,10 @@ index.search(queries.size(), queries.data(), k, distances.data(), labels.data())
 // distances[i * k + j] contains the distance from the i-th query vector to its j-th nearest neighbor.
 // labels[i * k + j] contains the id of the j-th nearest neighbor of the i-th query vector.
 ```
+</details>
 
-### Python
+<details><summary>In Python</summary>
+
 ```python
 import faiss
 
@@ -84,6 +90,7 @@ D, I = index.search(queries, k)
 # D[i, j] contains the distance from the i-th query vector to its j-th nearest neighbor.
 # I[i, j] contains the id of the j-th nearest neighbor of the i-th query vector.
 ```
+</details>
 
 
 # IndexBinaryIVF
@@ -92,7 +99,8 @@ The "IVF" (Inverse Vector File) flavor speeds up the search by clustering the ve
 
 ## Example
 
-### C++
+<details><summary>In C++</summary>
+
 ```cpp
 #include <faiss/IndexBinaryIVF.h>
 
@@ -138,9 +146,11 @@ index.search(queries.size(), queries.data(), k, distances.data(), labels.data())
 // distances[i * k + j] contains the distance from the i-th query vector to its j-th nearest neighbor.
 // labels[i * k + j] contains the id of the j-th nearest neighbor of the i-th query vector.
 ```
+</details>
 
 
-### Python
+<details><summary>In Python</summary>
+
 ```python
 import faiss
 
@@ -183,14 +193,19 @@ D, I = index.search(queries, k)
 # I[i, j] contains the id of the j-th nearest neighbor of the i-th query vector.
 ```
 
+</details>
+
 
 # Shorter versions using index factory
 
 The `faiss::index_binary_factory()` allows for shorter declarations of binary indexes. It is especially useful for `IndexBinaryIVF`, for which a quantizer needs to be initialized.
 
+How to use `index_binary_factory`: 
+
+<details><summary>In C++</summary>
+
 Instead of the above initialization code:
 
-### C++
 ```cpp
 // Initializing the quantizer.
 faiss::IndexBinaryFlat quantizer(d);
@@ -203,7 +218,24 @@ faiss::IndexBinaryIVF index(&quantizer, d, nlist);
 index.nprobe = 4; // Number of nearest clusters to be searched per query. 
 ```
 
-### Python
+one could write:
+
+```cpp
+#include <faiss/AutoTune.h>
+  
+// Initializing the quantizer.
+faiss::IndexBinaryIVF *index = dynamic_cast<faiss::IndexBinaryIVF *>(faiss::index_binary_factory(d, "BIVF32"));
+index->nprobe = 4; // Number of nearest clusters to be searched per query.
+
+```
+
+</details>
+
+<details><summary>In Python</summary>
+
+Instead of the above initialization code:
+
+
 ```python
 # Initializing the quantizer.
 quantizer = faiss.IndexBinaryFlat(d)
@@ -216,23 +248,13 @@ index = faiss.IndexBinaryIVF(quantizer, d, nlist)
 index.nprobe = 4 # Number of nearest clusters to be searched per query. 
 ```
 
-
 one could write:
 
-### C++
-```cpp
-#include <faiss/AutoTune.h>
-  
-// Initializing the quantizer.
-faiss::IndexBinaryIVF *index = dynamic_cast<faiss::IndexBinaryIVF *>(faiss::index_binary_factory(d, "BIVF32"));
-index->nprobe = 4; // Number of nearest clusters to be searched per query.
-
-```
-
-### Python
 ```python
 # Initializing the quantizer.
 index = faiss.index_binary_factory(d, "BIVF32")
 index.nprobe = 4 # Number of nearest clusters to be searched per query.
 
 ```
+
+</details>
