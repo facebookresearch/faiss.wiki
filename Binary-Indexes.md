@@ -7,13 +7,14 @@ Those indexes store the vectors as arrays of bytes, so that a vector of size `d`
 The input to the `add()` and `search()` methods are also byte arrays ("uint8_t" in C++, "uint8" in numpy).
 The returned indices are 64-bit ints, distances are 32-bit ints.
 
-The Hamming distance computations are optimized using `popcount` CPU instructions.
+From Faiss 1.6.3, most index types also support `range_search`. 
 
 ## IndexBinaryFlat
 
 The "flat" binary index performs an exhaustive search. 
 
 The exhaustive search is carefully optimized especially for 256-bit vectors that are quite common. 
+The Hamming distance computations are optimized using `popcount` CPU instructions.
 
 Batching is applied on the query and the database side to avoid cache misses. 
 
