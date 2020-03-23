@@ -35,6 +35,7 @@ At search time, the efficiency can be measured as:
 ## Stats on matches and distances
 
 There are many small distances:
+
 ![](img/binhash/distance_hist.png)
 
 This is due to the distribution of image descriptors. For random 256-bit descriptors, it is almost impossible to have distances as low as 15 or 20 (binomial distribution).
@@ -116,3 +117,7 @@ Observations:
 
 So there is some gain to use several hash tables. However, increasing the number of hashtables increases the number of random accesses proportionally (not plotted) and in addition each distance computation requires a random access. Therefore, in this case, MultiHash may not be an attractive solution.
 
+## Conclusions
+
+For small radiuses, binary hashing is very competitive with IVF. 
+Multi-index hashing is an interesting option, but requires a lot of additional memory and random accesses.
