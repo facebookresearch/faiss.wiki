@@ -68,6 +68,8 @@
 
 [Vector codec benchmarks](Vector-codec-benchmarks)
 
+[Binary hashing index benchmark](Binary-hashing-index-benchmark)
+
 ## Additional information
 
 [FAQ](FAQ)
