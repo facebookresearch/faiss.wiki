@@ -9,7 +9,7 @@ The returned indices are 64-bit ints, distances are 32-bit ints.
 
 The Hamming distance computations are optimized using `popcount` CPU instructions.
 
-# IndexBinaryFlat
+## IndexBinaryFlat
 
 The "flat" binary index performs an exhaustive search. 
 
@@ -18,9 +18,6 @@ The exhaustive search is carefully optimized especially for 256-bit vectors that
 Batching is applied on the query and the database side to avoid cache misses. 
 
 The values of `hamming_batch_size` and `faiss::IndexBinaryFlat#query_batch_size` can be customized to adjust the batch sizes but the default values were found to be close to optimal for a large range of settings. 
-
-
-## Example
 
 The examples show how to pass in binary data and how to query the index.
 
@@ -93,11 +90,11 @@ D, I = index.search(queries, k)
 </details>
 
 
-# IndexBinaryIVF
+## IndexBinaryIVF
 
 The "IVF" (Inverse Vector File) flavor speeds up the search by clustering the vectors. This clustering is done using a second (binary) index for quantization (usually a flat index). This is equivalent to the `IndexIVFFlat` of the floating-point indexes.
 
-## Example
+Examples:
 
 <details><summary>In C++</summary>
 
@@ -195,6 +192,22 @@ D, I = index.search(queries, k)
 
 </details>
 
+## The `IndexBinaryHNSW`
+
+This is the same method as for the floating point vectors. 
+
+Example usage here: 
+[TestHNSW](https://github.com/facebookresearch/faiss/blob/22b7876ef5540b85feee173aa3182a2f37dc98f6/tests/test_index_binary.py#L213)
+
+## The `IndexBinaryHash` and `IndexBinaryMultiHash`
+
+(Faiss 1.6.3 and above)
+
+A classical method is to extract a hash from the binary vectors and to use that to split the dataset as well. At search time, all hashtable entries within some Hamming radius of the query vector's hash are visited. This is implemented in the `IndexBinaryHash` index type.
+
+An extension of this method, studied in [“Fast Search in Hamming Space with Multi-Index Hashing”](http://www.cs.toronto.edu/~norouzi/research/papers/multi_index_hashing.pdf), Norouzi et al, CVPR’12, consists in using several hash tables. This is implemented in the new IndexBinaryMultiHash index. This is sometimes referred to as LSH because of the multiple hash tables.
+
+A comparison between IndexBinaryHash and IndexBinaryIVF is visible here: [Binary hashing index benchmark](./Binary-hashing-index-benchmark)
 
 # Shorter versions using index factory
 
