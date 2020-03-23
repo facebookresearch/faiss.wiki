@@ -8,7 +8,7 @@ This study compare 3 non-exhaustive Faiss indexes:
 * `IndexBinaryMultiHash`: `nhash` such hash tables are constructed, from bits 0:b, b:2*b, … , (n-1) * b: n * b. At search time, the union of the hash results from each of the tables is considered. This is the method of “Fast Search in Hamming Space with Multi-Index Hashing”, Norouzi et al, CVPR’12, 
 
 The ground truth is given by the `IndexBinaryFlat` index.
-In all cases what matters is range search, so range search was implemented for all these indexes.
+In all cases what matters is range search (finding all vectors within some Hamming distance radius).
 
 # Experimental setup
 
@@ -17,7 +17,6 @@ In all cases what matters is range search, so range search was implemented for a
 The input vectors are 50M+10k 256-bit binary hash vectors.
 The vectors are obtained from a CNN applied on images and binarized. 
 The 50M first vectors serve as the database, the 10k ones are the queries. Both are sampled randomly.
-We are interested in the range search performance on the binary vectors.
 
 ## Accuracy and efficiency measures
 
