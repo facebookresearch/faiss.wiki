@@ -204,11 +204,19 @@ Example usage here:
 
 (Faiss 1.6.3 and above)
 
-A classical method is to extract a hash from the binary vectors and to use that to split the dataset as well. At search time, all hashtable entries within some Hamming radius of the query vector's hash are visited. This is implemented in the `IndexBinaryHash` index type.
 
-An extension of this method, studied in [“Fast Search in Hamming Space with Multi-Index Hashing”](http://www.cs.toronto.edu/~norouzi/research/papers/multi_index_hashing.pdf), Norouzi et al, CVPR’12, consists in using several hash tables. This is implemented in the new IndexBinaryMultiHash index. This is sometimes referred to as LSH because of the multiple hash tables.
+`IndexBinaryHash`:
+A classical method is to extract a hash from the binary vectors and to use that to split the dataset in buckets.
+At search time, all hashtable entries within `nflip` Hamming radius of the query vector's hash are visited. 
 
-A comparison between IndexBinaryHash and IndexBinaryIVF is visible here: [Binary hashing index benchmark](./Binary-hashing-index-benchmark)
+The hash value is the first `b` bits of the binary vector.
+At search time, the number of visited buckets is `1 + b + b * (b - 1) / 2 + .... + comb(b, nflip)`. 
+
+`IndexBinaryMultiHash`:
+An extension of this method, studied in [“Fast Search in Hamming Space with Multi-Index Hashing”](http://www.cs.toronto.edu/~norouzi/research/papers/multi_index_hashing.pdf), Norouzi et al, CVPR’12, consists in using `nhash` hash tables built from bits `0:b`, `b:2*b`, … , `(nhash-1) * b: nnhash` * b`.
+This is sometimes referred to as LSH because of the multiple hash tables.
+
+A comparison between IndexBinaryHash and IndexBinaryIV is here: [Binary hashing index benchmark](./Binary-hashing-index-benchmark)
 
 # Shorter versions using index factory
 
