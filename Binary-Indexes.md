@@ -280,3 +280,13 @@ index.nprobe = 4 # Number of nearest clusters to be searched per query.
 ```
 
 </details>
+
+Table of available `index_binary_factory` strings:
+
+| String | Class name | bytes per vector | Comments |
+|--------|------------|------------------|--------------| 
+| BIVF1024 | `IndexBinaryIVF` | d/8 | IVF with 1024 centroids and a flat quantizer |
+| BHNSW16 | `IndexBinaryHNSW` | d/8 + 16 * 2 * 4 | HNSW with branching factor M=16.  | 
+| BIVF1024_HNSW16 | `IndexBinaryIVF` | d/8 | IVF with 1024 centroids and HNSW M=16 used as a quantizer. |
+
+The bytes per vector are approximate, there is additional memory overhead due to geometric `std::vector` allocation, the coarse quantizer in the IVF and the HSNW tree.
