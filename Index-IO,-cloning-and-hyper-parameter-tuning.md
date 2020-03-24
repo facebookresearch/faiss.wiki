@@ -12,30 +12,18 @@ The I/O functions are:
 
 The cloning functions are:
 
-- `Index* index2 = clone_index(index)`: returns a deep copy of the index
+- `Index* index2 = clone_index(index)`: returns a deep copy of the index. Note that some indexes are not supported by the cloning function.
 
-- `Index *index_cpu_to_gpu = index_cpu_to_gpu(resource, dev_no, index)`: deep copies an index, and puts the parts that can be GPU-ified on the GPU. For example, for an `IndexPreCompute` that includes an `IndexIVFPQ`, only the `IndexIVFPQ` will be copied to GPU. A 4th argument can be provided to set the copying options (float16 precision and such)
+- `Index *index_cpu_to_gpu = index_cpu_to_gpu(resource, dev_no, index)`: deep copies an index, and puts the parts that can be GPU-ified on the GPU. For example, for an `IndexPreCompute` that includes an `IndexIVFPQ`, only the `IndexIVFPQ` will be copied to GPU. A 4th argument can be provided to set the copying options (float16 precision and such), see [Faiss on the GPU](./Faiss-on-the-GPU)
 
 - `Index *index_gpu_to_cpu = index_gpu_to_cpu(index)`: copy in the other direction
 
-- `index_cpu_to_gpu_multiple`: uses an `IndexShards` or `IndexProxy` to copy the index to several GPUs. Note that `IndexShards` currently does not support adding to an index.
+- `index_cpu_to_gpu_multiple`: uses an `IndexShards` or `IndexReplicas` to copy the index to several GPUs. 
 
+### I/O with python callbacks
 
-### Examples 
+TODO 
 
-`index = index_factory(128, "PCA80,Flat")`: produces an index for 128D vectors that reduces them to 80D by PCA then does exhaustive search.
-
-`index = index_factory(128, "OPQ16_64,IMI2x8,PQ8+16")`: takes 128D vectors, applies an OPQ transform to 16 blocks in 64D, uses an inverted multi-index of 2x8 bits (= 65536 inverted lists), and refines with a PQ of size 8, then 16 bytes.
-
-### Guidelines 
-
-The OPQ is useful when followed by a PQ, except if the data vectors already have a block-wise structure on input (eg. SIFT). 
-
-The IVFFlat is often the fastest option, so the PQ variants are useful if memory is limited. 
-
-The relevant sizes of the IVF are between sqrt(n) and 16*sqrt(n) 
-
-The relevant number of bits for the IMI are around 8-10 for 1M vectors and 12-14 for 1G vectors. NB that there is a memory overhead for IMI, that is proportional to 2^(2*nbits)
 
 ## Auto-tuning the runtime parameters 
 
