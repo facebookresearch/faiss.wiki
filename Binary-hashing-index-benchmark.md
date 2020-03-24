@@ -5,7 +5,7 @@ This study compare 3 non-exhaustive Faiss indexes:
 
 * `IndexBinaryHash`: uses the first b bits of the binary vectors as an index in a hash table where the vectors are stored. At search time, all the hash buckets at a Hamming distance < `nflip` are visited
 
-* `IndexBinaryMultiHash`: `nhash` such hash tables are constructed, from bits 0:b, b:2*b, … , (n-1) * b: n * b. At search time, the union of the hash results from each of the tables is considered. This is the method of “Fast Search in Hamming Space with Multi-Index Hashing”, Norouzi et al, CVPR’12, 
+* `IndexBinaryMultiHash`: `nhash` such hash tables are constructed. At search time, the union of the hash results from each of the tables is considered. This is the method of “Fast Search in Hamming Space with Multi-Index Hashing”, Norouzi et al, CVPR’12, 
 
 The ground truth is given by the `IndexBinaryFlat` index.
 In all cases what matters is range search (finding all vectors within some Hamming distance radius).
