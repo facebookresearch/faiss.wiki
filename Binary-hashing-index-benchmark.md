@@ -1,9 +1,9 @@
 
 This study compare 3 non-exhaustive Faiss indexes: 
 
-* `IndexBinaryIVF`: splits the space using a set of centroids obtained by k-means. 
+* `IndexBinaryIVF`: splits the space using a set of centroids obtained by k-means. At search time `nprobe` clusters are visited.
 
-* `IndexBinaryHash`: uses the first b bits of the binary vectors as an index in a hash table where the vectors are stored. At search time, all the hash buckets at a Hamming distance < nflip are visited
+* `IndexBinaryHash`: uses the first b bits of the binary vectors as an index in a hash table where the vectors are stored. At search time, all the hash buckets at a Hamming distance < `nflip` are visited
 
 * `IndexBinaryMultiHash`: `nhash` such hash tables are constructed, from bits 0:b, b:2*b, … , (n-1) * b: n * b. At search time, the union of the hash results from each of the tables is considered. This is the method of “Fast Search in Hamming Space with Multi-Index Hashing”, Norouzi et al, CVPR’12, 
 
@@ -37,7 +37,7 @@ There are many small distances:
 
 ![](img/binhash/distance_hist.png)
 
-This is due to the distribution of image descriptors. For random 256-bit descriptors, it is almost impossible to have distances as low as 15 or 20 (binomial distribution).
+This is due to the distribution of image descriptors. For random uniform 256-bit descriptors, it is almost impossible to have distances as low as 15 or 20 (binomial distribution).
 
 The number of results per query (sorted by decreasing nb of results per query, on a 5M sample) looks like:
 
@@ -57,7 +57,7 @@ We start with a few experiments of `IndexBinaryHash` vs. `IndexBinaryIVF`.
 
 The results below are for a radius of 15. The different operating points are obtained by adjusting search-time parameters: 
 
-- for `IndexBinaryIVF` this is `nprobe`: number of clusters to explore at search time
+- for `IndexBinaryIVF` this is `nprobe`: number of clusters to explore at search time, set to be a power of 2.
 
 - for `IndexBinaryHash` this is `nflip`: Hamming radius around query hash to explore.
 
