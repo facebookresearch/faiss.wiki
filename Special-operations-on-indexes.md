@@ -11,7 +11,7 @@ Therefore there is no way to map back from an id to the entry in the index.
 To support removal or updates on `IndexIVF`, the `DirectMap` field of the `IndexIVF` object stores a mapping from id to the location where it is stored in the index. 
 It can have 3 values: 
 
-- `DirectMap.NoMap`: no mapping is stored, reconstruction is not available. 
+- `DirectMap.NoMap`: no mapping is stored, reconstruction is not possible (default). 
 
 - `DirectMap.Array`: the direct map is an array. The indices are assumed to be sequential, which rules out `add_with_ids`
 
