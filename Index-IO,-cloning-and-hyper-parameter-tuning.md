@@ -20,10 +20,28 @@ The cloning functions are:
 
 - `index_cpu_to_gpu_multiple`: uses an `IndexShards` or `IndexReplicas` to copy the index to several GPUs. 
 
-### I/O with python callbacks
+### Generic I/O support 
 
-TODO 
+The basic I/O functions are for files. 
+However, Faiss indexes can be serialized to any channel that supports a write operation for chunks of binary data (or read for reading). 
+Random access to the channel is not required.
 
+In the C++ API, this appears as the `IOReader` and `IOWriter` classes, see [impl/io.h](https://github.com/facebookresearch/faiss/blob/master/impl/io.h). 
+
+### Standard I/O object implementations
+
+- `FileIOReader` and `FileIOWriter`: the object that are used to write to files. Note that memory mapping is supported only for these types of indexes. 
+
+- `VectorIOReader` and `VectorIOWriter` read/write to a `std::vector<uint8_t>`. 
+These are exposed in the Python functions `serialize_index` and `deserialize_index`, see [python/faiss.py](https://github.com/facebookresearch/faiss/blob/a17a631/python/faiss.py#L756), that serialize indexes to numpy uint8 arrays.
+
+- `BufferedIOReader` and `BufferedIOWriter`: wrap another index to add a buffering layer and avoid too small reads or writes.
+
+### I/O with Python callbacks
+
+To support I/O types that exist only in python, eg. file-like objects with a read()/write() function, use the `PyCallbackIOReader` (and `PyCallbackIOWriter`). 
+They just take a function callback (can be an object method) that reads from or writes a `bytes` object (or `str` in Python2).
+Example here: [tests/test_io.py](https://github.com/facebookresearch/faiss/blob/a17a631/tests/test_io.py#L125).
 
 ## Auto-tuning the runtime parameters 
 
@@ -41,6 +59,7 @@ Auto-tuning is performed on the runtime parameters. The parameters that are adju
 | ----|-------|--------------------|----------
 | IVF*, IMI2x* | IndexIVF* | nprobe | the main parameter to adjust the speed-precision tradeoff
 | IMI2x* | IndexIVF | max_codes | useful for the IMI, that often has unbalanced inverted lists
+| HNSW* | IndexHNSW | ef_search | the depth of the HNSW search 
 | PQ* | IndexIVFPQ, IndexPQ | ht | Hamming threshold for polysemous 
 | PQ*+* | IndexIVFPQR | k_factor | determines how many result vectors are verified
 
