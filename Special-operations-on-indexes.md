@@ -18,6 +18,7 @@ It can have 3 values:
 - `DirectMap.Hashtable`: the direct map is a hashtable. Indices can be arbitrary and `add_with_ids` works (provided indices are distinct). 
 
 Set or change the DirectMap type with `index.set_direct_map_type(DirectMap.Array)`.
+Example usage here: [TestReconsHash](https://github.com/facebookresearch/faiss/blob/a17a631dc326b3b394f4e9fb63d0a7af475534dc/tests/test_index.py#L585).
 
 ## Reconstructing all vectors of a range: `reconstruct_n`
 
