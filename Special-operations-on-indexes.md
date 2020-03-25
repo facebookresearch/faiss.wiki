@@ -53,7 +53,7 @@ There are two special cases for `IndexIVF`:
 
 The method `range_search` returns all vectors within a radius around the query point (as opposed to the k nearest ones). Since the result lists for each query are of different sizes, it must be handled specially: 
 
-- in C++ it returns the results in a pre-allocated `RangeSearchResult`[https://github.com/facebookresearch/faiss/blob/master/AuxIndexStructures.h#L35] structure 
+- in C++ it returns the results in a pre-allocated [`RangeSearchResult`](https://github.com/facebookresearch/faiss/blob/master/impl/AuxIndexStructures.h#L35) structure 
 
 - in Python, the results are returned as a triplet of 1D arrays `lims, D, I`, where result for query i is in `I[lims[i]:lims[i+1]]` (indices of neighbors), `D[lims[i]:lims[i+1]]` (distances).
 
