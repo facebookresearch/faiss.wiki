@@ -17,6 +17,8 @@ The resulting centroids are in `kmeans.centroids`.
 
 The values of the objective function (total square error in case of k-means) along iterations is stored in the variable `kmeans.obj`.
 
+To run it on GPU, add the option `gpu=True` to the Kmeans constructor. This will use all available GPUs on the machine.
+
 ### Assignment 
 
 To compute the mapping from a set of vectors `x` to the cluster centroids after kmeans has finished training, use:
