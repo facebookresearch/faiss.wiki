@@ -35,7 +35,7 @@ This is supported for all types of indexes. Make sure to enable the direct map f
 
 The method `remove_ids` removes a subset of vectors from an index. It takes an `IDSelector` object that is called for every element in the index to decide whether it should be removed. `IDSelectorBatch` will do this for a list of indices. The Python interface constructs this from numpy arrays if necessary.
 
-NB that since it does a pass over the whole database, this is efficient only when a significant number of vectors needs to be removed.
+NB that since it does a pass over the whole database, this is efficient only when a significant number of vectors needs to be removed (see exception below).
 
 Example: [test_index_composite.py](https://github.com/facebookresearch/faiss/blob/master/tests/test_index_composite.py#L25)
 
@@ -48,7 +48,7 @@ Note that there is a semantic difference when removing ids from sequential index
 - the `IndexIVF` and `IndexIDMap2` store the ids of vectors explicitly, so the ids of other vectors are not changed. 
 There are two special cases for `IndexIVF`: 
   - `DirectMap` type `Array` does not support removal because it means that all the indices would be shifted, which does not seem very useful.
-   - with a direct map type `Hashtable` and a selector `IDSelectorArray` elements can be removed without scanning the whole index. 
+   - with a direct map type `Hashtable` and a selector `IDSelectorArray` elements can be removed **without** scanning the whole index. 
 
 # Range search
 
