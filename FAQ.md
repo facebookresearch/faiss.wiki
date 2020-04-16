@@ -235,9 +235,13 @@ Possible solutions:
 
 ## Is it possible to dynamically exclude vectors based on some criterion?
 
-There is no easy way of restricting elements from the search. Faiss mainly relies on scanning strings of codes and computing distances. During the scan, it accesses the corresponding ID only if the code corresponds to a potentially interesting item. Skipping over some of the codes would require to do some ID-dependent operation, which slows the processing down.
+There is no easy way of restricting elements from the search for non-exhaustive indexes like `IndexIVF` and `IndexHNSW`. Faiss mainly relies on scanning strings of codes and computing distances. During the scan, it accesses the corresponding ID only if the code corresponds to a potentially interesting item. Skipping over some of the codes would require to do some ID-dependent operation, which slows the processing down.
 
-The most sensible thing to do is to query Faiss with a larger k than needed and filter out the irrelevant results post-hoc.
+There are two workarounds that may be useful: 
+
+- query an index larger k than needed and filter out the irrelevant results post-hoc
+
+- if the criterion is a discrete attribute with few distinct values, build one index per value of the attribute.
 
 ## What does it mean when a search returns -1 ids?
 
