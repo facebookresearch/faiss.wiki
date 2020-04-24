@@ -318,3 +318,14 @@ If you use GPU indices, replace `ParameterSpace` with `GpuParameterSpace`.
 This is because `index.index` is seen by Python as a generic `Index` to which it adds field `nprobe` dynamically. 
 This happens for any SWIG-wrapped object.
 
+## Why does the RAM usage not go down when I delete an index?
+
+The memory usage is usually measured by the Resident Set Size (RSS) of the process, which is returned by the Faiss function `get_mem_usage_kb` or top. 
+For the RSS to decrease after an index is deleted, what must happen: 
+
+1. (Python only) the refcount of the index must drop to 0. Make sure that there are no references to the index somewhere in the code. When that happens, the Python object is deleted, which almost always triggers a C++ delete.
+
+2. The C++ delete calls the object's destructor, which deallocates the storage and returns the memory to the heap managed by the process via `free`. 
+
+3. The memory manager of `libc` returns the memory to the system (via `sbrk` or `mmap`). This is not always possible and in any case there are implementation and parameter choices involved on whether this will happen, see eg. http://man7.org/linux/man-pages/man3/mallopt.3.html for the glibc. 
+
