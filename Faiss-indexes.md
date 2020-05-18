@@ -49,10 +49,10 @@ The available encodings are (from least to strongest compression):
 
 A typical way to speed-up the process at the cost of loosing the guarantee to find the nearest neighbor is to employ a partitioning technique such as k-means. The corresponding algorithms are sometimes referred to as _cell-probe methods_.
 
-We use a partition-based method based on Multi-probing (a reminiscent variant of best-bin KD-tree).
+We use a partition-based method based on Multi-probing.
 
 - The feature space is partitioned into `nlist` cells.
-- The database vectors are assigned to one of these cells thanks to a hashing function (in the case of k-means, the assignment to the centroid closest to the query), and stored in an inverted file structure formed of `nlist` inverted lists.
+- The database vectors are assigned to one of these cells thanks using a quantization function (in the case of k-means, the assignment to the centroid closest to the query), and stored in an inverted file structure formed of `nlist` inverted lists.
 - At query time, a set of `nprobe` inverted lists is selected
 - The query is compared to each of the database vector assigned to these lists.
 
