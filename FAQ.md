@@ -191,37 +191,7 @@ Since a new index is just a bunch of parameters, it is not worthwhile to support
 
 # Extracting information from a C++ Index object
 
-Here we give some handy code in Python notebooks that can be copy/pasted to perform some useful operations.
-
-## How can I get the PCA matrix in numpy from a PCA object?
-
-See [get_matrix_from_PCA.ipynb](https://gist.github.com/mdouze/ca65bce66f77cd2ef4df8769e19443a9).
-This applies to any `LinearTransform` object. 
-
-## How can I get / change the centroids from a ProductQuantizer object?
-
-See [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219545aff9ba7221c0). 
-
-## How can I get the content of inverted lists?
-
-See here: 
-[get_invlists.ipynb](https://gist.github.com/mdouze/b0a65aba70a64b00d6425b0e268a4c80)
-
-## Faiss/pytorch interop: how can I use a PQ codec with without leaving the GPU?
-
-See [PQ_codec_pytorch.ipynb](https://gist.github.com/mdouze/94bd7a56d912a06ac4719c50fa5b01ac).
-
-## How to explore the contents of an opaque index?
-
-We have an index file but don't know what's in it. 
-When accessing the `Index` fields of a wrapper index, they show up as a plain `Index` object. 
-The `downcast_index` converts this plain index to the "leaf" class the index belongs to.
-This snippet is a demo on how to use `downcast_index` to extract all info from it: 
-[demo_explore_indedex.ipynb](https://gist.github.com/mdouze/95b4bb74dbb4c7e2387efc14486e23ba)
-
-## How can I get all the ids from an IDMap or an IDMap2?
-
-`IDMap2` inherits `IDMap`, so [this code](https://gist.github.com/mdouze/fa6a2951fecb6d965a2aa66d20474a93) works for both.
+[Here](https://github.com/facebookresearch/faiss/wiki/Python-C---code-snippets) we give some handy code in Python notebooks that can be copy/pasted to perform some useful operations.
 
 # Other questions 
 
