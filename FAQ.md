@@ -219,7 +219,9 @@ The `downcast_index` converts this plain index to the "leaf" class the index bel
 This snippet is a demo on how to use `downcast_index` to extract all info from it: 
 [demo_explore_indedex.ipynb](https://gist.github.com/mdouze/95b4bb74dbb4c7e2387efc14486e23ba)
 
+## How can I get all the ids from an IDMap or an IDMap2?
 
+`IDMap2` inherits `IDMap`, so [this code](https://gist.github.com/mdouze/fa6a2951fecb6d965a2aa66d20474a93) works for both.
 
 # Other questions 
 
