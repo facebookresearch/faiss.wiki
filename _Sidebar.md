@@ -74,6 +74,8 @@
 
 [FAQ](FAQ)
 
+[Python/C++ code snippets](Python-C---code-snippets)
+
 [Troubleshooting](Troubleshooting)
 
 [Related projects](Related-projects)
