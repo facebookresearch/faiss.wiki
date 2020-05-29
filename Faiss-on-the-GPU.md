@@ -33,6 +33,10 @@ The resource object contains needed resources for each GPU in use, including an 
 
 The temporary scratch space via the `GpuResources` object is important for speed and to avoid unnecessary GPU/GPU and GPU/CPU synchronizations via `cudaFree`. All faiss GPU code strives to be allocation-free on the GPU, assuming temporary state (intermediate results of calculations and the like) can fit into the scratch space. The temporary space reservation can be adjusted to an amount of GPU memory and even set to 0 bytes via the `setTempMemory` method. 
 
+There are broadly two classes of memory allocations in GPU Faiss: permanent and temporary. Permanent allocations are retained for the lifetime of the index, and are ultimately owned by the index.
+
+Temporary allocations are made out of a memory stack that GpuResources allocates up front, which falls back to the heap (cudaMalloc) when the stack size is exhausted. These allocations do not live beyond the lifetime of a top level call to a Faiss index (or at least, on the GPU they are ordered with respect to the ordering stream, and once all kernels are done on the stream to which all work is ordered, then that temporary allocation is no longer needed and can be reused or freed. Generally about 1 GB or so of memory should be reserved in this stack to avoid cudaMalloc/Free calls during many search operations.
+
 If the scratch memory is too small, you may notice slowdowns due to `cudaMalloc` and `cudaFree`. The high water mark used of the scratch space can be inquired from the resources object, and so can be adjusted to suit actual needs. 
 
 ### CUDA streams
