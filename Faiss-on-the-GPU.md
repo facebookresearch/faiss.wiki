@@ -51,7 +51,7 @@ Note that when interfacing with eg. Pytorch without passing data through CPU mem
 
 ## Implemented indexes 
 
-The index types `IndexFlat`, `IndexIVFFlat` and `IndexIVFPQ` are implemented on the GPU, as `GpuIndexFlat`, `GpuIndexIVFFlat` and `GpuIndexIVFPQ`. In addition to their normal arguments, they take a resource object as input, along with index storage configuration options and float16/float32 configuration parameters. 
+The index types `IndexFlat`, `IndexIVFFlat`, `IndexIVFScalarQuantizer` and `IndexIVFPQ` are implemented on the GPU, as `GpuIndexFlat`, `GpuIndexIVFFlat`, `GpuIndexIVFScalarQuantizer` and `GpuIndexIVFPQ`. In addition to their normal arguments, they take a resource object as input, along with index storage configuration options and float16/float32 configuration parameters. 
 
 There are 4 different user indices storage options available. User indices are integer values associated with vectors in the database. `INDICES_64_BIT` stores the user-provided indices (for indexed vectors) as a 64 bit signed integer on the GPU itself. `INDICES_32_BIT` stores the indices as 32 bit signed integers on the GPU, for a case where one knows that all indices fit in that range. The end-user API will still upcast the values to `long`. `INDICES_CPU` avoids storing any indices information on the GPU, and instead records it on the CPU. This is useful when GPU space is at a premium, but will involve GPU/CPU copies and lookups. `INDICES_IVF` is useful only for composing a GPU index with other indices that can interpret an inverted file ID and offset.
 
