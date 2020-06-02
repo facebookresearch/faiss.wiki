@@ -1,6 +1,7 @@
 It is not always obvious how the C++ and Python layers interact. 
 Therefore, we give some handy code in Python notebooks that can be copy/pasted to perform some useful operations.
 
+They rely mostly on `vector_to_array` and a few other Python/C++ tricks described [here](https://github.com/facebookresearch/faiss/wiki/Faiss-code-structure#c-code-wrapping)
 
 ## How can I get the PCA matrix in numpy from a PCA object?
 
