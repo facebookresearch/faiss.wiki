@@ -97,6 +97,8 @@ The only tricky part is when the C++ classes expect pointers to arrays. SWIG doe
 
 - for the most common functions `Index::train`, `Index::add`, `Index::search`, a specific wrapper was written to accept arrays in the scripting language directly, and verify their sizes. The original function is moved aside (eg. `train` -> `train_c`) and replaced with a wrapper function that does the proper type conversion.
 
-- to convert a `std::vector<>`  to an array, use `vector_to_array`, this copies the data to numpy.
+- to convert a `std::vector<> v`  to a numpy array, use `faiss.vector_to_array(v)`, this copies the data to numpy (works for vectors of scalar elements).
+
+- to copy the content of a numpy array to a `std::vector<> v`, use `faiss.copy_array_to_vector(a, v)`. The vector will be resized and will contain only the data of `a`.
 
 - to create a numpy array that references a `float* x` pointer, use `rev_swig_ptr(x, 125)`. The numpy array will be 125 elements long. The data is not copied and size is not checked. To use this with `std::vector<float>`'s use the `.data()` method of the vector to get the pointer to its data.
