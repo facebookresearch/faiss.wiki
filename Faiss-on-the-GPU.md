@@ -59,7 +59,7 @@ float16 or float32 precision options affect the storage of data in the database 
 
 ### Limitations 
 
-`k` and `nprobe` must be <= 1024 for all indices.
+`k` and `nprobe` must be <= 2048 for all indices.
 
 For `GpuIndexIVFPQ`, code sizes per encoded vector allowed are 1, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 48, 56, 64 and 96 bytes.
 
@@ -73,7 +73,7 @@ Memory is generally a scarcer resource on GPU, so there are things to take care 
 
 - when memory is really tight, geometric reallocation of the inverted lists can overflow the memory. To avoid this (and generally to increase add speed), call `reserveVecs` on a `GpuIndexIVFPQ` or `GpuIndexIVFFlat` if you know how big the index will be.
 
-- the `StandardGpuResources` object reserves 18% of GPU memory for temporary calculation space by default. If this is too much, the size can be reduced, at the possible cost of speed.
+- the `StandardGpuResources` object reserves 512 MiB (<= 4 GiB GPUs), 1024 MiB ( <= 8 GiB GPUs), or maximum 1536 MiB (all other GPUs) of GPU memory for temporary calculation space by default. If this is too much, the size can be reduced, at the possible cost of speed.
 
 - adding or searching a large number of vectors should be done in batches. This is not done automatically yet. Typical batch sizes are powers of two around 8192, see [this example](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_gpu_1bn.py#L77-L78).
 
