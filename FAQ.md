@@ -48,6 +48,14 @@ Another type of methods is to use a graph between points and to a BFS on this gr
 
 From a pure encoding perspective, the most accurate methods do use non-orthogonal codebooks, i.e. sums of arbitrary vectors. However encoding is slow. The first paper to do this is "Additive quantization for extreme vector compression”, Babenko & Lempitsky, CVPR’14
 
+## How can I reproduce results from the original PQ paper?
+
+The paper in question is ['Product quantization for nearest neighbor search'](https://hal.inria.fr/inria-00514462/document), Jegou, Douze, Schmid, PAMI'11. 
+
+See
+
+https://github.com/facebookresearch/faiss/issues/1045
+
 
 # Questions on the API 
 
