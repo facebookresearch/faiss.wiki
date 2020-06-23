@@ -115,6 +115,14 @@ This makes it possible to load an arbitrary number of indexes without worrying a
 
 See the chapter about this topic [here](https://github.com/facebookresearch/faiss/wiki/Storing-IVF-indexes-on-disk)
 
+## `HStackInvertedLists` and `VStackInvertedLists`
+
+These are inverted list objects that combine several inverted list objects into one, so that they appear to be a single inverted lists object. 
+The hstack/vstack name comes from the numpy functions of the same name. Indeed an inverted list object can be seen as a sparse matrix.
+`HStack` combines a set of inv lists together so that the search is performed in the combination of all the inverted lists. 
+`VStack` combines k InvertedLists objects of size nlist1 assuming into an inverted lists object of size nlist1 * k.
+
+
 # The `InvertedListScanner` object
 
 The inverted list scanning can be controlled outside of Faiss. 
