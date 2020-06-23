@@ -50,6 +50,8 @@
 
 [Inverted list objects and scanners](Inverted-list-objects-and-scanners)
 
+[Storing IVF indexes on disk](Storing-IVF-indexes-on-disk)
+
 [Vector codecs](Vector-codecs)
 
 [Brute force search without an index](Brute-force-search-without-an-index)
