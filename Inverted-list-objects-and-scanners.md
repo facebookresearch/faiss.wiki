@@ -113,6 +113,7 @@ However, the prefetch function is useful to exploit parallel reads on distribute
 Interestingly, a "normal" `IndexIVF` can be loaded into an `OnDiskInvertedLists` by setting the `IO_FLAG_MMAP` flag to `read_index`.
 This makes it possible to load an arbitrary number of indexes without worrying about whether they fit in RAM.
 
+See the chapter about this topic [here](https://github.com/facebookresearch/faiss/wiki/Storing-IVF-indexes-on-disk)
 
 # The `InvertedListScanner` object
 
