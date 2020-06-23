@@ -61,6 +61,7 @@ This is the case with `IndexIVF` variants and `IndexHSNW` variants.
 
 The number of distances that are effectively computed are collected in global variables. 
 For `IndexIVF` this is `indexIVF_stats.ndis`, for `HNSW` it is `hnsw_stats.ndis`. 
+These statistics are guaranteed to be accurate only if the `search` function is not called from multiple threads.
 
 To access the variables in Python, just prefix with `faiss.cvar`, eg. `faiss.cvar.indexIVF_stats.ndis` will contain the number of distances computed so far.
 
