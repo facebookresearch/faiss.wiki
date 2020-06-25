@@ -55,3 +55,12 @@ This may happen in two cases:
 
 - when the same search is repeated several times. In that case, the inverted lists en up in the kernel cache buffers, so the search is fast after the first search.
 
+## OS support
+
+The on-disk functionality relies on "advanced" functionality from the host OS and compiler. 
+It is known to work on native Linux and OSX. 
+It is known to fail in at least the following cases: 
+
+- when using address sanitizers like [ASAN](https://github.com/google/sanitizers/wiki/AddressSanitizer), the memory overhead is too high.
+
+- some virtual machines do not implement memory mapping properly, see [issue #1262](https://github.com/facebookresearch/faiss/issues/1262)
