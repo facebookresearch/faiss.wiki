@@ -37,7 +37,6 @@ print(I[-5:])                  # neighbors of the 5 last queries
   k = 4
   quantizer = faiss.IndexFlatL2(d) -- the other index
   index = faiss.IndexIVFFlat(quantizer, d, nlist, faiss.METRIC_L2)
-         -- here we specify METRIC_L2, by default it performs inner-product search
   assert(not index.is_trained)
   index:train(xb)
   assert(index.is_trained)
@@ -56,14 +55,13 @@ print(I[-5:])                  # neighbors of the 5 last queries
     int nlist = 100;
     int k = 4;
     faiss::IndexFlatL2 quantizer(d);       // the other index
-    faiss::IndexIVFFlat index(&quantizer, d, nlist, faiss::METRIC_L2);
-    // here we specify METRIC_L2, by default it performs inner-product search
+    faiss::IndexIVFFlat index(&quantizer, d, nlist);
     assert(!index.is_trained);
     index.train(nb, xb);
     assert(index.is_trained);
     index.add(nb, xb);
     {       // search xq
-        long *I = new long[k * nq];
+        idx_t *I = new idx_t[k * nq];
         float *D = new float[k * nq];
         index.search(nq, xq, k, D, I);
         printf("I=\n");                    // print neighbors of 5 last queries
