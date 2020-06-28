@@ -169,7 +169,8 @@ xt = xt[idx]
 
 In C++ there is a helper function: [`fvecs_maybe_subsample`](https://github.com/facebookresearch/faiss/blob/36ddba9196f19b640d5ba2ead558d50e02ecde89/utils/utils.h#L150).
 
-If the dataset does not fit in RAM and/or comes from a stream, you need reservoir sampling, see https://en.wikipedia.org/wiki/Reservoir_sampling
+If the dataset does not fit in RAM and/or comes from a stream, you need [reservoir sampling](https://en.wikipedia.org/wiki/Reservoir_sampling). 
+Here is an example implementation in Python: [reservoir_sampling.ipynb](https://gist.github.com/mdouze/92c5bafcf2b91356cf5e799e3889a0e9)
 
 ## Can I used an index trained on some kind of data to index some other type of data of the same dimension?
 
