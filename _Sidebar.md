@@ -4,8 +4,6 @@
 
 [Getting started](./Getting-started)
 
-[MetricType and distances](./MetricType-and-distances)
-
 [Faster search](./Faster-search)
 
 [Lower memory footprint](./Lower-memory-footprint)
@@ -13,6 +11,8 @@
 [Running on GPUs](./Running-on-GPUs)
 
 ## Basics
+
+[MetricType and distances](./MetricType-and-distances)
 
 [Faiss building blocks: clustering, PCA, quantization](./Faiss-building-blocks:-clustering,-PCA,-quantization)
 
