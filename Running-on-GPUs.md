@@ -55,7 +55,7 @@ print(I[-5:])                  # neighbors of the 5 last queries
 
     int k = 4;
     {       // search xq
-        long *I = new long[k * nq];
+        idx_t *I = new idx_t[k * nq];
         float *D = new float[k * nq];
 
         gpu_index_flat.search(nq, xq, k, D, I);
@@ -146,7 +146,7 @@ print(I[-5:])                  # neighbors of the 5 last queries
     int k = 4;
 
     {       // search xq
-        long *I = new long[k * nq];
+        idx_t *I = new idx_t[k * nq];
         float *D = new float[k * nq];
 
         gpu_index->search(nq, xq, k, D, I);
