@@ -148,7 +148,7 @@ print(I[-5:])                  # neighbors of the 5 last queries
 ```c++
     int k = 4;
     {       // sanity check: search 5 first vectors of xb
-        long *I = new long[k * 5];
+        idx_t *I = new idx_t[k * 5];
         float *D = new float[k * 5];
         index.search(5, xb, k, D, I);
         printf("I=\n");
@@ -161,7 +161,7 @@ print(I[-5:])                  # neighbors of the 5 last queries
         delete [] D;
     }
     {       // search xq
-        long *I = new long[k * nq];
+        idx_t *I = new idx_t[k * nq];
         float *D = new float[k * nq];
         index.search(nq, xq, k, D, I);
         ...
