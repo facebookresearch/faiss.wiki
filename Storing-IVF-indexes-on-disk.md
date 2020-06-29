@@ -47,6 +47,18 @@ See [demo_ondisk_ivf.py](https://github.com/facebookresearch/faiss/blob/master/d
 
 # Search performance
 
+## Spinning disk vs. SSD
+
+SSD has a much better performance than spinning disk for short reads with random accesses. 
+
+Here is a small Python benchmark that reads blocks of arbitrary data from disk, with results: 
+
+- on spinning disk: [spinning](https://gist.github.com/mdouze/1aa85afd3a753a6638106c9c06ed5f96)
+
+- on SSD: [SSD](https://gist.github.com/mdouze/e40d0d70923d376a7d49a7ec45fe10b1)
+
+## Caching 
+
 Note that there is a subtle intermix between RAM and disk caching. 
 The data may be stored on disk but due to the kernel buffering mechanism, the data is actually accessed from RAM. 
 This may happen in two cases:
