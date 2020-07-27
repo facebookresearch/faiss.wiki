@@ -50,7 +50,7 @@
 
 [Inverted list objects and scanners](Inverted-list-objects-and-scanners)
 
-[Storing IVF indexes on disk](Storing-IVF-indexes-on-disk)
+[Indexes that do not fit in RAM](Indexes-that-do-not-fit-in-RAM)
 
 [Vector codecs](Vector-codecs)
 
