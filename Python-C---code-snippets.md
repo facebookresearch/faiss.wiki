@@ -36,3 +36,7 @@ This snippet is a demo on how to use `downcast_index` to extract all info from i
 ## How to train a CPU index with a GPU just for k-means?
 
 See [train_ivf_with_gpu.ipynb](https://gist.github.com/mdouze/46d6bbbaabca0b9778fca37ed2bcccf6)
+
+## How to use the GPU at add time?
+
+See [assign_on_gpu.ipynb](https://gist.github.com/mdouze/334ad6a979ac3637f6d95e9091356d3e).
