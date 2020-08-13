@@ -20,11 +20,26 @@ These two operations are straightforward. The subsequent operations depend on wh
 
 # Distributed index
 
-Faiss comes with a simple RPC library to access indexes from several machines.
+Faiss comes with a simple RPC library to access indexes from several machines ("slaves"). 
+Each slave contains an index with a part of the data (shard). 
+At search time, the master issues the query to all slaves, which process it. Then the master combines the results into the output.
 
-## Querying several indexes on slave machines
+## client-server demo
 
-TODO
+Here is a demo on how to do this: [demo_client_server_ivf.py](https://github.com/facebookresearch/faiss/blob/master/demos/demo_client_server_ivf.py)
+
+Start servers: 
+```bash
+for st in {5..8}; do python demo_client_server_ivf.py $st & done
+```
+Servers are run on local machine for the demo. 
+For a real run, the servers should be launched on different machines with some cluster operating software and the machine + ports should be provided.
+
+Perform search:
+```
+python demo_client_server_ivf.py 9
+```
+
 
 # On-disk storage
 
