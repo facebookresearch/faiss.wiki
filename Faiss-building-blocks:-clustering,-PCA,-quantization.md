@@ -15,9 +15,29 @@ kmeans.train(x)
 
 The resulting centroids are in `kmeans.centroids`. 
 
-The values of the objective function (total square error in case of k-means) along iterations is stored in the variable `kmeans.obj`.
+The values of the objective function (total square error in case of k-means) along iterations is stored in the variable `kmeans.obj`, and more extensive statistics in `kmeans.iteration_stats`.
 
 To run it on GPU, add the option `gpu=True` to the Kmeans constructor. This will use all available GPUs on the machine.
+
+### Additional options
+
+The `Kmeans` object is mainly a layer of the C++ [`Clustering`](https://github.com/facebookresearch/faiss/blob/master/faiss/Clustering.h) object, and all fields of that object can be set via the constructor. 
+The fields include: 
+
+- `nredo`: run the clustering this number of times, and keep the best centroids (selected according to clustering objective)
+
+- `verbose`: make clustering more verbose
+
+- `spherical`: perform spherical k-means -- the centroids are L2 normalized after each iteration
+
+- `int_centroids`: round centroids coordinates to integer
+
+- `update_index`: re-train index after each iteration?
+
+- `min_points_per_centroid` / `max_points_per_centroid`: below, you get a warning, above the training set is subsampled
+
+- `seed`: seed for the random number generator
+
 
 ### Assignment 
 
