@@ -40,3 +40,9 @@ See [train_ivf_with_gpu.ipynb](https://gist.github.com/mdouze/46d6bbbaabca0b9778
 ## How to use the GPU at add time?
 
 See [assign_on_gpu.ipynb](https://gist.github.com/mdouze/334ad6a979ac3637f6d95e9091356d3e).
+
+## How can I force the k-means initialization?
+
++ how to do this for IVF training
+
+See [initial_centroids_demo.ipynb](https://gist.github.com/mdouze/9eb96d941c94ef59482a069e5862a650)
