@@ -83,9 +83,10 @@ By convention, Faiss .h files are referred to as `<faiss/...>`. For example, use
 
 ## C++ code wrapping
 
-The C++ code can be called in Lua and Python thanks to [SWIG](http://swig.org/exec.html). SWIG parses the Faiss header files and generates classes in Lua/Python for all the C++ classes it finds. 
+The C++ code can be called in Python thanks to [SWIG](http://swig.org/exec.html). SWIG parses the Faiss header files and generates classes in Python for all the C++ classes it finds. 
 
-The SWIG module is called `swigfaiss` in Python, this is the low-lever wrapper (it also contains code for the Lua wrapper, for internal use at Facebook). The functions and class methods can be called transparently from Python. 
+The SWIG module is called `swigfaiss` in Python, this is the low-lever wrapper. 
+The functions and class methods can be called transparently from Python. 
 
 The `faiss` module is an additional level of wrapping above `swigfaiss`. It that exports all of swigfaiss, chooses between the GPU and CPU-only version of Faiss and adds functions and methods to Faiss classes.
 
@@ -93,9 +94,9 @@ The `faiss` module is an additional level of wrapping above `swigfaiss`. It that
 
 The only tricky part is when the C++ classes expect pointers to arrays. SWIG does not automatically handle these. Therefore, the Faiss SWIG wrapper `faiss.py` adds the following: 
 
-- a function to extract a SWIG pointer from the data in an array: this is `swig_ptr(numpy.array)`. The functions are type-checked and they check if the array is compact, but there is no protection against NULL/nil/None and no verification of the array size, so is may cause the usual C/C++ crashes or memory corruptions.
+- a function to extract a SWIG pointer from the data in an array: this is `swig_ptr(numpy.array)`. The functions are type-checked and they check if the array is C-compact, but there is no protection against NULL/nil/None and no verification of the array size, so is may cause the usual C/C++ crashes or memory corruptions.
 
-- for the most common functions `Index::train`, `Index::add`, `Index::search`, a specific wrapper was written to accept arrays in the scripting language directly, and verify their sizes. The original function is moved aside (eg. `train` -> `train_c`) and replaced with a wrapper function that does the proper type conversion.
+- for the most common functions (`Index::train`, `Index::add`, `Index::search`, etc.) a specific wrapper was written to accept arrays in the scripting language directly, and verify their sizes. The original function is moved aside (eg. `train` -> `train_c`) and replaced with a wrapper function that does the proper type conversion.
 
 - to convert a `std::vector<> v`  to a numpy array, use `faiss.vector_to_array(v)`, this copies the data to numpy (works for vectors of scalar elements).
 
