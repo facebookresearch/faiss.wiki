@@ -240,7 +240,7 @@ Currently, the support is:
 - the `IndexIVFPQ` supports the same (Faiss < 1.6.2 supports only PQ with 8 bits);
 - the `MultiIndexQuantizer` supports up to 16 bits per code;
 
-## How can I set nprobe on the sub-indexes of an `IndexShards` or `IndexProxy`?
+## How can I set nprobe on the sub-indexes of an `IndexShards` or `IndexReplicas`?
 
 The `nprobe` field cannot be accessed directly, so you can either loop manually over the sub-indexes or use a `ParameterSpace` object. 
 
@@ -258,10 +258,10 @@ index_shards = faiss.IndexShards(...)
 ParameterSpace().set_index_parameter(index_shards, "nprobe", 123);
 ```
 
-On GPU, `IndexShards` or `IndexProxy` objects are built automatically by the `index_cpu_to_gpu*` functions. 
+On GPU, `IndexShards` or `IndexReplicas` objects are built automatically by the `index_cpu_to_gpu*` functions. 
 Instead of `ParameterSpace`, use `GpuParameterSpace`.
 
-**WARNING**: setting `index_shards.nprobe = 123` in Python does not generate an error, but the nprobe of the index_shards will not be set. This is because Python can add fields dynamically.
+**WARNING**: setting `index_shards.nprobe = 123` in Python does not generate an error, but the nprobe of the index_shards will not be set. This is because Python can add fields to objects dynamically.
 
 ## How can I set nprobe on an "opaque" index?
 
@@ -272,8 +272,8 @@ To set the nprobe there are two possibilities.
 
 - In C++: 
 ```
-auto cpu_index = dynamic_cast<faiss::IndexPreTransform*>(faiss::read_index(faissindex_file));
-auto index_ivf = dynamic_cast<faiss::IndexIVF*>(cpu_index->index);
+auto cpu_index = faiss::read_index(faissindex_file);
+auto index_ivf = faiss::ivflib::extract_index_ivf(cpu_index);
 index_ivf->nprobe = 123;
 ```
 or 
@@ -285,7 +285,7 @@ ParameterSpace().set_index_parameter(cpu_index, "nprobe", 123);
 - In Python:
 ```
 cpu_index = faiss.read_index(faissindex_file)
-index_ivf = faiss.downcast_index(cpu_index.index)
+index_ivf = faiss.extract_index_ivf(cpu_index)
 index_ivf.nprobe = 123;
 ```
 or 
