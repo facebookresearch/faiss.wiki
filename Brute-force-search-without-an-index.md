@@ -21,7 +21,7 @@ Example usage in Python: [search_without_index.py](https://gist.github.com/mdouz
 On GPU, the relevant function is `bruteForceKnn`. 
 An additional advantage is that it takes both CPU and GPU resident data as input or output. 
 
-An example usage in python, from pytorch GPU data is here: [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/gpu/test/test_pytorch_faiss.py)
+An example usage in python, from pytorch GPU data is here: [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/test/test_pytorch_faiss.py)
 
 Note that on GPU, the synchronization is needed because Faiss uses a non-default CUDA stream. 
 The easiest workaround is to force it to use the default stream. This is done via  
