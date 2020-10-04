@@ -27,31 +27,34 @@ The examples show how to pass in binary data and how to query the index.
 ```cpp
 #include <faiss/IndexBinaryFlat.h>
 
-// Dimension of the vectors.
+// Dimension of the vectors, assumed to be a multiple of 8.
 int d = 256;
 
 // Vectors to be indexed, each represented by d / 8 bytes, layed out sequentially,
 // i.e. the i-th vector starts at db[i * (d / 8)].
-std::vector<uint8_t> db = ...;
+int nb = ...;
+std::vector<uint8_t> db(nb * (d / 8));
+// initialize db
 
-// Vectors to be queried from the index.
-std::vector<uint8_t> queries = ...;
+// Vectors to be queried from the index. 
+int nq = ...;
+std::vector<uint8_t> queries(nq * (d / 8));
 
 // Initializing index.
 faiss::IndexBinaryFlat index(d);
 
 // Adding the database vectors.
-index.add(db.size(), db.data());
+index.add(nb, db.data());
 
 // Number of nearest neighbors to retrieve per query vector.
 int k = ...;
 
 // Output variables for the queries.
-std::vector<int32_t> distances(n * k);
-std::vector<faiss::Index::idx_t> labels(n * k);
+std::vector<int32_t> distances(nq * k);
+std::vector<faiss::Index::idx_t> labels(nq * k);
 
 // Querying the index
-index.search(queries.size(), queries.data(), k, distances.data(), labels.data());
+index.search(nq, queries.data(), k, distances.data(), labels.data());
 
 // distances[i * k + j] contains the distance from the i-th query vector to its j-th nearest neighbor.
 // labels[i * k + j] contains the id of the j-th nearest neighbor of the i-th query vector.
@@ -66,12 +69,16 @@ import faiss
 # Dimension of the vectors.
 d = 256
 
-# Vectors to be indexed, each represented by d / 8 bytes, layed out sequentially,
-# i.e. the i-th vector starts at db[i * (d / 8)].
-db = ...
+# Vectors to be indexed, each represented by d / 8 bytes in a nb
+# i.e. the i-th vector is db[i].
+nb = ...
+db = np.empty((nb, d // 8), dtype='uint8')
+...initialize db...
 
 # Vectors to be queried from the index.
-queries = ...
+nq = ...
+queries = np.empty((nq, d // 8), dtype='uint8')
+...initialize queries...
 
 # Initializing index.
 index = faiss.IndexBinaryFlat(d)
@@ -107,13 +114,16 @@ int d = 256;
 
 // Vectors to be indexed, each represented by d / 8 bytes, layed out sequentially,
 // i.e. the i-th vector starts at db[i * (d / 8)].
-std::vector<uint8_t> db = ...;
+int nb = ...;
+std::vector<uint8_t> db(nb * (d / 8);
 
 // Vectors to train the quantizer.
-std::vector<uint8_t> training = ...;
+int nt = ...;
+std::vector<uint8_t> training(nt * (d / 8));
 
 // Vectors to be queried from the index.
-std::vector<uint8_t> queries = ...;
+int nq = ...;
+std::vector<uint8_t> queries(nq * (d / 8));
 
 // Initializing the quantizer.
 faiss::IndexBinaryFlat quantizer(d);
@@ -126,20 +136,20 @@ faiss::IndexBinaryIVF index(&quantizer, d, nlist);
 index.nprobe = 4; // Number of nearest clusters to be searched per query. 
 
 // Training the quantizer.
-index.train(training.size(), training.data());
+index.train(nt, training.data());
 
 // Adding the database vectors.
-index.add(db.size(), db.data());
+index.add(nb, db.data());
 
 // Number of nearest neighbors to retrieve per query vector.
 int k = ...;
 
 // Output variables for the queries.
-std::vector<int32_t> distances(n * k);
-std::vector<faiss::idx_t> labels(n * k);
+std::vector<int32_t> distances(nq * k);
+std::vector<faiss::idx_t> labels(nq * k);
 
 // Querying the index
-index.search(queries.size(), queries.data(), k, distances.data(), labels.data());
+index.search(nq, queries.data(), k, distances.data(), labels.data());
 
 // distances[i * k + j] contains the distance from the i-th query vector to its j-th nearest neighbor.
 // labels[i * k + j] contains the id of the j-th nearest neighbor of the i-th query vector.
@@ -155,8 +165,8 @@ import faiss
 # Dimension of the vectors.
 d = 256
 
-# Vectors to be indexed, each represented by d / 8 bytes, layed out sequentially,
-# i.e. the i-th vector starts at db[i * (d / 8)].
+# Vectors to be indexed, each represented by d / 8 bytes.
+# the i-th vector is db[i].
 db = ...
 
 # Vectors to train the quantizer.
