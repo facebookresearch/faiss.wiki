@@ -28,7 +28,8 @@ Random access to the channel is not required.
 
 In the C++ API, this appears as the `IOReader` and `IOWriter` classes, see [faiss/impl/io.h](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/io.h). 
 
-The only operation that these classes expose is `operator ()`, which works similarly as fwrite and fread.
+The only operation that these classes expose is `operator ()`, which works similarly as stdio's `fwrite` and `fread`.
+In Python, these operations are exposed as `read_bytes` and `write_bytes`.
 
 ### Standard I/O object implementations
 
