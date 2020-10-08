@@ -26,7 +26,9 @@ The basic I/O functions are for files.
 However, Faiss indexes can be serialized to any channel that supports a write operation for chunks of binary data (or read for reading). 
 Random access to the channel is not required.
 
-In the C++ API, this appears as the `IOReader` and `IOWriter` classes, see [impl/io.h](https://github.com/facebookresearch/faiss/blob/master/impl/io.h). 
+In the C++ API, this appears as the `IOReader` and `IOWriter` classes, see [faiss/impl/io.h](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/io.h). 
+
+The only operation that these classes expose is `operator ()`, which works similarly as fwrite and fread.
 
 ### Standard I/O object implementations
 
@@ -35,7 +37,7 @@ In the C++ API, this appears as the `IOReader` and `IOWriter` classes, see [impl
 - `VectorIOReader` and `VectorIOWriter` read/write to a `std::vector<uint8_t>`. 
 These are exposed in the Python functions `serialize_index` and `deserialize_index`, see [python/faiss.py](https://github.com/facebookresearch/faiss/blob/a17a631/python/faiss.py#L756), that serialize indexes to numpy uint8 arrays.
 
-- `BufferedIOReader` and `BufferedIOWriter`: wrap another index to add a buffering layer and avoid too small reads or writes.
+- `BufferedIOReader` and `BufferedIOWriter`: wrap another index to add a buffering layer and avoid too small reads or writes. 
 
 ### I/O with Python callbacks
 
