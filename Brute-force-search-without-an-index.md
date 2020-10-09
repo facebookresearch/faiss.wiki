@@ -14,14 +14,14 @@ The functions take a matrix of database vectors and a matrix of query vectors an
 
 On CPU, the relevant function is `knn_L2sqr` or `knn_inner_product`.
 
-Example usage in Python: [search_without_index.py](https://gist.github.com/mdouze/8e47d8a5f28280df7de7841f8d77048d)
+In Python, these functions are exposed as `contrib.exhaustive_search.knn`, see [tests/test_contrib.py](https://github.com/facebookresearch/faiss/blob/master/tests/test_contrib.py#L66).
 
 ## Brute force search on GPU 
 
-On GPU, the relevant function is `bruteForceKnn`. 
+On GPU, the relevant function is `bfKnn`. 
 An additional advantage is that it takes both CPU and GPU resident data as input or output. 
 
-An example usage in python, from pytorch GPU data is here: [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/test/test_pytorch_faiss.py)
+
 
 Note that on GPU, the synchronization is needed because Faiss uses a non-default CUDA stream. 
 The easiest workaround is to force it to use the default stream. This is done via  
@@ -34,6 +34,16 @@ Also, by default the amount of memory allocated by the resource object is too la
 res.setTempMemory(64 * 1024 * 1024)
 ```
 ie. use only 64M (if that is not enough, try a few other values, according to some reports setting to 0 works just fine).
+
+In Python there are two function wrappers that expose this functionality: 
+
+- for numpy data, use `contrib.exhaustive_search.knn_gpu`, tested in [gpu/test_contrib.py](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/test/test_contrib.py#L34)
+
+- for pytorch data, use `contrib.pytorch_tensors.search_raw_array_pytorch`
+
+An example usage in python, from pytorch GPU data is here: [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/test/test_pytorch_faiss.py)
+
+
 
 ## Combining the results from several searches
 
