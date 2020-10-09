@@ -45,7 +45,11 @@ The non-exhaustive component specifies what the coarse quantizer (first paramete
 
 HNSW indexes inherit from `IndexHNSW`. 
 The `IndexHNSW` relies on a flat storage that stores the actual vectors. 
-In `HNSW32`, 32 encodes the number of links, the lowest level that uses most memory has 32 * 2 links, or 32 * 2 * 4 = 256 bytes per vector.
+Memory overheads: 
+
+- In `HNSW32`, 32 encodes the number of links, the lowest level that uses most memory has 32 * 2 links, or 32 * 2 * 4 = 256 bytes per vector.
+
+- For the IVF and IMI indexes, the main overhead is that the 64-bit id of each vector is stored as well (ie. an overhead of 8 bytes per vector)
 
 | String | Storage class | Comment | 
 |--------|---------------|---------|
