@@ -295,6 +295,7 @@ Table of available `index_binary_factory` strings:
 
 | String | Class name | bytes per vector | Comments |
 |--------|------------|------------------|--------------| 
+| BFlat  | `IndexBinaryFlat` | d/8       | simple flat index |
 | BIVF1024 | `IndexBinaryIVF` | d/8 | IVF with 1024 centroids and a flat quantizer |
 | BHNSW16 | `IndexBinaryHNSW` | d/8 + 16 * 2 * 4 | HNSW with branching factor M=16.  | 
 | BIVF1024_HNSW16 | `IndexBinaryIVF` | d/8 | IVF with 1024 centroids and HNSW M=16 used as a quantizer. |
