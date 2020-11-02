@@ -18,11 +18,11 @@ Converting from/to GPU is enabled with `index_gpu_to_cpu`, `index_cpu_to_gpu` an
 
 The two functions that transfer to GPU take an optional `GpuClonerOptions` object, that can be used to adjust the way the GPU stores the objects. The defaults are appropriate for cases where memory is not a constraint. The fields can be adjusted when memory is scarce.
 
-The `GpuClonerOptions` are defined in [gpu/GpuClonerOptions.h](https://github.com/facebookresearch/faiss/blob/master/gpu/GpuClonerOptions.h). 
+The `GpuClonerOptions` are defined in [gpu/GpuClonerOptions.h](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/GpuClonerOptions.h). 
 
 ### Passing in Pytorch tensors 
 
-Pytorch tensors can be input directly to `search()` and `add()`, see [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/gpu/test/test_pytorch_faiss.py)
+Pytorch tensors can be input directly to `search()` and `add()`, see [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/test/test_pytorch_faiss.py)
 
 ## The GpuResources object
 
