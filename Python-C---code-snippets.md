@@ -33,6 +33,11 @@ This snippet is a demo on how to use `downcast_index` to extract all info from i
 
 `IDMap2` inherits `IDMap`, so [this code](https://gist.github.com/mdouze/fa6a2951fecb6d965a2aa66d20474a93) works for both.
 
+## how can I convert an IDMap2 to IDMap 
+
+This code works for both directions: 
+[convert_idmap2_idmap.ipynb](https://gist.github.com/mdouze/773b2e1b42ac50f700407f3a727921e5)
+
 ## How to train a CPU index with a GPU just for k-means?
 
 See [train_ivf_with_gpu.ipynb](https://gist.github.com/mdouze/46d6bbbaabca0b9778fca37ed2bcccf6)
