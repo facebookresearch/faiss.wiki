@@ -82,5 +82,5 @@ Memory overheads:
 | String | Storage class | Comment | 
 |--------|---------------|---------|
 | RFlat  | `IndexRefineFlat` | Re-order the search results with exact distance computations |
-
+| Refine(PQ25x12) | `IndexRefine` | Same, but the refine index can be any index. | 
 
