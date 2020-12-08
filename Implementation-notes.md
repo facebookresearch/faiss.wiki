@@ -38,6 +38,7 @@ PQ search boils down to doing look-ups in distance tables (as explained in the o
 
 For the IVFPQ, an additional level of pre-computation can be done to speed up the construction of these tables. 
 This is explained in ["Billion-scale similarity search with GPUs"](https://arxiv.org/abs/1702.08734), section 5.2. 
+It is necessary only for L2 distance computations and residual encoding (which is the default).
 There is a tradeoff between memory usage to store the additional tables and speed: 
 
 - on CPU, it is governed by `IndexIVFPQ.use_precomputed_table`. It takes 4 possible values: -1=disable, 0=decide heuristically (default: use tables only if they are < `IndexIVFPQ::precomputed_tables_max_bytes`, set to 2GB by default); 1=enable (size 256 * nlist * M); 2=specific version for the `MultiIndexQuantizer` that is much more compact. 
