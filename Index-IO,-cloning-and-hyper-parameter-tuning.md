@@ -58,15 +58,16 @@ The parameters of the indexes can be classified in:
 
 Auto-tuning is performed on the runtime parameters. The parameters that are adjusted are:
 
-| key | Index class | runtime parameter  | comments 
+| index type | Index class | runtime parameter  | comments 
 | ----|-------|--------------------|----------
 | IVF*, IMI2x* | IndexIVF* | nprobe | the main parameter to adjust the speed-precision tradeoff
 | IMI2x* | IndexIVF | max_codes | useful for the IMI, that often has unbalanced inverted lists
-| HNSW* | IndexHNSW | ef_search | the depth of the HNSW search 
+| HNSW* | IndexHNSW | efSearch | the depth of the HNSW search 
 | PQ* | IndexIVFPQ, IndexPQ | ht | Hamming threshold for polysemous 
 | PQ*+* | IndexIVFPQR | k_factor | determines how many result vectors are verified
+| Refine | IndexRefine | kf_factor | determines how many vectors are verified per queried result
 
-The auto-tuning explores the speed-accuracy space and keeps optimal points. 
+The auto-tuning explores the speed-accuracy space and keeps the Pareto-optimal points in that space. 
 
 ### The `AutoTuneCriterion` object
 
