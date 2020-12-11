@@ -66,4 +66,48 @@ These statistics are guaranteed to be accurate only if the `search` function is 
 
 To access the variables in Python, just prefix with `faiss.cvar`, eg. `faiss.cvar.indexIVF_stats.ndis` will contain the number of distances computed so far.
 
+# The 4-bit PQ fast-scan implementation in Faiss
+
+
+Most product quantizer (PQ) decompositions use 8 bits per sub-vector, which is convenient because it is byte-aligned. 
+At search time, the look-up tables are stored in RAM (hopefully in cache) and can be used for distance computations, see equation (13) in  [Product quantization for nearest neighbor search](https://hal.inria.fr/inria-00514462/document). 
+
+However, modern CPUs are more efficient when computing arithmetic operations than doing memory look-ups. 
+One way to avoid this is to degrade to less powerful vector encodings (like binary or scalar decompositions). 
+
+Another way is to store the search-time look-up tables in registers. 
+This idea was introduced in ["Cache locality is not enough: high-performance nearest neighbor search with product quantization fast scan", André et al, VLDB 15](http://www.vldb.org/pvldb/vol9/p288-andre.pdf), hence the name "fast-scan" of the current implementation.
+
+Fitting look-up tables in registers is possible only under the following conditions: 
+
+- there must be many vector registers and there must be a look-up instruction (aka. shuffle). 
+This is supported on architectures like the Intel AVX (16 256-bit registers) or ARM Neon (32 128-bit registers).
+
+- the LUT tables must be short: 8-bit PQ produces 256 LUT entries, so reduce it to 4-bit. 
+
+- the LUT table entries must be small: we cannot afford to store floating point entries, so they are quantized to 8 bit per entry.
+
+
+## Implementation
+
+The 4-bit PQ fast-scan implementation is heavily inspired by the [Google SCANN](https://github.com/google-research/google-research/tree/master/scann). 
+
+It supports only AVX2 currently. 
+Compiling without AVX2 works but is very inefficient because the vector registers are emulated in memory. 
+
+The `IndexPQFastScan` and `IndexIVFPQFastScan` objects implement PQ4 fast scan. 
+
+The main difference with the regular `IndexPQ` and `IndexIVFPQ` is that the codes are laid out by batches of 32 (64 and 96 are supported as well but there are few operating points where they are competitive).
+
+
+## Reranking
+
+Since the 4-bit PQ has a relatively low accuracy (PQ32x4 is much less accurate than PQ16x8 although they use the same amount of memory), it is useful to perform a re-ranking stage. 
+For example, if we need k=10 results, we instead query k * k_factor_rf = 100 elements and rerank the top-100 resutls per query with exact (or more accurate) distance computations. 
+
+This 2-stage encoding is used in several works, including SCANN, the 3-level PQ search in [Searching in one billion vectors: Re-rank with source coding
+, Jegou et al, ICASSP'11](https://arxiv.org/pdf/1102.3828.pdf), [DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node, Subramanya et al. NeurIPS'19](http://harsha-simhadri.org/pubs/DiskANN19.pdf). 
+
+In Faiss, this is supported via the `IndexRefine` object. 
+It manages two indexes, the second one being refining the results from the first index. 
 
