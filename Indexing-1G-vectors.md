@@ -210,6 +210,10 @@ Note that for 1M and 4M centroids we trained the vocabulary on GPU before buildi
 
 ## Older results
 
+Also includes some GPU comparisons.
+
+<details><summary>archived</summary>
+
 ### Bigann dataset 
 
 The Bigann dataset is a classical benchmark used in computer vision. It contains 1 billion SIFT descriptors. The plot below shows that it is relatively easy to index:
@@ -260,3 +264,5 @@ A recent CVPR'16 paper has a GPU implementation for the search. We experiment wi
 | " | 4*K40 | 0.493 | 1.1 | "
 | OPQ32,IVF262144,PQ32 | 8*TitanX | 0.671 | 0.2328 
 | OPQ64_128,IVF262144,PQ64 (float16 mode) | 8*TitanX | 0.856 | 0. 3207 
+
+</details>
