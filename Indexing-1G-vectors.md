@@ -61,53 +61,53 @@ The memory (RAM) usage consists of:
 
 <details><summary>Deep10M, 8 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs8_r1.png)
 
 </details>
 
 <details><summary>Deep10M, 16 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs16_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>Deep10M, 32 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs32_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>Deep10M, 64 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs64_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs64_r1.png)
 
 </details>
 
 <details><summary>bigann10M, 8 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs8_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs8_r1.png)
 
 </details>
 
 <details><summary>bigann10M, 16 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs16_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>bigann10M, 32 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs32_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>bigann10M, 64 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs64_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs64_r1.png)
 
 </details>
 
