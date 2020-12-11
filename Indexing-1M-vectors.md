@@ -166,7 +166,7 @@ ie. the clustering is 8.2x times faster than with an exhaustive assignment, with
 There is an efficient 4-bit PQ implementation in Faiss. 
 We compare the Faiss fast-scan implementation with Google's [SCANN](https://github.com/google-research/google-research/tree/master/scann), version 1.1.1.
 
-<details><summary> expand </summary>
+<details><summary> details </summary>
 
 Here we set the number of search threads to 1. 
 For all benchmarks we report plots of an accuracy measure (x-axis) vs. the number of queries per second (QPS, y-axis): up and right is better.
