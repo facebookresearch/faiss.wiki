@@ -113,7 +113,7 @@ The memory (RAM) usage consists of:
 
 # 100M datasets 
 
-As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids), IVF65536_HNSW32 and IVF262144_HNSW32.
+As a coarse quantizer, we tried 65k, 262k and 1M centroids, indexed with either HNSW or a IVF with refinement. 
 
 <details><summary>Deep100M, 8 bytes / code</summary>
 
@@ -172,6 +172,8 @@ As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids),
 </details>
 
 ## 1B datasets 
+
+-- not updated with 4-bit PQ yet.
 
 The datasets are 10x bigger. We also indicate the index building time (with 24 threads, excluding the training time). 
 
