@@ -161,3 +161,64 @@ Tests on kmeans clustering:
 
 ie. the clustering is 8.2x times faster than with an exhaustive assignment, without impacting the objective value or increasing the number of empty clusters (nsplit) or imbalance factor, both are signs of unhealthy clusters.
 
+# 4-bit PQ experiments: comparison with SCANN
+
+There is an efficient 4-bit PQ implementation in Faiss. 
+We compare the Faiss fast-scan implementation with Google's [SCANN](https://github.com/google-research/google-research/tree/master/scann), version 1.1.1.
+
+<details><summary> expand </summary>
+
+Here we set the number of search threads to 1. 
+For all benchmarks we report plots of an accuracy measure (x-axis) vs. the number of queries per second (QPS, y-axis): up and right is better.
+All experiments were performed on a normalized platform (2.2 GHz Xeon E5-2698, 80 cores). 
+
+We use four 1M-sized datasets: 
+
+- SIFT1M: classical dataset of SIFT vectors in 128 dim
+
+- Deep1M: dataset of 96-dim L2 normalized deep features 
+
+- glove-100: the dataset used in [ANN-benchmarks](https://github.com/erikbern/ann-benchmarks), comparison in cosine distance (`faiss.INNER_PRODUCT`).
+
+- music-100: a dataset for maximum inner product search introduced in [Morozov & Babenko, "Non-metric similarity graphs for maximum inner product search." NIPS'18](https://proceedings.neurips.cc/paper/2018/hash/229754d7799160502a143a72f6789927-Abstract.html).
+
+We used the recommended settings from SCANN on all datasets: 
+in Faiss terms it means a factory string of `IVF2000,PQ`_dim/2_`x4fs,RFlat` (we test with and without the RFlat reranking step).
+We get 10 results per query vector. When re-ranking (RFlat), we instead search 100 vectors and rerank those with exact distance computations. 
+
+### Results on SIFT1M
+
+![](plots/scann/sift1M.png)
+
+Here Faiss is faster and more accurate than SCANN for all operating points before re-ranking, and for most operating points after re-ranking.
+
+### results on Deep1M
+
+![](plots/scann/deep1M.png)
+
+
+Same conclusion as for SIFT1M.
+
+### results on GloVE
+
+![](plots/scann/glove.png)
+
+Note that here we use the original accuracy measure used in ANN benchmarks (inter @ 10) instead of the 1-recall@10 in the other plots.
+
+Glove has a specific data distribution due to the way the vectors are trained. 
+SCANN includes an anisotropic quantization (see [Accelerating Large-Scale Inference with Anisotropic Vector Quantization, Guo et al, ICML'20](http://proceedings.mlr.press/v119/guo20h/guo20h.pdf)) technique that improves the accuracy in this case.
+However, after re-ranking the difference is not so strong anymore, and Faiss is even better on some operating points.
+Therefore, we do not consider it urgent to add an implementation of anisotropic quantization to Faiss.
+
+### results on music-100
+
+![](plots/scann/music-100.png)
+
+
+The improvement of Faiss over SCANN is larger for Music-100 than for the L2 datasets. 
+This shows that the anisotropic quantization used in SCANN is not useful for all maximum inner product use cases.
+
+This experiment shows that the Faiss implementation of 
+is on-par and often better than the SCANN implementation 
+
+</details>
