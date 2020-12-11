@@ -188,20 +188,20 @@ We get 10 results per query vector. When re-ranking (RFlat), we instead search 1
 
 ### Results on SIFT1M
 
-![](plots/scann/sift1M.png)
+![](img/plots_pq4/scann/sift1M.png)
 
 Here Faiss is faster and more accurate than SCANN for all operating points before re-ranking, and for most operating points after re-ranking.
 
 ### results on Deep1M
 
-![](plots/scann/deep1M.png)
+![](img/plots_pq4/scann/deep1M.png)
 
 
 Same conclusion as for SIFT1M.
 
 ### results on GloVE
 
-![](plots/scann/glove.png)
+![](img/plots_pq4/scann/glove.png)
 
 Note that here we use the original accuracy measure used in ANN benchmarks (inter @ 10) instead of the 1-recall@10 in the other plots.
 
@@ -212,7 +212,7 @@ Therefore, we do not consider it urgent to add an implementation of anisotropic 
 
 ### results on music-100
 
-![](plots/scann/music-100.png)
+![](img/plots_pq4/scann/music-100.png)
 
 
 The improvement of Faiss over SCANN is larger for Music-100 than for the L2 datasets. 
