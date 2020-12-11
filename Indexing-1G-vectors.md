@@ -1,18 +1,27 @@
-For those datasets, compression becomes mandatory (we are talking here about 10M-1G per server). The main compression method used in Faiss is PQ (product quantizer) compression, with a pre-selection based on a coarse quantizer (see previous section).  When larger codes can be used a scalar quantizer is more effiicent. All methods are reported with their `index_factory` string.
+For those datasets, compression becomes mandatory (we are talking here about 10M-1G per server). The main compression method used in Faiss is PQ (product quantizer) compression, with a pre-selection based on a coarse quantizer (see previous section).  When larger codes can be used a scalar quantizer or re-ranking are more efficient. All methods are reported with their `index_factory` string.
 
 In the tests below we use the the Deep1B (96-dim activations from a neural net) and Bigann (128-dim SIFT descriptors) datasets. 
 Both datasets have 1B database vectors and 10k queries. For smaller databases we use the N first database vectors.
 We report the 1-recall@1 measure that is most sensitive. For illustration, we also report the 1-recall@100 for a single setting: Deep100M with 64-byte codes.
 
-We tried IMI and IVFx_HNSW variants for the coarse quantizer. It turns out that the IVFx_HNSW variant almost always offers the best speed-precision tradeoff. Larger values of the number of centroids have a slightly higher asymptotic accuracy, but the index is also slower to build.
+We report only the `IVFx_HNSW` and `IVFx(IVFy,PQfs,RFlat)` variants for the coarse quantizer. 
+IMI is usually less efficient in terms of speed-precision tradeoff. 
+Larger values of the number of centroids have a slightly higher asymptotic accuracy, but the index is also slower to build.
 
 Click on the triangles to see the speed vs. precision tradeoffs plots for a fixed code size. 
-The runtime was measured in batch mode on 16 threads, on machines that have 48 cores. This is to simulate an environment with a diverse set of tasks with some memory stress (in 1-thread mode the computational load is unrealistically important compared to memory access time).
+
+For all benchmarks we report plots of an accuracy measure (x-axis) vs. the number of queries per second (QPS, y-axis): up and right is better. All experiments were performed on a normalized platform (2.2 GHz Xeon E5-2698, 80 cores). We did perform all experiments with 32 cores. 
+This is to simulate an environment with a diverse set of tasks with some memory stress (in 1-thread mode the computational load is unrealistically important compared to memory access time).
 The plots report only the combinations that are optimal for at least one operating point, others are in light gray. 
 
 All experiments were performed with the code in [bench_all_ivf](https://github.com/facebookresearch/faiss/tree/master/benchs/bench_all_ivf).
 
-## 10M datasets
+# Premiminaries: the coarse quantizer 
+
+
+
+
+# 10M datasets
 
 The search-time parameters were auto-tuned. The main parameter is the nprobe. Parameters that can be adjusted but are less important are efSearch=64 (for the IVFx_HNSWy) and max_codes=0 (for IMI) -- the values indicated here are reasonable defaults.
 
@@ -82,7 +91,7 @@ The memory (RAM) usage consists of:
 
 </details>
 
-## 100M datasets 
+# 100M datasets 
 
 As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids), IVF65536_HNSW32 and IVF262144_HNSW32.
 
@@ -210,6 +219,10 @@ Note that for 1M and 4M centroids we trained the vocabulary on GPU before buildi
 
 ## Older results
 
+Also includes some GPU comparisons.
+
+<details><summary>archived</summary>
+
 ### Bigann dataset 
 
 The Bigann dataset is a classical benchmark used in computer vision. It contains 1 billion SIFT descriptors. The plot below shows that it is relatively easy to index:
@@ -260,3 +273,5 @@ A recent CVPR'16 paper has a GPU implementation for the search. We experiment wi
 | " | 4*K40 | 0.493 | 1.1 | "
 | OPQ32,IVF262144,PQ32 | 8*TitanX | 0.671 | 0.2328 
 | OPQ64_128,IVF262144,PQ64 (float16 mode) | 8*TitanX | 0.856 | 0. 3207 
+
+</details>
