@@ -43,7 +43,15 @@ Observations:
 
 # 10M datasets
 
-The search-time parameters were auto-tuned. The main parameter is the nprobe. Parameters that can be adjusted but are less important are efSearch=64 (for the IVFx_HNSWy) and max_codes=0 (for IMI) -- the values indicated here are reasonable defaults.
+Results are broken down per code size (8, 16, 32, 64 bytes per vector).
+We test:
+
+- the most promising coarse quantizers (sizes 16k, 65k and 262k) with HNSW and IVFPQFastScan ANN structures
+
+- PQ, PQfs, SQ encodings of the relevant sizes with PCA or OPQ preprocessing
+
+- for code size 64, we also test PQfs re-ranking options with either a Refine index or with an IndexIVFPQR (PQ7+56) that in addition uses a residual encoding. 
+
 
 In terms of codes: 
 
@@ -61,83 +69,83 @@ The memory (RAM) usage consists of:
 
 <details><summary>Deep10M, 8 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs8_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs8_r1.png)
 
 </details>
 
 <details><summary>Deep10M, 16 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs16_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>Deep10M, 32 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs32_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>Deep10M, 64 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep10M_cs64_r1.png)
+![](img/plots_pq4/tradeoffs_deep10M_cs64_r1.png)
 
 </details>
 
 <details><summary>bigann10M, 8 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs8_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs8_r1.png)
 
 </details>
 
 <details><summary>bigann10M, 16 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs16_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>bigann10M, 32 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs32_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>bigann10M, 64 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann10M_cs64_r1.png)
+![](img/plots_pq4/tradeoffs_bigann10M_cs64_r1.png)
 
 </details>
 
 # 100M datasets 
 
-As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids), IVF65536_HNSW32 and IVF262144_HNSW32.
+As a coarse quantizer, we tried 65k, 262k and 1M centroids, indexed with either HNSW or a IVF with refinement. 
 
 <details><summary>Deep100M, 8 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep100M_cs8_r1.png)
+![](img/plots_pq4/tradeoffs_deep100M_cs8_r1.png)
 
 </details>
 
 <details><summary>Deep100M, 16 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep100M_cs16_r1.png)
+![](img/plots_pq4/tradeoffs_deep100M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>Deep100M, 32 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep100M_cs32_r1.png)
+![](img/plots_pq4/tradeoffs_deep100M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>Deep100M, 64 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r1.png)
+![](img/plots_pq4/tradeoffs_deep100M_cs64_r1.png)
 
 ![](img/plots_10m_1G/tradeoffs_deep100M_cs64_r10.png)
 
@@ -147,31 +155,33 @@ As a coarse quantizer, we tried IMI2x11 (4M centroids), IMI2x12 (16M centroids),
 
 <details><summary>bigann100M, 8 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann100M_cs8_r1.png)
+![](img/plots_pq4/tradeoffs_bigann100M_cs8_r1.png)
 
 </details>
 
 <details><summary>bigann100M, 16 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann100M_cs16_r1.png)
+![](img/plots_pq4/tradeoffs_bigann100M_cs16_r1.png)
 
 </details>
 
 
 <details><summary>bigann100M, 32 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann100M_cs32_r1.png)
+![](img/plots_pq4/tradeoffs_bigann100M_cs32_r1.png)
 
 </details>
 
 
 <details><summary>bigann100M, 64 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann100M_cs64_r1.png)
+![](img/plots_pq4/tradeoffs_bigann100M_cs64_r1.png)
 
 </details>
 
 ## 1B datasets 
+
+-- not updated with 4-bit PQ yet.
 
 The datasets are 10x bigger. We also indicate the index building time (with 24 threads, excluding the training time). 
 
