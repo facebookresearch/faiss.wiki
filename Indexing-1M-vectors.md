@@ -161,7 +161,7 @@ Tests on kmeans clustering:
 
 ie. the clustering is 8.2x times faster than with an exhaustive assignment, without impacting the objective value or increasing the number of empty clusters (nsplit) or imbalance factor, both are signs of unhealthy clusters.
 
-# 4-bit PQ experiments: comparison with SCANN
+# 4-bit PQ: comparison with SCANN
 
 There is an efficient 4-bit PQ implementation in Faiss. 
 We compare the Faiss fast-scan implementation with Google's [SCANN](https://github.com/google-research/google-research/tree/master/scann), version 1.1.1.
