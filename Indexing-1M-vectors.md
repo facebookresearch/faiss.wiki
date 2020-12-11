@@ -2,10 +2,9 @@ This page gives some advice and results on datasets of around 1M vectors.
 
 ## Guidelines (outdated) 
 
-<details><summary> These are experiments from 2018 </summary>
-
-
 When the dataset is around 1m vectors, the exhaustive index becomes too slow, so a good alternative is `IndexIVFFlat`. It still returns exact distances but occasionally misses a neighbor because it is non-exhaustive. 
+
+<details><summary> Experiments from 2018 </summary>
 
 Below are a few experiments on datasets of size 1M with different indexing methods. We focus on the tradeoff between:
 
@@ -214,7 +213,6 @@ Therefore, we do not consider it urgent to add an implementation of anisotropic 
 
 ![](img/plots_pq4/scann/music-100.png)
 
-
 The improvement of Faiss over SCANN is larger for Music-100 than for the L2 datasets. 
 This shows that the anisotropic quantization used in SCANN is not useful for all maximum inner product use cases.
 
@@ -222,3 +220,6 @@ This experiment shows that the Faiss implementation of
 is on-par and often better than the SCANN implementation 
 
 </details>
+
+Note that in reality, one would use multiple threads and add a refinement stage, which we do in the following experiments.
+
