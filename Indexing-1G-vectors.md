@@ -18,7 +18,27 @@ All experiments were performed with the code in [bench_all_ivf](https://github.c
 
 # Premiminaries: the coarse quantizer 
 
+Any efficient index for k-nearest neighbor search can be used as a coarse quantizer. 
 
+In the follwing we compare a `IVFPQFastScan` coarse quantizer with a HNSW coarse quantizer for several centroids and numbers of neighbors k, on the centroids obtained for the Deep1B vectors.
+We report the best QPS where the intersection measure is >= 99% because 
+a coarse quantizer usually runs in a high precision regime, especially at add time (no multiple assignment).
+
+<details><summary>details</summary>
+
+![](img/plots_pq4/deep1B_centroids_min99.png)
+
+Observations: 
+
+- the k=1 setting is critical because it is used at add time for the IVF.
+
+- IVFPQFastScan is competitive with HNSW for most operating points, but it is harder to tune because it depends on two parameters (nprobe and k_factor) instead of one (efSearch).
+
+- for 65536 centroids, the difference between HNSW and IVFPQFastScan is not very significant.
+
+- getting an intersection >= 99% for k=1 requires setting nprobe=32 and k_factor=32. It is critical to set this before adding elements to the index.
+
+</details>
 
 
 # 10M datasets
