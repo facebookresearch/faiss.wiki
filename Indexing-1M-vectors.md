@@ -1,6 +1,9 @@
 This page gives some advice and results on datasets of around 1M vectors. 
 
-## Guidelines
+## Guidelines (outdated) 
+
+<details><summary> These are experiments from 2018 </summary>
+
 
 When the dataset is around 1m vectors, the exhaustive index becomes too slow, so a good alternative is `IndexIVFFlat`. It still returns exact distances but occasionally misses a neighbor because it is non-exhaustive. 
 
@@ -88,6 +91,7 @@ We use data sampled uniformly on a unit sphere in 128D. This is the hardest data
 
 The measured performance is recall @ 100, otherwise it would be too low. Here, for most operating points, doing a brute-force computation is the best we can do.
 
+</details>
 
 # HNSW benchmarks
 
