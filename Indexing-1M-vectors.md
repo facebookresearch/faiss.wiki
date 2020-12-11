@@ -255,7 +255,7 @@ Observations:
 
 - the PQ64x4fs plot has limited accuracy topline, it is even lower than the PQ64x4 without fs because the later uses a residual encoding and float32 look-up tables (it is of course much slower)
 
-- the PQ64x4 and PQ32x4
+- the PQ64x4fsr is slightly slower than PQ64x4fs but has a bit higher topline accuracy. This is because it encodes residual vectors. For larger vocabularies, the impact of the residual vectors is stronger.
 
 ## Preliminary experiment: IVF re-ranking
 
