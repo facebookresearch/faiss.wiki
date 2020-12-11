@@ -43,7 +43,15 @@ Observations:
 
 # 10M datasets
 
-The search-time parameters were auto-tuned. The main parameter is the nprobe. Parameters that can be adjusted but are less important are efSearch=64 (for the IVFx_HNSWy) and max_codes=0 (for IMI) -- the values indicated here are reasonable defaults.
+Results are broken down per code size (8, 16, 32, 64 bytes per vector).
+We test:
+
+- the most promising coarse quantizers (sizes 16k, 65k and 262k) with HNSW and IVFPQFastScan ANN structures
+
+- PQ, PQfs, SQ encodings of the relevant sizes with PCA or OPQ preprocessing
+
+- for code size 64, we also test PQfs re-ranking options with either a Refine index or with an IndexIVFPQR (PQ7+56) that in addition uses a residual encoding. 
+
 
 In terms of codes: 
 
