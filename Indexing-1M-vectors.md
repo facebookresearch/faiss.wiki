@@ -2,10 +2,9 @@ This page gives some advice and results on datasets of around 1M vectors.
 
 ## Guidelines (outdated) 
 
-<details><summary> These are experiments from 2018 </summary>
-
-
 When the dataset is around 1m vectors, the exhaustive index becomes too slow, so a good alternative is `IndexIVFFlat`. It still returns exact distances but occasionally misses a neighbor because it is non-exhaustive. 
+
+<details><summary> Experiments from 2018 </summary>
 
 Below are a few experiments on datasets of size 1M with different indexing methods. We focus on the tradeoff between:
 
@@ -166,7 +165,7 @@ ie. the clustering is 8.2x times faster than with an exhaustive assignment, with
 There is an efficient 4-bit PQ implementation in Faiss. 
 We compare the Faiss fast-scan implementation with Google's [SCANN](https://github.com/google-research/google-research/tree/master/scann), version 1.1.1.
 
-<details><summary> expand </summary>
+<details><summary> details </summary>
 
 Here we set the number of search threads to 1. 
 For all benchmarks we report plots of an accuracy measure (x-axis) vs. the number of queries per second (QPS, y-axis): up and right is better.
@@ -188,20 +187,20 @@ We get 10 results per query vector. When re-ranking (RFlat), we instead search 1
 
 ### Results on SIFT1M
 
-![](plots/scann/sift1M.png)
+![](img/plots_pq4/scann/sift1M.png)
 
 Here Faiss is faster and more accurate than SCANN for all operating points before re-ranking, and for most operating points after re-ranking.
 
 ### results on Deep1M
 
-![](plots/scann/deep1M.png)
+![](img/plots_pq4/scann/deep1M.png)
 
 
 Same conclusion as for SIFT1M.
 
 ### results on GloVE
 
-![](plots/scann/glove.png)
+![](img/plots_pq4/scann/glove.png)
 
 Note that here we use the original accuracy measure used in ANN benchmarks (inter @ 10) instead of the 1-recall@10 in the other plots.
 
@@ -212,8 +211,7 @@ Therefore, we do not consider it urgent to add an implementation of anisotropic 
 
 ### results on music-100
 
-![](plots/scann/music-100.png)
-
+![](img/plots_pq4/scann/music-100.png)
 
 The improvement of Faiss over SCANN is larger for Music-100 than for the L2 datasets. 
 This shows that the anisotropic quantization used in SCANN is not useful for all maximum inner product use cases.
@@ -222,3 +220,62 @@ This experiment shows that the Faiss implementation of
 is on-par and often better than the SCANN implementation 
 
 </details>
+
+Note that in reality, one would use multiple threads and add a refinement stage, which we do in the following experiments.
+
+# Benchmarks
+
+For all benchmarks we report plots of an accuracy measure (x-axis) vs. the number of queries per second (QPS, y-axis): up and right is better.
+All experiments were performed on a normalized platform (2.2 GHz Xeon E5-2698, 80 cores).
+We did perform all experiments with 32 corse, which is a relatively common setup.
+
+The search depends on parameters, for example the nprobe parameter that indicates the number of quantizer cells to visit per query. 
+To set them, we use the [auto-tuning functionality of Faiss](https://github.com/facebookresearch/faiss/wiki/Index-IO,-cloning-and-hyper-parameter-tuning#auto-tuning-the-runtime-parameters) that find the set of Pareto-optimal search parameters in an index.
+
+## Preliminary experiment: IVF encoding
+
+We start with a small exploration: on SIFT1M we compare the fast-scan version of PQ with the widely used PQ8 and scalar quantizers. 
+The dataset is first split in an IVF1024. 
+
+The results are below: 
+<details><summary>IVF1024 -- encodings</summary>
+
+![](plots/ivf1024_variants.png)
+
+</details>
+
+The labels of each plot also report the number of bytes per stored vector. 
+This does not matter much for 1M-sized datasets but at a larger scale it 
+
+Observations: 
+
+- for the low-accuracy regime, the fast-scan PQ4 implementation offers the best tradeoff
+
+- for the high-accuracy regime, HNSW has the best ones.
+
+- the PQ64x4fs plot has limited accuracy topline, it is even lower than the PQ64x4 without fs because the later uses a residual encoding and float32 look-up tables (it is of course much slower)
+
+- the PQ64x4 and PQ32x4
+
+## Preliminary experiment: IVF re-ranking
+
+Then we aim at measuring the impact of re-ranking with exact or near exact distances on a shortlist of results. 
+
+<details><summary>IVF1024 -- reranking</summary>
+
+![](plots/ivf1024_rerank.png)
+
+</details>
+
+Observations: 
+
+- the re-ranking options offer better operating points than HNSW
+
+- reranking has one more search-time parameter: `k_factor_rf`. Thus, re-ranking is harder to tune and the curves are more irregular.
+
+- the encoding used at re-ranking time has little impact on search speed and a small impact on accuracy. The amount code size stored per vector can be reduced substantially with a small impact on recall. 
+
+For illustration, here are the parameters for the optimal points of the `IVF1024,PQ64x4fs,RFlat`: [gist](https://gist.github.com/mdouze/f947df99252516fb16c0cf3697c3d3df). 
+Note that the re-ranking is performed at least on k=100 results, therefore, `k_factor_rf=1` already obtains good results in terms of 1-recall@1.
+
+
