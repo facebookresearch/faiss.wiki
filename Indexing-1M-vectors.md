@@ -240,7 +240,7 @@ The dataset is first split in an IVF1024.
 The results are below: 
 <details><summary>IVF1024 -- encodings</summary>
 
-![](plots/ivf1024_variants.png)
+![](img/plots_pq4/ivf1024_variants.png)
 
 </details>
 
@@ -263,7 +263,7 @@ Then we aim at measuring the impact of re-ranking with exact or near exact dista
 
 <details><summary>IVF1024 -- reranking</summary>
 
-![](plots/ivf1024_rerank.png)
+![](img/plots_pq4/ivf1024_rerank.png)
 
 </details>
 
