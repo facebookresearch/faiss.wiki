@@ -278,4 +278,39 @@ Observations:
 For illustration, here are the parameters for the optimal points of the `IVF1024,PQ64x4fs,RFlat`: [gist](https://gist.github.com/mdouze/f947df99252516fb16c0cf3697c3d3df). 
 Note that the re-ranking is performed at least on k=100 results, therefore, `k_factor_rf=1` already obtains good results in terms of 1-recall@1.
 
+## Results on SIFT1M and Deep1M
+
+We did extensive experiments on the two datasets, so to make the result plots more readable, we broke them down a "small" (less than 64 bytes per vector) and a "large" class (more than 64). 
+
+
+<details><summary>SIFT1M -- small</summary>
+
+![](img/plots_pq4/1M_tradeoffs_sift1M_small.png)
+
+</details>
+
+
+<details><summary>SIFT1M -- large</summary>
+
+![](img/plots_pq4/1M_tradeoffs_sift1M_large.png)
+
+</details>
+
+
+
+<details><summary>Deep1M -- small</summary>
+
+![](img/plots_pq4/1M_tradeoffs_deep1M_small.png)
+
+</details>
+
+
+<details><summary>Deep1M -- large</summary>
+
+![](img/plots_pq4/1M_tradeoffs_deep1M_large.png)
+
+</details>
+
+
+
 
