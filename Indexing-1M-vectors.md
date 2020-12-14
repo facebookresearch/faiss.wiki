@@ -280,8 +280,9 @@ Note that the re-ranking is performed at least on k=100 results, therefore, `k_f
 
 ## Results on SIFT1M and Deep1M
 
-We did extensive experiments on the two datasets, so to make the result plots more readable, we broke them down a "small" (less than 64 bytes per vector) and a "large" class (more than 64). 
+We did extensive experiments on the two datasets, so to make the result plots more readable, we broke them down a "small" and a "large" class. 
 
+Small setting (<64 bytes per vector): 
 
 <details><summary>SIFT1M -- small</summary>
 
@@ -289,14 +290,19 @@ We did extensive experiments on the two datasets, so to make the result plots mo
 
 </details>
 
-
-
 <details><summary>Deep1M -- small</summary>
 
 ![](img/plots_pq4/1M_tradeoffs_deep1M_small.png)
 
 </details>
 
+Observations: 
+
+- the optimal accuracy is dependent on the encoding size. 
+
+- The PQ fast-scan options outperform the other PQ and SQ variants except for the most accurate operating points
+
+- refinement variants are useful for the higher part of the range
 
 <details><summary>SIFT1M -- large</summary>
 
@@ -305,13 +311,17 @@ We did extensive experiments on the two datasets, so to make the result plots mo
 </details>
 
 
-
 <details><summary>Deep1M -- large</summary>
 
 ![](img/plots_pq4/1M_tradeoffs_deep1M_large.png)
 
 </details>
 
+Observations: 
+
+- the most effective methods include a refinement stage, and Refine(SQfp16) is a good option 
+
+- the coarse quantizer (IVF1024 or IVF4096_HNSW32) does not matter much.
 
 
 
