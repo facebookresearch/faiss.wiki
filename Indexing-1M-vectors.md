@@ -323,5 +323,21 @@ Observations:
 
 - the coarse quantizer (IVF1024 or IVF4096_HNSW32) does not matter much.
 
+## GloVe and music-100
+
+These maximum inner product datasets are of dimension 100. We did experiments without the OPQ pre-processing.
+
+<details><summary>Glove</summary>
+
+![](img/plots_pq4/1M_tradeoffs_glove.png)
+
+</details>
+
+<details><summary>Music-100</summary>
+
+![](img/plots_pq4/1M_tradeoffs_music-100.png)
+
+</details>
+
 
 
