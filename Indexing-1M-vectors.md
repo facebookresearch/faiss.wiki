@@ -339,5 +339,11 @@ These maximum inner product datasets are of dimension 100. We did experiments wi
 
 </details>
 
+Observations: 
 
+- refinement indexes obtain the highest operating points
+
+- PQ variants are not competitive 
+
+- HNSW is competitive in the high-accuracy regime for Music-100
 
