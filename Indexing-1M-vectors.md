@@ -290,19 +290,20 @@ We did extensive experiments on the two datasets, so to make the result plots mo
 </details>
 
 
-<details><summary>SIFT1M -- large</summary>
-
-![](img/plots_pq4/1M_tradeoffs_sift1M_large.png)
-
-</details>
-
-
 
 <details><summary>Deep1M -- small</summary>
 
 ![](img/plots_pq4/1M_tradeoffs_deep1M_small.png)
 
 </details>
+
+
+<details><summary>SIFT1M -- large</summary>
+
+![](img/plots_pq4/1M_tradeoffs_sift1M_large.png)
+
+</details>
+
 
 
 <details><summary>Deep1M -- large</summary>
