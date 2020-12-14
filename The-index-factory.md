@@ -84,3 +84,17 @@ Memory overheads:
 | RFlat  | `IndexRefineFlat` | Re-order the search results with exact distance computations |
 | Refine(PQ25x12) | `IndexRefine` | Same, but the refine index can be any index. | 
 
+## Example
+
+Let's walk trough one of the most complex factory strings `OPQ16_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ16x4fsr,Refine(OPQ56_112,PQ56)`: 
+
+- `OPQ16_64`: OPQ pre-processing
+
+- `IVF262144(IVF512,PQ32x4fs,RFlat)`: IVF index with 262k centroids. The coarse quantizer is an IVFPQFastScan index with an additional refinement step.
+
+- `PQ16x4fsr`: the vectors are encoded with PQ fast-scan (which takes 16 * 4 / 8 = 8 bytes per vector
+
+- `Refine(OPQ56_112,PQ56)`: the re-ranking index is a PQ with OPQ pre-processing that occupies 56 bytes.
+
+
+

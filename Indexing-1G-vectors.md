@@ -56,7 +56,7 @@ We test:
 In terms of codes: 
 
 - the best topline precision is always obtained with a PQ as encoding
-- for faster / less accurate operating points the Scalar Quantizer (SQ4 and SQ8) variants are a good choice because they are cheap to train and to search
+- for faster / less accurate operating points the PQ 4-bit fast scan variants (PQx4fsr) are a good choice because they are well optimized, they outperform the SQ on almost all operating points (but are slower to index).
 - the gap narrows down for longer codes (32 and 64 bytes per code)
 - for recalls at ranks > 1 the difference is not so important. It mainly matters for 1-recall@1 performance (the one that is reported)
 
