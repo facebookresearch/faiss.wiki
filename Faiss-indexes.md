@@ -6,14 +6,14 @@ The basic indexes are given hereafter:
 |--------------------------------------------|-----------------|-----------------|-----------------|--------------|------------|----------|
 | Exact Search for L2                        | `IndexFlatL2`   | `"Flat"`        | `d`             | `4*d`             | yes | brute-force |
 | Exact Search for Inner Product             | `IndexFlatIP`   | `"Flat"`        | `d`        | `4*d`             | yes | also for cosine (normalize vectors beforehand) |
-| Hierarchical Navigable Small World graph exploration | `IndexHNSWFlat` | 'HNSWx,Flat` | `d`, `M` | `4*d + 8 * M`  | no | 
-| Inverted file with exact post-verification | `IndexIVFFlat`  | `"IVFx,Flat"`   |`quantizer`, `d`, `nlists`, `metric`| `4*d` | no | Take another index to assign vectors to inverted lists |
-| Locality-Sensitive Hashing (binary flat index) | `IndexLSH`  | -               |`d`, `nbits` | `nbits/8` | yes | optimized by using random rotation instead of random projections |
-| Scalar quantizer (SQ) in flat mode          | `IndexScalarQuantizer` | `"SQ8"`   | `d`              | `d`              |  yes | 4 bit per component is also implemented, but the impact on accuracy may be inacceptable
-| Product quantizer (PQ) in flat mode         | `IndexPQ`       | `"PQx"`          |`d`, `M`, `nbits` | `M` (if nbits=8) | yes |
-| IVF and scalar quantizer | `IndexIVFScalarQuantizer` | "IVFx,SQ4" "IVFx,SQ8" | `quantizer`, `d`, `nlists`, `qtype` | SQfp16: 2 * `d`, SQ8: `d` or SQ4: `d/2` | no | there are 2 encodings: 4 bit per dimension and 8 bit per dimension |
-| IVFADC (coarse quantizer+PQ on residuals)  | `IndexIVFPQ` | `"IVFx,PQy"`         | `quantizer`, `d`, `nlists`, `M`, `nbits` | `M+4` or `M+8` | no | the memory cost depends on the data type used to represent ids (int or long), currently supports only nbits <= 8
-| IVFADC+R (same as IVFADC with re-ranking based on codes) |`IndexIVFPQR` | `"IVFx,PQy+z"`         | `quantizer`, `d`, `nlists`, `M`, `nbits`, `M_refine`, `nbits_refine` | `M+M_refine+4` or `M+M_refine+8`  | no |
+| Hierarchical Navigable Small World graph exploration | `IndexHNSWFlat` | 'HNSWx,Flat` | `d`, `M` | `4*d + x * M * 2 * 4`  | no | 
+| Inverted file with exact post-verification | `IndexIVFFlat`  | `"IVFx,Flat"`   |`quantizer`, `d`, `nlists`, `metric`| `4*d  + 8` | no | Takes another index to assign vectors to inverted lists. The 8 additional bytes are the vector id that needs to be stored. |
+| Locality-Sensitive Hashing (binary flat index) | `IndexLSH`  | -               |`d`, `nbits` | `ceil(nbits/8)` | yes | optimized by using random rotation instead of random projections |
+| Scalar quantizer (SQ) in flat mode          | `IndexScalarQuantizer` | `"SQ8"`   | `d`              | `d`              |  yes | 4 and 6 bits per component are also implemented.
+| Product quantizer (PQ) in flat mode         | `IndexPQ`       | `"PQx"`, `"PQ"x"x"nbits`          |`d`, `M`, `nbits` | `ceil(M * nbit / 8)`  | yes |
+| IVF and scalar quantizer | `IndexIVFScalarQuantizer` | "IVFx,SQ4" "IVFx,SQ8" | `quantizer`, `d`, `nlists`, `qtype` | SQfp16: 2 * `d` + 8, SQ8: `d` + 8 or SQ4: `d/2` + 8 | no | Same as the `IndexScalarQuantizer` |
+| IVFADC (coarse quantizer+PQ on residuals)  | `IndexIVFPQ` | `"IVFx,PQ"y"x"nbits`         | `quantizer`, `d`, `nlists`, `M`, `nbits` |  `ceil(M * nbits/8)+8` | no | 
+| IVFADC+R (same as IVFADC with re-ranking based on codes) |`IndexIVFPQR` | `"IVFx,PQy+z"`         | `quantizer`, `d`, `nlists`, `M`, `nbits`, `M_refine`, `nbits_refine` | `M+M_refine+8`  | no |
 
 The index can be constructed explicitly with the class constructor, or by using `index_factory`.
 
