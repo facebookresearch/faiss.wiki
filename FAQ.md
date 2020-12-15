@@ -226,11 +226,12 @@ There are two workarounds that may be useful:
 
 ## What does it mean when a search returns -1 ids?
 
-To perform searches in an IndexIVF, the algorithm scans a finite set of elements. If there are not enough elements to fill the result list, the missing results are set to -1. You can increase the number of elements that are visited with `ParameterSpace().set_index_parameter(index, 'nprobe', 100)`. The parameter `nprobe` adjusts the speed/accuracy tradeoff of the search.
+To perform searches in an `IndexIVF` or `IndexHNSW`, the algorithm scans a subset of the elements. 
+If there are not enough elements to fill the result list, the missing results are set to -1. 
+You can increase the number of elements that are visited in an `IndexIVF` (resp. `IndexHNSW`) with `ParameterSpace().set_index_parameter(index, 'nprobe', 100)` (resp. `ParameterSpace().set_index_parameter(index, 'efSearch', 100)`). 
+The parameter `nprobe`/`efSearch` adjusts the speed/accuracy tradeoff of the search.
 
 However, note that if `nprobe` becomes `nlist` (the number of inverted lists), this is an exhaustive, exact (if using IVFFlat), brute-force search again and a Flat index will be faster in this case. `nprobe` should be substantially less than `nlist` in order to achieve speedup.
-
-The proper choice of `nprobe` for IVF will depend upon your speed/accuracy tradeoff requirements.
 
 ## Is PQ encoding with more or less than 8 bits per components supported?
 
