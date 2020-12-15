@@ -3,9 +3,13 @@ Therefore, we give some handy code in Python notebooks that can be copy/pasted t
 
 They rely mostly on `vector_to_array` and a few other Python/C++ tricks described [here](https://github.com/facebookresearch/faiss/wiki/Faiss-code-structure#c-code-wrapping)
 
+The [`faiss.contrib.inspect_tools`](https://github.com/facebookresearch/faiss/blob/master/contrib/inspect_tools.py) module has a few useful functions to inspect the Faiss objects. 
+
+
 ## How can I get the PCA matrix in numpy from a PCA object?
 
-See [get_matrix_from_PCA.ipynb](https://gist.github.com/mdouze/ca65bce66f77cd2ef4df8769e19443a9).
+Use the function `faiss.contrib.inspect_tools. get_LinearTransform_matrix `, or see this code: 
+[get_matrix_from_PCA.ipynb](https://gist.github.com/mdouze/ca65bce66f77cd2ef4df8769e19443a9).
 This applies to any `LinearTransform` object. 
 
 ## How can I get / change the centroids from a ProductQuantizer object?
@@ -14,8 +18,9 @@ See [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219
 
 ## How can I get the content of inverted lists?
 
-See here: 
+Use the function `faiss.contrib.inspect_tools.get_invlist`, or see this code: 
 [get_invlists.ipynb](https://gist.github.com/mdouze/b0a65aba70a64b00d6425b0e268a4c80)
+
 
 ## Faiss/pytorch interop: how can I use a PQ codec with without leaving the GPU?
 
