@@ -4,7 +4,7 @@ Therefore, we give some handy code in Python notebooks that can be copy/pasted t
 They rely mostly on `vector_to_array` and a few other Python/C++ tricks described [here](https://github.com/facebookresearch/faiss/wiki/Faiss-code-structure#c-code-wrapping)
 
 The [`faiss.contrib.inspect_tools`](https://github.com/facebookresearch/faiss/blob/master/contrib/inspect_tools.py) module has a few useful functions to inspect the Faiss objects. 
-
+In particular `inspect_tools.print_object_fields` lists all the fields of an object and their values.
 
 ## How can I get the PCA matrix in numpy from a PCA object?
 
