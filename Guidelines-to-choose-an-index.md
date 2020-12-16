@@ -36,19 +36,19 @@ _Supported on GPU: no_
 
 _Supported on GPU: yes (but see below, the clustering method must be supported as well)_
 
-## If quite important, then `"PCARx,...,SQ8"` 
+## If quite important, then `"OPQ`x`_`y`,...,PQ`x`x4fsr"` 
 
 If storing the whole vectors is too expensive, this performs two operations: 
 
-- a PCA to dimension `x` to reduce the dimension
+- an OPQ transform to dimension `y` to reduce the dimension
 
-- a scalar quantization of each vector component into 1 byte. 
+- a PQ quantization of the vectors into `x` 4-bit codes. 
 
 Therefore the total storage is `x` bytes per vector. 
 
 `SQ4` and `SQ6` are also supported (for 4 or 6 bits per vector component). 
 
-_Supported on GPU: yes (except SQ6)_
+_Supported on GPU: yes_
 
 ## If very important, then `"OPQx_y,...,PQx"`
 
