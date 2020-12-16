@@ -22,11 +22,14 @@ _Supported on GPU: yes_
 
 Keep in mind that all Faiss indexes are stored in RAM. The following considers that if exact results are not required, RAM is the limiting factor, and that within memory constraints we optimize the precision-speed tradeoff.
 
-## If not: `"HNSWx"` 
+## If not: `"HNSWx"` or `"IVF1024,PQ`x`x4fs,RFlat"`
 
 If you have a lots of RAM or the dataset is small, HNSW is the best option, it is a very fast and accurate index. The 4 <= `x` <= 64 is the number of links per vector, higher is more accurate but uses more RAM. The speed-accuracy tradeoff is set via the `efSearch` parameter. The memory usage is (d * 4 + x * 2 * 4) bytes per vector.
 
 HNSW does only support sequential adds (not `add_with_ids`) so here again, prefix with `IDMap` if needed. HNSW does not require training and does not support removing vectors from the index. 
+
+The second option is faster than HNSW. 
+However it requires a re-ranking stage and thus there are two parameters to adjust: the `k_factor` of reranking and the `nprobe` of the IVF. 
 
 _Supported on GPU: no_
 
