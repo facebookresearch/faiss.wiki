@@ -144,11 +144,12 @@ When applying k-means algorithm to cluster n points to k centroids, there are se
 
 - n > max_points_per_centroid * k: there are too many points, making k-means unnecessarily slow. Then the training set is sampled. 
 
-The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to the [`ClusteringParameters`](https://github.com/facebookresearch/faiss/blob/master/Clustering.h) structure. 
-In the python KMeans object the fields can be set as parameters to the constructor.
+The parameters {min,max}_points_per_centroids (39 and 256 by default) belong to the [`ClusteringParameters`](https://github.com/facebookresearch/faiss/blob/master/faiss/Clustering.h) structure. 
+They can be changed to quiet the warnings, eg setting `cp.min_points_per_centroid = 1` and `cp.max_points_per_centroid = 10000000`. 
 
+In the python `KMeans` object the fields can be set as parameters to the constructor.
 For indexes, the k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. 
-In that case, the appropriate `ClusteringIndex` is accessible as `IndexPQ::pq::cp` and `IndexIVF::cp`.
+In that case, the appropriate `ClusteringIndex` is accessible as `IndexPQ::pq::cp` and `IndexIVF::cp` (`index.pq.cp` and `index.pq.cp` in Python).
 
 ## How many training points do I need for k-means?
 
