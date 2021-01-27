@@ -2,6 +2,8 @@
 
 ## Tutorial
 
+[Installing FAISS](./Installing-Faiss)
+
 [Getting started](./Getting-started)
 
 [Faster search](./Faster-search)
