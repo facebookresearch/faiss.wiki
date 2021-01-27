@@ -2,7 +2,7 @@
 
 ## Tutorial
 
-[Installing FAISS](./Installing-Faiss)
+[Installing Faiss](./Installing-Faiss)
 
 [Getting started](./Getting-started)
 
