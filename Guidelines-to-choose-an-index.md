@@ -22,9 +22,9 @@ _Supported on GPU: yes_
 
 Keep in mind that all Faiss indexes are stored in RAM. The following considers that if exact results are not required, RAM is the limiting factor, and that within memory constraints we optimize the precision-speed tradeoff.
 
-## If not: `"HNSWx"` or `"IVF1024,PQ`x`x4fs,RFlat"`
+## If not: `HNSW`_M_ or `IVF1024,PQ`_N_`x4fs,RFlat`
 
-If you have a lots of RAM or the dataset is small, HNSW is the best option, it is a very fast and accurate index. The 4 <= `x` <= 64 is the number of links per vector, higher is more accurate but uses more RAM. The speed-accuracy tradeoff is set via the `efSearch` parameter. The memory usage is (d * 4 + x * 2 * 4) bytes per vector.
+If you have a lots of RAM or the dataset is small, HNSW is the best option, it is a very fast and accurate index. The 4 <= _M_ <= 64 is the number of links per vector, higher is more accurate but uses more RAM. The speed-accuracy tradeoff is set via the `efSearch` parameter. The memory usage is (_d_ * 4 + _M_ * 2 * 4) bytes per vector.
 
 HNSW does only support sequential adds (not `add_with_ids`) so here again, prefix with `IDMap` if needed. HNSW does not require training and does not support removing vectors from the index. 
 
@@ -39,27 +39,25 @@ _Supported on GPU: no_
 
 _Supported on GPU: yes (but see below, the clustering method must be supported as well)_
 
-## If quite important, then `"OPQ`x`_`y`,...,PQ`x`x4fsr"` 
+## If quite important, then `OPQ`_M_`_`D`,...,PQ`_M_`x4fsr` 
 
 If storing the whole vectors is too expensive, this performs two operations: 
 
-- an OPQ transform to dimension `y` to reduce the dimension
+- an OPQ transform to dimension _D_ to reduce the dimension
 
-- a PQ quantization of the vectors into `x` 4-bit codes. 
+- a PQ quantization of the vectors into _M_ 4-bit codes. 
 
-Therefore the total storage is `x` bytes per vector. 
-
-`SQ4` and `SQ6` are also supported (for 4 or 6 bits per vector component). 
+Therefore the total storage is _M_/2 bytes per vector. 
 
 _Supported on GPU: yes_
 
-## If very important, then `"OPQx_y,...,PQx"`
+## If very important, then `OPQ`_M_`_`D`,...,PQ`_M_
 
-`PQx` compresses the vectors using a product quantizer that outputs `x`-byte codes. `x` is typically <= 64, for larger codes SQ is usually as accurate and faster. OPQ is a linear transformation of the vectors to make them easier to compress. `y` is a dimension such that:
+`PQ`_M_ compresses the vectors using a product quantizer that outputs _M_-byte codes. _M_ is typically <= 64, for larger codes SQ is usually as accurate and faster. OPQ is a linear transformation of the vectors to make them easier to compress. _D_ is a dimension such that:
 
-- `y` is a multiple of `x` (required)
-- `y` <= d, with d the dimension of the input vectors (preferable)
-- y <= 4*x (preferable)
+- _d_ is a multiple of _M_ (required)
+- _D_ <= _d_, with _d_ the dimension of the input vectors (preferable)
+- _M_ = 4*_d_ (preferable)
 
 _Supported on GPU: yes (note: the OPQ transform is done on CPU, but it is not performance critical)_
 
@@ -67,9 +65,9 @@ _Supported on GPU: yes (note: the OPQ transform is done on CPU, but it is not pe
 
 This question is used to fill in the clustering options (the `...` above). The dataset is clustered into buckets and at search time, only a fraction of the buckets are visited (`nprobe` buckets). The clustering is performed on a representative sample of the dataset vectors, typically a sample of the dataset. We indicate the optimal size for this sample.
 
-## If below 1M vectors: `"...,IVFx,..."` 
+## If below 1M vectors: `...,IVF"_K_",...` 
 
-Where x is `4*sqrt(N)` to `16*sqrt(N)`, with N the size of the dataset. This just clusters the vectors with k-means. You will need between `30*x` and `256*x` vectors for training (the more the better).
+Where _K_ is `4*sqrt(N)` to `16*sqrt(N)`, with N the size of the dataset. This just clusters the vectors with k-means. You will need between 30*_K_ and 256*_K_ vectors for training (the more the better).
 
 _Supported on GPU: yes_
 
