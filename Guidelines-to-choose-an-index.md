@@ -39,7 +39,7 @@ _Supported on GPU: no_
 
 _Supported on GPU: yes (but see below, the clustering method must be supported as well)_
 
-## If quite important, then `OPQ`_M_`_`D`,...,PQ`_M_`x4fsr` 
+## If quite important, then `OPQ`_M_`_`_D_`,...,PQ`_M_`x4fsr` 
 
 If storing the whole vectors is too expensive, this performs two operations: 
 
@@ -51,7 +51,7 @@ Therefore the total storage is _M_/2 bytes per vector.
 
 _Supported on GPU: yes_
 
-## If very important, then `OPQ`_M_`_`D`,...,PQ`_M_
+## If very important, then `OPQ`_M_`_`_D_`,...,PQ`_M_
 
 `PQ`_M_ compresses the vectors using a product quantizer that outputs _M_-byte codes. _M_ is typically <= 64, for larger codes SQ is usually as accurate and faster. OPQ is a linear transformation of the vectors to make them easier to compress. _D_ is a dimension such that:
 
@@ -65,7 +65,7 @@ _Supported on GPU: yes (note: the OPQ transform is done on CPU, but it is not pe
 
 This question is used to fill in the clustering options (the `...` above). The dataset is clustered into buckets and at search time, only a fraction of the buckets are visited (`nprobe` buckets). The clustering is performed on a representative sample of the dataset vectors, typically a sample of the dataset. We indicate the optimal size for this sample.
 
-## If below 1M vectors: `...,IVF"_K_",...` 
+## If below 1M vectors: `...,IVF`_K_`,...` 
 
 Where _K_ is `4*sqrt(N)` to `16*sqrt(N)`, with N the size of the dataset. This just clusters the vectors with k-means. You will need between 30*_K_ and 256*_K_ vectors for training (the more the better).
 
