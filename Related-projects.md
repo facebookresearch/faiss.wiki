@@ -16,7 +16,7 @@ There are projects to interface Faiss with other languages, see
 
 Other platforms: 
 
-- Faiss is reported to work on Raspberry Pi (see https://github.com/facebookresearch/faiss/issues/1071)
+- Faiss is reported to work on Raspberry Pi (see https://github.com/facebookresearch/faiss/issues/1071) **update** Faiss runs on ARM server machines with Linux.
 
 - Faiss compiles on PowerPC, see issues [#529](https://github.com/facebookresearch/faiss/issues/529) and [#1098](https://github.com/facebookresearch/faiss/issues/1098)
 
@@ -36,7 +36,9 @@ Other packages:
 
 - vearch: a search engine based on Faiss with good scalability and real-time updates: https://github.com/vearch/vearch
 
-- port of (an old version of) Faiss to Windows: https://github.com/bitsun/faiss-windows
+- port of (an old version of) Faiss to Windows: https://github.com/bitsun/faiss-windows **update**: Faiss is now supported on windows.
+
+- EFANNA, a k-NN graph construction method that can use Faiss: https://github.com/ZJULearning/efanna_graph
 
 # Alternative packages
 
@@ -56,3 +58,4 @@ You may be interested in:
 - A promising GPU index here (vaporware as of 2020-01-20): https://github.com/cgtuebingen/ggnn 
 
 - Google's SCANN package (very fast!): https://github.com/google-research/google-research/tree/master/scann
+
