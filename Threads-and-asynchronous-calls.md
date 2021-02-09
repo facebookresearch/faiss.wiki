@@ -45,7 +45,7 @@ When computations are multi-threaded, this is true as well, since most computati
 Therefore, several runs of the same operation with the same number of threads give the same result bitwise. 
 The known exceptions are: 
 
-- functionalities that require LAPACK eigenvalue extraction are not reproducible exactly because the `esyev` function is not reproducible exactly (with MKL). This function is used in the training of `PCAMatrix` and `OPQMatrix`. The difference between different runs is in the order of the machine precision. 
+- functionalities that require LAPACK eigenvalue extraction are not reproducible exactly because the `esyev` function is not reproducible exactly (with MKL). This function is used in the training of `PCAMatrix` and `OPQMatrix`. The difference between different runs is in the order of the machine precision. Note that MKL does not by default guarantee that other operations, include matrix multiplication, are bit-exact reproducible, see this doc on [Conditional Numerical Reproducibility](https://software.intel.com/content/www/us/en/develop/articles/introduction-to-the-conditional-numerical-reproducibility-cnr.html).
 
 - the `HNSW` add function is performed in an unspecified order. Implementing it with a static thread scheduling is too inefficient. Search is deterministic.
 
