@@ -50,6 +50,10 @@ This code works for both directions:
 
 See [train_ivf_with_gpu.ipynb](https://gist.github.com/mdouze/46d6bbbaabca0b9778fca37ed2bcccf6)
 
+## How to use a GPU for PQ and OPQ training?
+
+See [train_opq_with_gpu.ipynb](https://gist.github.com/mdouze/11869525966715e84967e510b1e33229).
+
 ## How to use the GPU at add time?
 
 See [assign_on_gpu.ipynb](https://gist.github.com/mdouze/334ad6a979ac3637f6d95e9091356d3e).
