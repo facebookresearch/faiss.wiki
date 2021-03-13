@@ -3,7 +3,11 @@
 ## Code sizes in [0, 8]
 
 <details><summary>`OPQ16_64,IVF16384_HNSW32,PQ16x4fs` </summary>
-Index size 170984396 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF16384_HNSW32_PQ16x4fs.f.stdout
+Index size 170984396
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF16384_HNSW32_PQ16x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -24,7 +28,11 @@ nprobe=16,quantizer_efSearch=128         0.0888 0.2942 0.6357      0.00563      
 
 </details>
 <details><summary>`OPQ16_64,IVF16384_HNSW32,PQ16x4fsr` </summary>
-Index size 170979276 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF16384_HNSW32_PQ16x4fsr.l.stdout
+Index size 170979276
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF16384_HNSW32_PQ16x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -52,7 +60,11 @@ nprobe=512,quantizer_efSearch=128        0.1988 0.5756 0.9050      0.12486     3
 
 </details>
 <details><summary>`OPQ16_64,IVF262144_HNSW32,PQ16x4fs` </summary>
-Index size 334169292 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_HNSW32_PQ16x4fs.f.stdout
+Index size 334169292
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_HNSW32_PQ16x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -68,7 +80,11 @@ nprobe=16,quantizer_efSearch=128         0.0981 0.3276 0.6214      0.01180      
 
 </details>
 <details><summary>`OPQ16_64,IVF262144_HNSW32,PQ16x4fsr` </summary>
-Index size 333976268 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_HNSW32_PQ16x4fsr.l.stdout
+Index size 333976268
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_HNSW32_PQ16x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -100,7 +116,11 @@ nprobe=1024,quantizer_efSearch=512       0.2381 0.6372 0.9384      0.30929      
 
 </details>
 <details><summary>`OPQ16_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ16x4fs` </summary>
-Index size 269392144 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs.g.stdout
+Index size 269392144
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -120,7 +140,11 @@ nprobe=8,quantizer_k_factor_rf=2,quantizer_nprobe=8  0.0939 0.3005 0.5027      0
 
 </details>
 <details><summary>`OPQ16_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ16x4fsr` </summary>
-Index size 269327888 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fsr.l.stdout
+Index size 269327888
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -172,7 +196,11 @@ nprobe=1024,quantizer_k_factor_rf=2,quantizer_nprobe=64  0.2329 0.6359 0.9331   
 
 </details>
 <details><summary>`OPQ16_64,IVF65536_HNSW32,PQ16x4fs` </summary>
-Index size 203874508 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs.f.stdout
+Index size 203874508
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -186,7 +214,11 @@ nprobe=16,quantizer_efSearch=32          0.0914 0.3142 0.6460      0.00271      
 
 </details>
 <details><summary>`OPQ16_64,IVF65536_HNSW32,PQ16x4fsr` </summary>
-Index size 203830732 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fsr.l.stdout
+Index size 203830732
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -219,7 +251,11 @@ nprobe=1024,quantizer_efSearch=256       0.2161 0.6066 0.9251      0.26297     1
 
 </details>
 <details><summary>`OPQ16_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ16x4fs` </summary>
-Index size 187738384 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs.g.stdout
+Index size 187738384
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -239,7 +275,11 @@ nprobe=8,quantizer_k_factor_rf=4,quantizer_nprobe=32 0.0900 0.3053 0.5871      0
 
 </details>
 <details><summary>`OPQ16_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ16x4fsr` </summary>
-Index size 187706384 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fsr.l.stdout
+Index size 187706384
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -275,7 +315,11 @@ nprobe=512,quantizer_k_factor_rf=1,quantizer_nprobe=64  0.2230 0.6093 0.9226    
 
 </details>
 <details><summary>`OPQ16_64,IVF65536,PQ16x4fs` </summary>
-Index size 186007063 code_size 8 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_PQ16x4fs.f.stdout
+Index size 186007063
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_PQ16x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -285,7 +329,11 @@ nprobe=8                                 0.0911 0.3058 0.5887      0.00891      
 
 </details>
 <details><summary>`OPQ8_64,IVF16384_HNSW32,PQ8` </summary>
-Index size 168876208 code_size 8 log filename: autotune.dbdeep10M.OPQ8_64_IVF16384_HNSW32_PQ8.f.stdout
+Index size 168876208
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ8_64_IVF16384_HNSW32_PQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -309,7 +357,11 @@ nprobe=64,quantizer_efSearch=32,ht=64    0.1573 0.4595 0.7898      0.02567      
 
 </details>
 <details><summary>`OPQ8_64,IVF262144_HNSW32,PQ8` </summary>
-Index size 300639408 code_size 8 log filename: autotune.dbdeep10M.OPQ8_64_IVF262144_HNSW32_PQ8.f.stdout
+Index size 300639408
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ8_64_IVF262144_HNSW32_PQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -331,7 +383,11 @@ nprobe=1024,quantizer_efSearch=256,ht=64 0.2520 0.6731 0.9544      0.18569      
 
 </details>
 <details><summary>`OPQ8_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ8` </summary>
-Index size 235862516 code_size 8 log filename: autotune.dbdeep10M.OPQ8_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ8.g.stdout
+Index size 235862516
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ8_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -359,7 +415,11 @@ nprobe=512,quantizer_k_factor_rf=16,quantizer_nprobe=256,ht=64 0.2457 0.6747 0.9
 
 </details>
 <details><summary>`OPQ8_64,IVF65536_HNSW32,PQ8` </summary>
-Index size 195229360 code_size 8 log filename: autotune.dbdeep10M.OPQ8_64_IVF65536_HNSW32_PQ8.f.stdout
+Index size 195229360
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ8_64_IVF65536_HNSW32_PQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -383,7 +443,11 @@ nprobe=1024,quantizer_efSearch=256,ht=64 0.2401 0.6501 0.9439      0.17805     1
 
 </details>
 <details><summary>`OPQ8_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ8` </summary>
-Index size 179100660 code_size 8 log filename: autotune.dbdeep10M.OPQ8_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ8.g.stdout
+Index size 179100660
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ8_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -407,7 +471,11 @@ nprobe=1024,quantizer_k_factor_rf=64,quantizer_nprobe=128,ht=64 0.2383 0.6485 0.
 
 </details>
 <details><summary>`OPQ8_64,IVF65536,PQ8` </summary>
-Index size 177391867 code_size 8 log filename: autotune.dbdeep10M.OPQ8_64_IVF65536_PQ8.f.stdout
+Index size 177391867
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.OPQ8_64_IVF65536_PQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -423,7 +491,11 @@ nprobe=512,ht=64                         0.2417 0.6545 0.9421      0.09659      
 
 </details>
 <details><summary>`PCAR16,IVF16384_HNSW32,SQ4` </summary>
-Index size 165684373 code_size 8 log filename: autotune.dbdeep10M.PCAR16_IVF16384_HNSW32_SQ4.f.stdout
+Index size 165684373
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF16384_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -445,7 +517,11 @@ nprobe=128,quantizer_efSearch=128        0.0541 0.1922 0.4754      0.05628      
 
 </details>
 <details><summary>`PCAR16,IVF262144_HNSW32,SQ4` </summary>
-Index size 250261653 code_size 8 log filename: autotune.dbdeep10M.PCAR16_IVF262144_HNSW32_SQ4.f.stdout
+Index size 250261653
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF262144_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -467,7 +543,11 @@ nprobe=64,quantizer_efSearch=32          0.0526 0.1849 0.4387      0.00500      
 
 </details>
 <details><summary>`PCAR16,IVF262144(IVF512,PQ8x4fs,RFlat),SQ4` </summary>
-Index size 182137689 code_size 8 log filename: autotune.dbdeep10M.PCAR16_IVF262144_IVF512_PQ8x4fs_RFlat__SQ4.g.stdout
+Index size 182137689
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF262144_IVF512_PQ8x4fs_RFlat__SQ4.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -492,7 +572,11 @@ nprobe=64,quantizer_k_factor_rf=4,quantizer_nprobe=64 0.0538 0.1843 0.4360      
 
 </details>
 <details><summary>`PCAR16,IVF65536_HNSW32,SQ4` </summary>
-Index size 182600341 code_size 8 log filename: autotune.dbdeep10M.PCAR16_IVF65536_HNSW32_SQ4.f.stdout
+Index size 182600341
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -517,7 +601,11 @@ nprobe=128,quantizer_efSearch=64         0.0542 0.1873 0.4664      0.01566      
 
 </details>
 <details><summary>`PCAR16,IVF65536(IVF256,PQ8x4fs,RFlat),SQ4` </summary>
-Index size 165587289 code_size 8 log filename: autotune.dbdeep10M.PCAR16_IVF65536_IVF256_PQ8x4fs_RFlat__SQ4.g.stdout
+Index size 165587289
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_IVF256_PQ8x4fs_RFlat__SQ4.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -543,7 +631,11 @@ nprobe=64,quantizer_k_factor_rf=32,quantizer_nprobe=128 0.0544 0.1801 0.4487    
 
 </details>
 <details><summary>`PCAR16,IVF65536,SQ4` </summary>
-Index size 164762848 code_size 8 log filename: autotune.dbdeep10M.PCAR16_IVF65536_SQ4.f.stdout
+Index size 164762848
+
+ code_size 8
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -562,7 +654,11 @@ nprobe=128                               0.0517 0.1855 0.4560      0.02741      
 ## Code sizes in [9, 16]
 
 <details><summary>`OPQ16_64,IVF16384_HNSW32,PQ16` </summary>
-Index size 248876208 code_size 16 log filename: autotune.dbdeep10M.OPQ16_64_IVF16384_HNSW32_PQ16.f.stdout
+Index size 248876208
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF16384_HNSW32_PQ16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -595,7 +691,11 @@ nprobe=512,quantizer_efSearch=512,ht=128 0.3286 0.7799 0.9774      0.29943     4
 
 </details>
 <details><summary>`OPQ16_64,IVF262144_HNSW32,PQ16` </summary>
-Index size 380639408 code_size 16 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_HNSW32_PQ16.f.stdout
+Index size 380639408
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_HNSW32_PQ16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -616,7 +716,11 @@ nprobe=4096,quantizer_efSearch=512,ht=128 0.4420 0.9010 0.9960      1.11445     
 
 </details>
 <details><summary>`OPQ16_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ16` </summary>
-Index size 315855860 code_size 16 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16.g.stdout
+Index size 315855860
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -642,7 +746,11 @@ nprobe=4096,quantizer_k_factor_rf=2,quantizer_nprobe=256,ht=128 0.4448 0.8992 0.
 
 </details>
 <details><summary>`OPQ16_64,IVF65536_HNSW32,PQ16` </summary>
-Index size 275229360 code_size 16 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16.f.stdout
+Index size 275229360
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -666,7 +774,11 @@ nprobe=2048,quantizer_efSearch=512,ht=128 0.4246 0.8909 0.9971      0.59411     
 
 </details>
 <details><summary>`OPQ16_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ16` </summary>
-Index size 259101684 code_size 16 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16.g.stdout
+Index size 259101684
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -696,7 +808,11 @@ nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=128,ht=128 0.4301 0.8901 0
 
 </details>
 <details><summary>`OPQ16_64,IVF65536,PQ16` </summary>
-Index size 257391867 code_size 16 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_PQ16.f.stdout
+Index size 257391867
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_PQ16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -714,7 +830,11 @@ nprobe=2048,ht=128                       0.4181 0.8933 0.9968      0.57637     3
 
 </details>
 <details><summary>`OPQ32_64,IVF16384_HNSW32,PQ32x4fs` </summary>
-Index size 253017292 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF16384_HNSW32_PQ32x4fs.f.stdout
+Index size 253017292
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF16384_HNSW32_PQ32x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -744,7 +864,11 @@ nprobe=512,quantizer_efSearch=256        0.2527 0.6800 0.9532      0.03915     4
 
 </details>
 <details><summary>`OPQ32_64,IVF16384_HNSW32,PQ32x4fsr` </summary>
-Index size 252992204 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF16384_HNSW32_PQ32x4fsr.l.stdout
+Index size 252992204
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF16384_HNSW32_PQ32x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -771,7 +895,11 @@ nprobe=64,quantizer_efSearch=64          0.3994 0.8427 0.9647      0.03164      
 
 </details>
 <details><summary>`OPQ32_64,IVF262144_HNSW32,PQ32x4fs` </summary>
-Index size 445694156 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_HNSW32_PQ32x4fs.f.stdout
+Index size 445694156
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_HNSW32_PQ32x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -795,7 +923,11 @@ nprobe=128,quantizer_efSearch=128        0.2549 0.6671 0.9056      0.01537      
 
 </details>
 <details><summary>`OPQ32_64,IVF262144_HNSW32,PQ32x4fsr` </summary>
-Index size 445407948 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_HNSW32_PQ32x4fsr.l.stdout
+Index size 445407948
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_HNSW32_PQ32x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -834,7 +966,11 @@ nprobe=1024,quantizer_efSearch=256       0.4218 0.8838 0.9906      0.48848      
 
 </details>
 <details><summary>`OPQ32_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ32x4fs` </summary>
-Index size 380806672 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ32x4fs.g.stdout
+Index size 380806672
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ32x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -873,7 +1009,11 @@ nprobe=128,quantizer_k_factor_rf=2,quantizer_nprobe=128 0.2549 0.6651 0.9001    
 
 </details>
 <details><summary>`OPQ32_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ32x4fsr` </summary>
-Index size 380891152 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ32x4fsr.l.stdout
+Index size 380891152
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ32x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -921,7 +1061,11 @@ nprobe=512,quantizer_k_factor_rf=1,quantizer_nprobe=64  0.4219 0.8748 0.9724    
 
 </details>
 <details><summary>`OPQ32_64,IVF65536_HNSW32,PQ32x4fs` </summary>
-Index size 292013772 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ32x4fs.f.stdout
+Index size 292013772
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ32x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -946,7 +1090,11 @@ nprobe=128,quantizer_efSearch=64         0.2571 0.6681 0.9311      0.00755      
 
 </details>
 <details><summary>`OPQ32_64,IVF65536_HNSW32,PQ32x4fsr` </summary>
-Index size 291971276 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ32x4fsr.l.stdout
+Index size 291971276
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ32x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -980,7 +1128,11 @@ nprobe=1024,quantizer_efSearch=512       0.4116 0.8757 0.9956      0.55406     1
 
 </details>
 <details><summary>`OPQ32_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ32x4fs` </summary>
-Index size 275890192 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ32x4fs.g.stdout
+Index size 275890192
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ32x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1016,7 +1168,11 @@ nprobe=128,quantizer_k_factor_rf=64,quantizer_nprobe=128 0.2570 0.6687 0.9324   
 
 </details>
 <details><summary>`OPQ32_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ32x4fsr` </summary>
-Index size 275873808 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ32x4fsr.l.stdout
+Index size 275873808
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ32x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1080,7 +1236,11 @@ nprobe=1024,quantizer_k_factor_rf=8,quantizer_nprobe=128 0.4067 0.8720 0.9937   
 
 </details>
 <details><summary>`OPQ32_64,IVF65536,PQ32x4fs` </summary>
-Index size 274148631 code_size 16 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_PQ32x4fs.f.stdout
+Index size 274148631
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_PQ32x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1097,7 +1257,11 @@ nprobe=128                               0.2569 0.6686 0.9325      0.01415      
 
 </details>
 <details><summary>`PCAR16,IVF16384_HNSW32,SQ8` </summary>
-Index size 245684373 code_size 16 log filename: autotune.dbdeep10M.PCAR16_IVF16384_HNSW32_SQ8.f.stdout
+Index size 245684373
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF16384_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1117,7 +1281,11 @@ nprobe=32,quantizer_efSearch=16          0.0583 0.1997 0.4698      0.01178      
 
 </details>
 <details><summary>`PCAR16,IVF262144_HNSW32,SQ8` </summary>
-Index size 330261653 code_size 16 log filename: autotune.dbdeep10M.PCAR16_IVF262144_HNSW32_SQ8.f.stdout
+Index size 330261653
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF262144_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1139,7 +1307,11 @@ nprobe=512,quantizer_efSearch=64         0.0582 0.2022 0.4816      0.03039      
 
 </details>
 <details><summary>`PCAR16,IVF262144(IVF512,PQ8x4fs,RFlat),SQ8` </summary>
-Index size 262137689 code_size 16 log filename: autotune.dbdeep10M.PCAR16_IVF262144_IVF512_PQ8x4fs_RFlat__SQ8.g.stdout
+Index size 262137689
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF262144_IVF512_PQ8x4fs_RFlat__SQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1166,7 +1338,11 @@ nprobe=128,quantizer_k_factor_rf=8,quantizer_nprobe=32 0.0589 0.2018 0.4698     
 
 </details>
 <details><summary>`PCAR16,IVF65536_HNSW32,SQ8` </summary>
-Index size 262600341 code_size 16 log filename: autotune.dbdeep10M.PCAR16_IVF65536_HNSW32_SQ8.f.stdout
+Index size 262600341
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1188,7 +1364,11 @@ nprobe=64,quantizer_efSearch=64          0.0596 0.2022 0.4705      0.00824      
 
 </details>
 <details><summary>`PCAR16,IVF65536(IVF256,PQ8x4fs,RFlat),SQ8` </summary>
-Index size 245587289 code_size 16 log filename: autotune.dbdeep10M.PCAR16_IVF65536_IVF256_PQ8x4fs_RFlat__SQ8.g.stdout
+Index size 245587289
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_IVF256_PQ8x4fs_RFlat__SQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1214,7 +1394,11 @@ nprobe=64,quantizer_k_factor_rf=8,quantizer_nprobe=64  0.0600 0.2016 0.4705     
 
 </details>
 <details><summary>`PCAR16,IVF65536,SQ8` </summary>
-Index size 244762848 code_size 16 log filename: autotune.dbdeep10M.PCAR16_IVF65536_SQ8.f.stdout
+Index size 244762848
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1227,7 +1411,11 @@ nprobe=64                                0.0605 0.2009 0.4719      0.01643      
 
 </details>
 <details><summary>`PCAR32,IVF16384_HNSW32,SQ4` </summary>
-Index size 246739285 code_size 16 log filename: autotune.dbdeep10M.PCAR32_IVF16384_HNSW32_SQ4.f.stdout
+Index size 246739285
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF16384_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1257,7 +1445,11 @@ nprobe=1024,quantizer_efSearch=64        0.2062 0.5881 0.9026      0.53703     6
 
 </details>
 <details><summary>`PCAR32,IVF262144_HNSW32,SQ4` </summary>
-Index size 347045205 code_size 16 log filename: autotune.dbdeep10M.PCAR32_IVF262144_HNSW32_SQ4.f.stdout
+Index size 347045205
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF262144_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1288,7 +1480,11 @@ nprobe=1024,quantizer_efSearch=512       0.1989 0.5703 0.8935      0.12315      
 
 </details>
 <details><summary>`PCAR32,IVF262144(IVF512,PQ16x4fs,RFlat),SQ4` </summary>
-Index size 280039065 code_size 16 log filename: autotune.dbdeep10M.PCAR32_IVF262144_IVF512_PQ16x4fs_RFlat__SQ4.g.stdout
+Index size 280039065
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF262144_IVF512_PQ16x4fs_RFlat__SQ4.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1327,7 +1523,11 @@ nprobe=1024,quantizer_k_factor_rf=2,quantizer_nprobe=128 0.1969 0.5730 0.8917   
 
 </details>
 <details><summary>`PCAR32,IVF65536_HNSW32,SQ4` </summary>
-Index size 266800981 code_size 16 log filename: autotune.dbdeep10M.PCAR32_IVF65536_HNSW32_SQ4.f.stdout
+Index size 266800981
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1359,7 +1559,11 @@ nprobe=1024,quantizer_efSearch=128       0.1898 0.5684 0.8968      0.16152     1
 
 </details>
 <details><summary>`PCAR32,IVF65536(IVF256,PQ16x4fs,RFlat),SQ4` </summary>
-Index size 250084249 code_size 16 log filename: autotune.dbdeep10M.PCAR32_IVF65536_IVF256_PQ16x4fs_RFlat__SQ4.g.stdout
+Index size 250084249
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_IVF256_PQ16x4fs_RFlat__SQ4.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1410,7 +1614,11 @@ nprobe=1024,quantizer_k_factor_rf=32,quantizer_nprobe=128 0.1935 0.5660 0.8960  
 
 </details>
 <details><summary>`PCAR32,IVF65536,SQ4` </summary>
-Index size 248963488 code_size 16 log filename: autotune.dbdeep10M.PCAR32_IVF65536_SQ4.f.stdout
+Index size 248963488
+
+ code_size 16
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1430,7 +1638,11 @@ nprobe=1024                              0.1941 0.5704 0.8963      0.13609     1
 ## Code sizes in [17, 32]
 
 <details><summary>`IVF16384_HNSW32,PQ48x4fs` </summary>
-Index size 337169797 code_size 24 log filename: autotune.dbdeep10M.IVF16384_HNSW32_PQ48x4fs.f.stdout
+Index size 337169797
+
+ code_size 24
+
+ log filename: autotune.dbdeep10M.IVF16384_HNSW32_PQ48x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1460,7 +1672,11 @@ nprobe=256,quantizer_efSearch=256        0.3711 0.8323 0.9858      0.02885     3
 
 </details>
 <details><summary>`IVF262144_HNSW32,PQ48x4fs` </summary>
-Index size 590747781 code_size 24 log filename: autotune.dbdeep10M.IVF262144_HNSW32_PQ48x4fs.f.stdout
+Index size 590747781
+
+ code_size 24
+
+ log filename: autotune.dbdeep10M.IVF262144_HNSW32_PQ48x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1488,7 +1704,11 @@ nprobe=256,quantizer_efSearch=256        0.3672 0.8191 0.9627      0.03905      
 
 </details>
 <details><summary>`IVF262144(IVF512,PQ48x4fs,RFlat),PQ48x4fs` </summary>
-Index size 528192713 code_size 24 log filename: autotune.dbdeep10M.IVF262144_IVF512_PQ48x4fs_RFlat__PQ48x4fs.g.stdout
+Index size 528192713
+
+ code_size 24
+
+ log filename: autotune.dbdeep10M.IVF262144_IVF512_PQ48x4fs_RFlat__PQ48x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1531,7 +1751,11 @@ nprobe=512,quantizer_k_factor_rf=8,quantizer_nprobe=128 0.3688 0.8282 0.9799    
 
 </details>
 <details><summary>`IVF65536_HNSW32,PQ48x4fs` </summary>
-Index size 388469125 code_size 24 log filename: autotune.dbdeep10M.IVF65536_HNSW32_PQ48x4fs.f.stdout
+Index size 388469125
+
+ code_size 24
+
+ log filename: autotune.dbdeep10M.IVF65536_HNSW32_PQ48x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1560,7 +1784,11 @@ nprobe=512,quantizer_efSearch=128        0.3741 0.8285 0.9839      0.02607      
 
 </details>
 <details><summary>`IVF65536(IVF256,PQ48x4fs,RFlat),PQ48x4fs` </summary>
-Index size 372960457 code_size 24 log filename: autotune.dbdeep10M.IVF65536_IVF256_PQ48x4fs_RFlat__PQ48x4fs.g.stdout
+Index size 372960457
+
+ code_size 24
+
+ log filename: autotune.dbdeep10M.IVF65536_IVF256_PQ48x4fs_RFlat__PQ48x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1603,7 +1831,11 @@ nprobe=512,quantizer_k_factor_rf=2,quantizer_nprobe=128 0.3733 0.8293 0.9851    
 
 </details>
 <details><summary>`IVF65536,PQ48x4fs` </summary>
-Index size 370650832 code_size 24 log filename: autotune.dbdeep10M.IVF65536_PQ48x4fs.f.stdout
+Index size 370650832
+
+ code_size 24
+
+ log filename: autotune.dbdeep10M.IVF65536_PQ48x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1620,7 +1852,11 @@ nprobe=512                               0.3732 0.8295 0.9854      0.03396      
 
 </details>
 <details><summary>`OPQ32_128,IVF16384_HNSW32,PQ32` </summary>
-Index size 413160624 code_size 32 log filename: autotune.dbdeep10M.OPQ32_128_IVF16384_HNSW32_PQ32.f.stdout
+Index size 413160624
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ32_128_IVF16384_HNSW32_PQ32.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1656,7 +1892,11 @@ nprobe=4096,quantizer_efSearch=512,ht=256 0.5801 0.9654 0.9995      3.73511    2
 
 </details>
 <details><summary>`OPQ32_128,IVF262144_HNSW32,PQ32` </summary>
-Index size 607838384 code_size 32 log filename: autotune.dbdeep10M.OPQ32_128_IVF262144_HNSW32_PQ32.f.stdout
+Index size 607838384
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ32_128_IVF262144_HNSW32_PQ32.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1683,7 +1923,11 @@ nprobe=4096,quantizer_efSearch=512,ht=256 0.7244 0.9956 0.9987      2.02849     
 
 </details>
 <details><summary>`OPQ32_128,IVF262144(IVF512,PQ64x4fs,RFlat),PQ32` </summary>
-Index size 547512820 code_size 32 log filename: autotune.dbdeep10M.OPQ32_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ32.g.stdout
+Index size 547512820
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ32_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ32.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1710,7 +1954,11 @@ nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=256,ht=256 0.7220 0.9947 0
 
 </details>
 <details><summary>`OPQ32_128,IVF65536_HNSW32,PQ32` </summary>
-Index size 452096688 code_size 32 log filename: autotune.dbdeep10M.OPQ32_128_IVF65536_HNSW32_PQ32.f.stdout
+Index size 452096688
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ32_128_IVF65536_HNSW32_PQ32.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1742,7 +1990,11 @@ nprobe=4096,quantizer_efSearch=512,ht=256 0.7031 0.9947 0.9997      1.89538     
 
 </details>
 <details><summary>`OPQ32_128,IVF65536(IVF256,PQ64x4fs,RFlat),PQ32` </summary>
-Index size 437156340 code_size 32 log filename: autotune.dbdeep10M.OPQ32_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ32.g.stdout
+Index size 437156340
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ32_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ32.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1774,7 +2026,11 @@ nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=128,ht=256 0.7123 0.9953 0
 
 </details>
 <details><summary>`OPQ32_128,IVF65536,PQ32` </summary>
-Index size 434259195 code_size 32 log filename: autotune.dbdeep10M.OPQ32_128_IVF65536_PQ32.f.stdout
+Index size 434259195
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ32_128_IVF65536_PQ32.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1792,7 +2048,11 @@ nprobe=4096,ht=256                       0.7053 0.9954 1.0000      1.98971     5
 
 </details>
 <details><summary>`OPQ64_128,IVF16384_HNSW32,PQ64x4fs` </summary>
-Index size 421317836 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF16384_HNSW32_PQ64x4fs.f.stdout
+Index size 421317836
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF16384_HNSW32_PQ64x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1822,7 +2082,11 @@ nprobe=1024,quantizer_efSearch=256       0.4209 0.8823 0.9947      0.09542    10
 
 </details>
 <details><summary>`OPQ64_128,IVF16384_HNSW32,PQ64x4fsr` </summary>
-Index size 421326028 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF16384_HNSW32_PQ64x4fsr.l.stdout
+Index size 421326028
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF16384_HNSW32_PQ64x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1863,7 +2127,11 @@ nprobe=1024,quantizer_efSearch=512       0.6332 0.9848 0.9998      0.93926     6
 
 </details>
 <details><summary>`OPQ64_128,IVF262144_HNSW32,PQ64x4fs` </summary>
-Index size 735868108 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_HNSW32_PQ64x4fs.f.stdout
+Index size 735868108
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_HNSW32_PQ64x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1896,7 +2164,11 @@ nprobe=1024,quantizer_efSearch=256       0.4260 0.8808 0.9912      0.07106      
 
 </details>
 <details><summary>`OPQ64_128,IVF262144_HNSW32,PQ64x4fsr` </summary>
-Index size 735298764 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_HNSW32_PQ64x4fsr.l.stdout
+Index size 735298764
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_HNSW32_PQ64x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1937,7 +2209,11 @@ nprobe=512,quantizer_efSearch=128        0.6570 0.9770 0.9860      0.45291      
 
 </details>
 <details><summary>`OPQ64_128,IVF262144(IVF512,PQ64x4fs,RFlat),PQ64x4fs` </summary>
-Index size 675605008 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ64x4fs.g.stdout
+Index size 675605008
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ64x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -1984,7 +2260,11 @@ nprobe=1024,quantizer_k_factor_rf=2,quantizer_nprobe=128 0.4266 0.8810 0.9921   
 
 </details>
 <details><summary>`OPQ64_128,IVF262144(IVF512,PQ64x4fs,RFlat),PQ64x4fsr` </summary>
-Index size 675601936 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ64x4fsr.l.stdout
+Index size 675601936
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ64x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2037,7 +2317,11 @@ nprobe=1024,quantizer_k_factor_rf=8,quantizer_nprobe=256 0.6577 0.9871 0.9967   
 
 </details>
 <details><summary>`OPQ64_128,IVF65536_HNSW32,PQ64x4fs` </summary>
-Index size 485069516 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_HNSW32_PQ64x4fs.f.stdout
+Index size 485069516
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_HNSW32_PQ64x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2070,7 +2354,11 @@ nprobe=4096,quantizer_efSearch=512       0.4277 0.8825 0.9964      0.18167     5
 
 </details>
 <details><summary>`OPQ64_128,IVF65536_HNSW32,PQ64x4fsr` </summary>
-Index size 485078732 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_HNSW32_PQ64x4fsr.l.stdout
+Index size 485078732
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_HNSW32_PQ64x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2104,7 +2392,11 @@ nprobe=512,quantizer_efSearch=64         0.6476 0.9820 0.9921      0.46144      
 
 </details>
 <details><summary>`OPQ64_128,IVF65536(IVF256,PQ64x4fs,RFlat),PQ64x4fs` </summary>
-Index size 470131216 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ64x4fs.g.stdout
+Index size 470131216
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ64x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2147,7 +2439,11 @@ nprobe=4096,quantizer_k_factor_rf=4,quantizer_nprobe=128 0.4277 0.8827 0.9966   
 
 </details>
 <details><summary>`OPQ64_128,IVF65536(IVF256,PQ64x4fs,RFlat),PQ64x4fsr` </summary>
-Index size 470146576 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ64x4fsr.l.stdout
+Index size 470146576
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ64x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2194,7 +2490,11 @@ nprobe=1024,quantizer_k_factor_rf=1,quantizer_nprobe=128 0.6467 0.9876 0.9987   
 
 </details>
 <details><summary>`OPQ64_128,IVF65536,PQ64x4fs` </summary>
-Index size 467235095 code_size 32 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_PQ64x4fs.f.stdout
+Index size 467235095
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_PQ64x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2214,7 +2514,11 @@ nprobe=2048                              0.4276 0.8830 0.9966      0.07317     3
 
 </details>
 <details><summary>`PCAR16,IVF16384_HNSW32,SQfp16` </summary>
-Index size 405684245 code_size 32 log filename: autotune.dbdeep10M.PCAR16_IVF16384_HNSW32_SQfp16.f.stdout
+Index size 405684245
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF16384_HNSW32_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2236,7 +2540,11 @@ nprobe=64,quantizer_efSearch=32          0.0587 0.2013 0.4823      0.02082      
 
 </details>
 <details><summary>`PCAR16,IVF262144_HNSW32,SQfp16` </summary>
-Index size 490261525 code_size 32 log filename: autotune.dbdeep10M.PCAR16_IVF262144_HNSW32_SQfp16.f.stdout
+Index size 490261525
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF262144_HNSW32_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2259,7 +2567,11 @@ nprobe=128,quantizer_efSearch=32         0.0598 0.2021 0.4707      0.00845      
 
 </details>
 <details><summary>`PCAR16,IVF262144(IVF512,PQ8x4fs,RFlat),SQfp16` </summary>
-Index size 422137561 code_size 32 log filename: autotune.dbdeep10M.PCAR16_IVF262144_IVF512_PQ8x4fs_RFlat__SQfp16.g.stdout
+Index size 422137561
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF262144_IVF512_PQ8x4fs_RFlat__SQfp16.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2282,7 +2594,11 @@ nprobe=64,quantizer_k_factor_rf=4,quantizer_nprobe=64 0.0598 0.2000 0.4470      
 
 </details>
 <details><summary>`PCAR16,IVF65536_HNSW32,SQfp16` </summary>
-Index size 422600213 code_size 32 log filename: autotune.dbdeep10M.PCAR16_IVF65536_HNSW32_SQfp16.f.stdout
+Index size 422600213
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_HNSW32_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2303,7 +2619,11 @@ nprobe=64,quantizer_efSearch=64          0.0602 0.2005 0.4709      0.00857      
 
 </details>
 <details><summary>`PCAR16,IVF65536(IVF256,PQ8x4fs,RFlat),SQfp16` </summary>
-Index size 405587161 code_size 32 log filename: autotune.dbdeep10M.PCAR16_IVF65536_IVF256_PQ8x4fs_RFlat__SQfp16.g.stdout
+Index size 405587161
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_IVF256_PQ8x4fs_RFlat__SQfp16.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2332,7 +2652,11 @@ nprobe=64,quantizer_k_factor_rf=64,quantizer_nprobe=128 0.0601 0.2004 0.4716    
 
 </details>
 <details><summary>`PCAR16,IVF65536,SQfp16` </summary>
-Index size 404762720 code_size 32 log filename: autotune.dbdeep10M.PCAR16_IVF65536_SQfp16.f.stdout
+Index size 404762720
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR16_IVF65536_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2345,7 +2669,11 @@ nprobe=64                                0.0601 0.2003 0.4717      0.01219      
 
 </details>
 <details><summary>`PCAR32,IVF16384_HNSW32,SQ8` </summary>
-Index size 406739285 code_size 32 log filename: autotune.dbdeep10M.PCAR32_IVF16384_HNSW32_SQ8.f.stdout
+Index size 406739285
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF16384_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2381,7 +2709,11 @@ nprobe=1024,quantizer_efSearch=256       0.2153 0.6129 0.9167      0.46860     7
 
 </details>
 <details><summary>`PCAR32,IVF262144_HNSW32,SQ8` </summary>
-Index size 507045205 code_size 32 log filename: autotune.dbdeep10M.PCAR32_IVF262144_HNSW32_SQ8.f.stdout
+Index size 507045205
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF262144_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2413,7 +2745,11 @@ nprobe=1024,quantizer_efSearch=512       0.2145 0.6148 0.9122      0.12687      
 
 </details>
 <details><summary>`PCAR32,IVF262144(IVF512,PQ16x4fs,RFlat),SQ8` </summary>
-Index size 440039065 code_size 32 log filename: autotune.dbdeep10M.PCAR32_IVF262144_IVF512_PQ16x4fs_RFlat__SQ8.g.stdout
+Index size 440039065
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF262144_IVF512_PQ16x4fs_RFlat__SQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2454,7 +2790,11 @@ nprobe=2048,quantizer_k_factor_rf=1,quantizer_nprobe=64 0.2130 0.6135 0.9134    
 
 </details>
 <details><summary>`PCAR32,IVF65536_HNSW32,SQ8` </summary>
-Index size 426800981 code_size 32 log filename: autotune.dbdeep10M.PCAR32_IVF65536_HNSW32_SQ8.f.stdout
+Index size 426800981
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2484,7 +2824,11 @@ nprobe=1024,quantizer_efSearch=256       0.2159 0.6136 0.9162      0.16759     1
 
 </details>
 <details><summary>`PCAR32,IVF65536(IVF256,PQ16x4fs,RFlat),SQ8` </summary>
-Index size 410084249 code_size 32 log filename: autotune.dbdeep10M.PCAR32_IVF65536_IVF256_PQ16x4fs_RFlat__SQ8.g.stdout
+Index size 410084249
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_IVF256_PQ16x4fs_RFlat__SQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2524,7 +2868,11 @@ nprobe=2048,quantizer_k_factor_rf=2,quantizer_nprobe=128 0.2160 0.6118 0.9170   
 
 </details>
 <details><summary>`PCAR32,IVF65536,SQ8` </summary>
-Index size 408963488 code_size 32 log filename: autotune.dbdeep10M.PCAR32_IVF65536_SQ8.f.stdout
+Index size 408963488
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2541,7 +2889,11 @@ nprobe=2048                              0.2156 0.6126 0.9171      0.34855     3
 
 </details>
 <details><summary>`PCAR64,IVF16384_HNSW32,SQ4` </summary>
-Index size 408849109 code_size 32 log filename: autotune.dbdeep10M.PCAR64_IVF16384_HNSW32_SQ4.f.stdout
+Index size 408849109
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF16384_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2574,7 +2926,11 @@ nprobe=1024,quantizer_efSearch=256       0.5423 0.9610 0.9995      1.14144     9
 
 </details>
 <details><summary>`PCAR64,IVF262144_HNSW32,SQ4` </summary>
-Index size 540612309 code_size 32 log filename: autotune.dbdeep10M.PCAR64_IVF262144_HNSW32_SQ4.f.stdout
+Index size 540612309
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF262144_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2613,7 +2969,11 @@ nprobe=4096,quantizer_efSearch=512       0.5063 0.9469 0.9984      0.46985     1
 
 </details>
 <details><summary>`PCAR64,IVF262144(IVF512,PQ32x4fs,RFlat),SQ4` </summary>
-Index size 475829785 code_size 32 log filename: autotune.dbdeep10M.PCAR64_IVF262144_IVF512_PQ32x4fs_RFlat__SQ4.g.stdout
+Index size 475829785
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF262144_IVF512_PQ32x4fs_RFlat__SQ4.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2669,7 +3029,11 @@ nprobe=2048,quantizer_k_factor_rf=4,quantizer_nprobe=256 0.5116 0.9471 0.9978   
 
 </details>
 <details><summary>`PCAR64,IVF65536_HNSW32,SQ4` </summary>
-Index size 435202261 code_size 32 log filename: autotune.dbdeep10M.PCAR64_IVF65536_HNSW32_SQ4.f.stdout
+Index size 435202261
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF65536_HNSW32_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2707,7 +3071,11 @@ nprobe=2048,quantizer_efSearch=512       0.5067 0.9464 0.9985      0.57510     3
 
 </details>
 <details><summary>`PCAR64,IVF65536(IVF256,PQ32x4fs,RFlat),SQ4` </summary>
-Index size 419078169 code_size 32 log filename: autotune.dbdeep10M.PCAR64_IVF65536_IVF256_PQ32x4fs_RFlat__SQ4.g.stdout
+Index size 419078169
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF65536_IVF256_PQ32x4fs_RFlat__SQ4.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2763,7 +3131,11 @@ nprobe=2048,quantizer_k_factor_rf=2,quantizer_nprobe=128 0.5087 0.9469 0.9988   
 
 </details>
 <details><summary>`PCAR64,IVF65536,SQ4` </summary>
-Index size 417364768 code_size 32 log filename: autotune.dbdeep10M.PCAR64_IVF65536_SQ4.f.stdout
+Index size 417364768
+
+ code_size 32
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF65536_SQ4.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2784,7 +3156,11 @@ nprobe=2048                              0.5107 0.9469 0.9988      0.48808     3
 ## Code sizes in [33, 64]
 
 <details><summary>`OPQ128_256,IVF16384_HNSW32,PQ128x4fs` </summary>
-Index size 758013132 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF16384_HNSW32_PQ128x4fs.f.stdout
+Index size 758013132
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF16384_HNSW32_PQ128x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2814,7 +3190,11 @@ nprobe=4096,quantizer_efSearch=256       0.5670 0.9656 0.9995      0.28042    20
 
 </details>
 <details><summary>`OPQ128_256,IVF16384_HNSW32,PQ128x4fsr` </summary>
-Index size 757951692 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF16384_HNSW32_PQ128x4fsr.l.stdout
+Index size 757951692
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF16384_HNSW32_PQ128x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2855,7 +3235,11 @@ nprobe=256,quantizer_efSearch=128        0.8234 0.9957 0.9969      0.47630     1
 
 </details>
 <details><summary>`OPQ128_256,IVF262144_HNSW32,PQ128x4fs` </summary>
-Index size 1316061388 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_HNSW32_PQ128x4fs.f.stdout
+Index size 1316061388
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_HNSW32_PQ128x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2885,7 +3269,11 @@ nprobe=1024,quantizer_efSearch=256       0.5606 0.9592 0.9946      0.11591      
 
 </details>
 <details><summary>`OPQ128_256,IVF262144_HNSW32,PQ128x4fsr` </summary>
-Index size 1315129548 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_HNSW32_PQ128x4fsr.l.stdout
+Index size 1315129548
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_HNSW32_PQ128x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2928,7 +3316,11 @@ nprobe=1024,quantizer_efSearch=512       0.8398 0.9949 0.9961      1.73593      
 
 </details>
 <details><summary>`OPQ128_256,IVF262144(IVF512,PQ128x4fs,RFlat),PQ128x4fs` </summary>
-Index size 1264840208 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_IVF512_PQ128x4fs_RFlat__PQ128x4fs.g.stdout
+Index size 1264840208
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_IVF512_PQ128x4fs_RFlat__PQ128x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -2973,7 +3365,11 @@ nprobe=4096,quantizer_k_factor_rf=1,quantizer_nprobe=256 0.5610 0.9627 0.9990   
 
 </details>
 <details><summary>`OPQ128_256,IVF262144(IVF512,PQ128x4fs,RFlat),PQ128x4fsr` </summary>
-Index size 1264895504 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_IVF512_PQ128x4fs_RFlat__PQ128x4fsr.l.stdout
+Index size 1264895504
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF262144_IVF512_PQ128x4fs_RFlat__PQ128x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3022,7 +3418,11 @@ nprobe=1024,quantizer_k_factor_rf=1,quantizer_nprobe=128 0.8377 0.9952 0.9963   
 
 </details>
 <details><summary>`OPQ128_256,IVF65536_HNSW32,PQ128x4fs` </summary>
-Index size 871215820 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_HNSW32_PQ128x4fs.f.stdout
+Index size 871215820
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_HNSW32_PQ128x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3054,7 +3454,11 @@ nprobe=1024,quantizer_efSearch=512       0.5584 0.9646 0.9988      0.11926     1
 
 </details>
 <details><summary>`OPQ128_256,IVF65536_HNSW32,PQ128x4fsr` </summary>
-Index size 871260876 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_HNSW32_PQ128x4fsr.l.stdout
+Index size 871260876
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_HNSW32_PQ128x4fsr.l.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3103,7 +3507,11 @@ nprobe=512,quantizer_efSearch=128        0.8337 0.9936 0.9953      0.74629      
 
 </details>
 <details><summary>`OPQ128_256,IVF65536(IVF256,PQ128x4fs,RFlat),PQ128x4fs` </summary>
-Index size 858701328 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_IVF256_PQ128x4fs_RFlat__PQ128x4fs.g.stdout
+Index size 858701328
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_IVF256_PQ128x4fs_RFlat__PQ128x4fs.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3152,7 +3560,11 @@ nprobe=2048,quantizer_k_factor_rf=2,quantizer_nprobe=64 0.5587 0.9642 0.9983    
 
 </details>
 <details><summary>`OPQ128_256,IVF65536,PQ128x4fs` </summary>
-Index size 853425431 code_size 64 log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_PQ128x4fs.f.stdout
+Index size 853425431
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ128_256_IVF65536_PQ128x4fs.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3166,7 +3578,11 @@ nprobe=4096                              0.5585 0.9656 0.9999      0.18862     5
 
 </details>
 <details><summary>`OPQ16_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ16x4fs,Refine(OPQ56_112,PQ56)` </summary>
-Index size 829550038 code_size 64 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs_Refine_OPQ56_112_PQ56_.g.stdout
+Index size 829550038
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs_Refine_OPQ56_112_PQ56_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3206,7 +3622,11 @@ k_factor_rf=64,nprobe=2048,quantizer_k_factor_rf=64,quantizer_nprobe=128 0.7762 
 
 </details>
 <details><summary>`OPQ16_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ16x4fs,Refine(PCAR72,SQ6)` </summary>
-Index size 809458514 code_size 62 log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR72_SQ6_.g.stdout
+Index size 809458514
+
+ code_size 62
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR72_SQ6_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3253,7 +3673,11 @@ k_factor_rf=64,nprobe=4096,quantizer_k_factor_rf=32,quantizer_nprobe=128 0.6727 
 
 </details>
 <details><summary>`OPQ16_64,IVF65536_HNSW32,PQ16x4fs,Refine(OPQ56_112,PQ56)` </summary>
-Index size 764026258 code_size 64 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs_Refine_OPQ56_112_PQ56_.f.stdout
+Index size 764026258
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs_Refine_OPQ56_112_PQ56_.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3304,7 +3728,11 @@ k_factor_rf=64,nprobe=4096,quantizer_efSearch=512 0.7838 0.9906 0.9919      0.26
 
 </details>
 <details><summary>`OPQ16_64,IVF65536_HNSW32,PQ16x4fs,Refine(PCA72,SQ6)` </summary>
-Index size 743932430 code_size 62 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCA72_SQ6_.f.stdout
+Index size 743932430
+
+ code_size 62
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCA72_SQ6_.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3350,7 +3778,11 @@ k_factor_rf=64,nprobe=4096,quantizer_efSearch=512 0.6719 0.9851 0.9920      0.25
 
 </details>
 <details><summary>`OPQ16_64,IVF65536_HNSW32,PQ16x4fs,Refine(PCAR72,SQ6)` </summary>
-Index size 743935758 code_size 62 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCAR72_SQ6_.f.stdout
+Index size 743935758
+
+ code_size 62
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCAR72_SQ6_.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3402,7 +3834,11 @@ k_factor_rf=64,nprobe=4096,quantizer_efSearch=512 0.6745 0.9846 0.9918      0.27
 
 </details>
 <details><summary>`OPQ16_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ16x4fs,Refine(OPQ56_112,PQ56)` </summary>
-Index size 747896278 code_size 64 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs_Refine_OPQ56_112_PQ56_.g.stdout
+Index size 747896278
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs_Refine_OPQ56_112_PQ56_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3438,7 +3874,11 @@ k_factor_rf=64,nprobe=2048,quantizer_k_factor_rf=32,quantizer_nprobe=64 0.7841 0
 
 </details>
 <details><summary>`OPQ16_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ16x4fs,Refine(PCAR72,SQ6)` </summary>
-Index size 727804754 code_size 62 log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR72_SQ6_.g.stdout
+Index size 727804754
+
+ code_size 62
+
+ log filename: autotune.dbdeep10M.OPQ16_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR72_SQ6_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3475,7 +3915,11 @@ k_factor_rf=64,nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=128 0.6750 
 
 </details>
 <details><summary>`OPQ32_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ16x4fs,Refine(PCAR64,SQ6)` </summary>
-Index size 749412850 code_size 56 log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR64_SQ6_.g.stdout
+Index size 749412850
+
+ code_size 56
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR64_SQ6_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3518,7 +3962,11 @@ k_factor_rf=64,nprobe=4096,quantizer_k_factor_rf=1,quantizer_nprobe=256 0.5843 0
 
 </details>
 <details><summary>`OPQ32_64,IVF262144(IVF512,PQ32x4fs,RFlat),PQ32x4fs,Refine(OPQ48_96,PQ48)` </summary>
-Index size 860942038 code_size 64 log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ32x4fs_Refine_OPQ48_96_PQ48_.g.stdout
+Index size 860942038
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF262144_IVF512_PQ32x4fs_RFlat__PQ32x4fs_Refine_OPQ48_96_PQ48_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3564,7 +4012,11 @@ k_factor_rf=32,nprobe=4096,quantizer_k_factor_rf=16,quantizer_nprobe=128 0.7694 
 
 </details>
 <details><summary>`OPQ32_64,IVF65536_HNSW32,PQ16x4fs,Refine(OPQ48_96,PQ48)` </summary>
-Index size 683979922 code_size 56 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ16x4fs_Refine_OPQ48_96_PQ48_.f.stdout
+Index size 683979922
+
+ code_size 56
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ16x4fs_Refine_OPQ48_96_PQ48_.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3614,7 +4066,11 @@ k_factor_rf=64,nprobe=1024,quantizer_efSearch=256 0.7633 0.9869 0.9888      0.14
 
 </details>
 <details><summary>`OPQ32_64,IVF65536_HNSW32,PQ16x4fs,Refine(PCA64,SQ6)` </summary>
-Index size 683910574 code_size 56 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCA64_SQ6_.f.stdout
+Index size 683910574
+
+ code_size 56
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCA64_SQ6_.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3663,7 +4119,11 @@ k_factor_rf=64,nprobe=1024,quantizer_efSearch=512 0.5814 0.9677 0.9888      0.17
 
 </details>
 <details><summary>`OPQ32_64,IVF65536_HNSW32,PQ16x4fs,Refine(PCAR64,SQ6)` </summary>
-Index size 683917230 code_size 56 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCAR64_SQ6_.f.stdout
+Index size 683917230
+
+ code_size 56
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ16x4fs_Refine_PCAR64_SQ6_.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3713,7 +4173,11 @@ k_factor_rf=64,nprobe=4096,quantizer_efSearch=512 0.5845 0.9671 0.9879      0.26
 
 </details>
 <details><summary>`OPQ32_64,IVF65536_HNSW32,PQ32x4fs,Refine(OPQ48_96,PQ48)` </summary>
-Index size 772136338 code_size 64 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ32x4fs_Refine_OPQ48_96_PQ48_.f.stdout
+Index size 772136338
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_HNSW32_PQ32x4fs_Refine_OPQ48_96_PQ48_.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3752,7 +4216,11 @@ k_factor_rf=64,nprobe=4096,quantizer_efSearch=512 0.7674 0.9974 0.9996      0.30
 
 </details>
 <details><summary>`OPQ32_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ16x4fs,Refine(PCAR64,SQ6)` </summary>
-Index size 667790834 code_size 56 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR64_SQ6_.g.stdout
+Index size 667790834
+
+ code_size 56
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ16x4fs_Refine_PCAR64_SQ6_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3792,7 +4260,11 @@ k_factor_rf=64,nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=128 0.5847 
 
 </details>
 <details><summary>`OPQ32_64,IVF65536(IVF256,PQ32x4fs,RFlat),PQ32x4fs,Refine(OPQ48_96,PQ48)` </summary>
-Index size 756025558 code_size 64 log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ32x4fs_Refine_OPQ48_96_PQ48_.g.stdout
+Index size 756025558
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ32_64_IVF65536_IVF256_PQ32x4fs_RFlat__PQ32x4fs_Refine_OPQ48_96_PQ48_.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3825,7 +4297,11 @@ k_factor_rf=32,nprobe=2048,quantizer_k_factor_rf=4,quantizer_nprobe=128 0.7676 0
 
 </details>
 <details><summary>`OPQ56_112,IVF262144(IVF512,PQ56x4fs,RFlat),PQ7+56` </summary>
-Index size 839713824 code_size 63 log filename: autotune.dbdeep10M.OPQ56_112_IVF262144_IVF512_PQ56x4fs_RFlat__PQ7+56.g.stdout
+Index size 839713824
+
+ code_size 63
+
+ log filename: autotune.dbdeep10M.OPQ56_112_IVF262144_IVF512_PQ56x4fs_RFlat__PQ7+56.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3867,7 +4343,11 @@ nprobe=4096,quantizer_k_factor_rf=2,quantizer_nprobe=128,ht=56,k_factor=64 0.792
 
 </details>
 <details><summary>`OPQ56_112,IVF65536_HNSW32,PQ7+56` </summary>
-Index size 757994588 code_size 63 log filename: autotune.dbdeep10M.OPQ56_112_IVF65536_HNSW32_PQ7+56.f.stdout
+Index size 757994588
+
+ code_size 63
+
+ log filename: autotune.dbdeep10M.OPQ56_112_IVF65536_HNSW32_PQ7+56.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3910,7 +4390,11 @@ nprobe=4096,quantizer_efSearch=512,ht=56,k_factor=64 0.8434 0.9993 0.9997      0
 
 </details>
 <details><summary>`OPQ56_112,IVF65536(IVF256,PQ56x4fs,RFlat),PQ7+56` </summary>
-Index size 742758176 code_size 63 log filename: autotune.dbdeep10M.OPQ56_112_IVF65536_IVF256_PQ56x4fs_RFlat__PQ7+56.g.stdout
+Index size 742758176
+
+ code_size 63
+
+ log filename: autotune.dbdeep10M.OPQ56_112_IVF65536_IVF256_PQ56x4fs_RFlat__PQ7+56.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3948,7 +4432,11 @@ nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=128,ht=56,k_factor=64 0.84
 
 </details>
 <details><summary>`OPQ64_128,IVF16384_HNSW32,PQ64` </summary>
-Index size 733160624 code_size 64 log filename: autotune.dbdeep10M.OPQ64_128_IVF16384_HNSW32_PQ64.f.stdout
+Index size 733160624
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF16384_HNSW32_PQ64.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -3981,7 +4469,11 @@ nprobe=4096,quantizer_efSearch=512,ht=512 0.7684 0.9973 0.9999      7.04781    2
 
 </details>
 <details><summary>`OPQ64_128,IVF262144_HNSW32,PQ64` </summary>
-Index size 927838384 code_size 64 log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_HNSW32_PQ64.f.stdout
+Index size 927838384
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_HNSW32_PQ64.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4003,7 +4495,11 @@ nprobe=4096,quantizer_efSearch=512,ht=512 0.8821 0.9985 0.9990      2.12907     
 
 </details>
 <details><summary>`OPQ64_128,IVF262144(IVF512,PQ64x4fs,RFlat),PQ64` </summary>
-Index size 867510772 code_size 64 log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ64.g.stdout
+Index size 867510772
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF262144_IVF512_PQ64x4fs_RFlat__PQ64.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4025,7 +4521,11 @@ nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=256,ht=512 0.8852 0.9989 0
 
 </details>
 <details><summary>`OPQ64_128,IVF65536_HNSW32,PQ64` </summary>
-Index size 772096688 code_size 64 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_HNSW32_PQ64.f.stdout
+Index size 772096688
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_HNSW32_PQ64.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4049,7 +4549,11 @@ nprobe=4096,quantizer_efSearch=512,ht=512 0.8762 0.9993 0.9997      2.67117     
 
 </details>
 <details><summary>`OPQ64_128,IVF65536(IVF256,PQ64x4fs,RFlat),PQ64` </summary>
-Index size 757156340 code_size 64 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ64.g.stdout
+Index size 757156340
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_IVF256_PQ64x4fs_RFlat__PQ64.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4078,7 +4582,11 @@ nprobe=4096,quantizer_k_factor_rf=64,quantizer_nprobe=128,ht=512 0.8833 0.9995 0
 
 </details>
 <details><summary>`OPQ64_128,IVF65536,PQ64` </summary>
-Index size 754259195 code_size 64 log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_PQ64.f.stdout
+Index size 754259195
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.OPQ64_128_IVF65536_PQ64.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4096,7 +4604,11 @@ nprobe=4096,ht=512                       0.8851 0.9996 1.0000      2.87900     5
 
 </details>
 <details><summary>`PCAR32,IVF16384_HNSW32,SQfp16` </summary>
-Index size 726739029 code_size 64 log filename: autotune.dbdeep10M.PCAR32_IVF16384_HNSW32_SQfp16.f.stdout
+Index size 726739029
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF16384_HNSW32_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4125,7 +4637,11 @@ nprobe=4096,quantizer_efSearch=64        0.2161 0.6143 0.9152      0.57869     6
 
 </details>
 <details><summary>`PCAR32,IVF262144_HNSW32,SQfp16` </summary>
-Index size 827044949 code_size 64 log filename: autotune.dbdeep10M.PCAR32_IVF262144_HNSW32_SQfp16.f.stdout
+Index size 827044949
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF262144_HNSW32_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4159,7 +4675,11 @@ nprobe=1024,quantizer_efSearch=512       0.2140 0.6151 0.9135      0.14110      
 
 </details>
 <details><summary>`PCAR32,IVF262144(IVF512,PQ16x4fs,RFlat),SQfp16` </summary>
-Index size 760038809 code_size 64 log filename: autotune.dbdeep10M.PCAR32_IVF262144_IVF512_PQ16x4fs_RFlat__SQfp16.g.stdout
+Index size 760038809
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF262144_IVF512_PQ16x4fs_RFlat__SQfp16.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4199,7 +4719,11 @@ nprobe=2048,quantizer_k_factor_rf=1,quantizer_nprobe=64 0.2142 0.6142 0.9138    
 
 </details>
 <details><summary>`PCAR32,IVF65536_HNSW32,SQfp16` </summary>
-Index size 746800725 code_size 64 log filename: autotune.dbdeep10M.PCAR32_IVF65536_HNSW32_SQfp16.f.stdout
+Index size 746800725
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_HNSW32_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4236,7 +4760,11 @@ nprobe=1024,quantizer_efSearch=256       0.2162 0.6117 0.9162      0.16617     1
 
 </details>
 <details><summary>`PCAR32,IVF65536(IVF256,PQ16x4fs,RFlat),SQfp16` </summary>
-Index size 730083993 code_size 64 log filename: autotune.dbdeep10M.PCAR32_IVF65536_IVF256_PQ16x4fs_RFlat__SQfp16.g.stdout
+Index size 730083993
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_IVF256_PQ16x4fs_RFlat__SQfp16.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4279,7 +4807,11 @@ nprobe=1024,quantizer_k_factor_rf=4,quantizer_nprobe=64  0.2162 0.6119 0.9161   
 
 </details>
 <details><summary>`PCAR32,IVF65536,SQfp16` </summary>
-Index size 728963232 code_size 64 log filename: autotune.dbdeep10M.PCAR32_IVF65536_SQfp16.f.stdout
+Index size 728963232
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR32_IVF65536_SQfp16.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4297,7 +4829,11 @@ nprobe=2048                              0.2162 0.6121 0.9170      0.36215     3
 
 </details>
 <details><summary>`PCAR64,IVF16384_HNSW32,SQ8` </summary>
-Index size 728849109 code_size 64 log filename: autotune.dbdeep10M.PCAR64_IVF16384_HNSW32_SQ8.f.stdout
+Index size 728849109
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF16384_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4332,7 +4868,11 @@ nprobe=1024,quantizer_efSearch=256       0.5953 0.9781 0.9996      0.94995     9
 
 </details>
 <details><summary>`PCAR64,IVF262144_HNSW32,SQ8` </summary>
-Index size 860612309 code_size 64 log filename: autotune.dbdeep10M.PCAR64_IVF262144_HNSW32_SQ8.f.stdout
+Index size 860612309
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF262144_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4371,7 +4911,11 @@ nprobe=4096,quantizer_efSearch=512       0.5998 0.9779 0.9988      0.46950     1
 
 </details>
 <details><summary>`PCAR64,IVF262144(IVF512,PQ32x4fs,RFlat),SQ8` </summary>
-Index size 795829785 code_size 64 log filename: autotune.dbdeep10M.PCAR64_IVF262144_IVF512_PQ32x4fs_RFlat__SQ8.g.stdout
+Index size 795829785
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF262144_IVF512_PQ32x4fs_RFlat__SQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4421,7 +4965,11 @@ nprobe=2048,quantizer_k_factor_rf=4,quantizer_nprobe=128 0.6008 0.9772 0.9980   
 
 </details>
 <details><summary>`PCAR64,IVF65536_HNSW32,SQ8` </summary>
-Index size 755202261 code_size 64 log filename: autotune.dbdeep10M.PCAR64_IVF65536_HNSW32_SQ8.f.stdout
+Index size 755202261
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF65536_HNSW32_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4463,7 +5011,11 @@ nprobe=2048,quantizer_efSearch=512       0.6011 0.9782 0.9998      0.49286     3
 
 </details>
 <details><summary>`PCAR64,IVF65536(IVF256,PQ32x4fs,RFlat),SQ8` </summary>
-Index size 739078169 code_size 64 log filename: autotune.dbdeep10M.PCAR64_IVF65536_IVF256_PQ32x4fs_RFlat__SQ8.g.stdout
+Index size 739078169
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF65536_IVF256_PQ32x4fs_RFlat__SQ8.g.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
@@ -4511,7 +5063,11 @@ nprobe=2048,quantizer_k_factor_rf=2,quantizer_nprobe=128 0.6018 0.9782 0.9998   
 
 </details>
 <details><summary>`PCAR64,IVF65536,SQ8` </summary>
-Index size 737364768 code_size 64 log filename: autotune.dbdeep10M.PCAR64_IVF65536_SQ8.f.stdout
+Index size 737364768
+
+ code_size 64
+
+ log filename: autotune.dbdeep10M.PCAR64_IVF65536_SQ8.f.stdout
 
 ```
 parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
