@@ -119,6 +119,9 @@ The memory (RAM) usage consists of:
 
 </details>
 
+Detailed logs with runtime parameters: [Deep10M](bench_all_ivf_logs-deep10M)
+[bigann10M](bench_all_ivf_logs-bigann10M)
+
 # 100M datasets 
 
 As a coarse quantizer, we tried 65k, 262k and 1M centroids, indexed with either HNSW or a IVF with refinement. 
