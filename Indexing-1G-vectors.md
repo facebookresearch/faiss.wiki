@@ -119,7 +119,8 @@ The memory (RAM) usage consists of:
 
 </details>
 
-Detailed logs with runtime parameters: [Deep10M](bench_all_ivf_logs-deep10M)
+Detailed logs with runtime parameters: 
+[Deep10M](bench_all_ivf_logs-deep10M)
 [bigann10M](bench_all_ivf_logs-bigann10M)
 
 # 100M datasets 
@@ -181,6 +182,10 @@ As a coarse quantizer, we tried 65k, 262k and 1M centroids, indexed with either 
 ![](img/plots_pq4/tradeoffs_bigann100M_cs64_r1.png)
 
 </details>
+
+Detailed logs with runtime parameters: 
+[Deep100M](bench_all_ivf_logs-deep100M)
+[bigann100M](bench_all_ivf_logs-bigann100M)
 
 ## 1B datasets 
 
@@ -247,6 +252,9 @@ Note that for 1M and 4M centroids we trained the vocabulary on GPU before buildi
 
 </details>
 
+Detailed logs with runtime parameters: 
+[Deep1B](bench_all_ivf_logs-deep1B)
+[bigann1B](bench_all_ivf_logs-bigann1B)
 
 
 ## Older results
