@@ -16,6 +16,22 @@ The plots report only the combinations that are optimal for at least one operati
 
 All experiments were performed with the code in [bench_all_ivf](https://github.com/facebookresearch/faiss/tree/master/benchs/bench_all_ivf).
 
+For each of the dataset sizes, we also report the exact runtime parameters used to get the result. 
+They appear in the format: 
+
+```
+parameters                                   R@1   R@10  R@100  time(ms/q)   nb distances #runs
+...
+nprobe=64,quantizer_efSearch=32          0.6421 0.8104 0.8123      0.03028       72094677    10
+nprobe=128,quantizer_efSearch=32         0.6786 0.8680 0.8700      0.05387      142670158    6
+...
+```
+This means that by setting the parameters `nprobe=128,quantizer_efSearch=32` with the [`ParameterSpace`](https://github.com/facebookresearch/faiss/wiki/Index-IO,-cloning-and-hyper-parameter-tuning#auto-tuning-the-runtime-parameters) object, we obtain 0.6786 recall@1 for that dataset, the search will take 0.05387 ms per query. 
+The total number of distances computed for the 10k queries is 142670158 and this measurement was obtained in 6 runs (to reduce  jitter in time measurements).
+
+
+
+
 # Premiminaries: the coarse quantizer 
 
 Any efficient index for k-nearest neighbor search can be used as a coarse quantizer. 
