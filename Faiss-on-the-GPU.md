@@ -91,9 +91,9 @@ See [benchs/bench_gpu_sift1m.py](https://github.com/facebookresearch/faiss/blob/
 
 Multiple device support can be obtained by:
 
-- copying the dataset over several GPUs and splitting searches over those datasets with an `IndexReplicas`.
+- copying the dataset over several GPUs and splitting searches over those datasets with an `IndexReplicas`. This is faster (provided queries are provided in large enough batches) because the queries are parallelized. 
 
-- splitting the dataset over the GPUs with an `IndexShards`.
+- splitting the dataset over the GPUs with an `IndexShards`. This makes it possible to handle larger datasets on GPU.
 
 This is done automatically when transferring an index to GPU with `index_cpu_to_gpu_multiple`. 
 By default, it builds an `IndexReplicas`. 
