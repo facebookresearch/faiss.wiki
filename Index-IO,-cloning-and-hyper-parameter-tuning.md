@@ -93,6 +93,19 @@ then a is slower and more accurate than b. Therefore, before evaluating a set of
 
 A set of parameters is expressed as a human-readable string ("nprobe=2,ht=52") and an index (cno).
 
+### ParameterSpace as a way to set parameters on an opaque index
+
+The `ParameterSpace` object can set run-time parameters on an index. 
+A typical usage is (in C++, python is equivalent): 
+
+```
+Index *index = ....;
+ParameterSpace().set_index_parameters(index, "nprobe=5,quantizer_efSearch=8");
+```
+
+The parameters are separaded with a comma. 
+If a parameter is not recognized, `set_index_parameters` throws an exception.
+
 
 ## Example usage
 
