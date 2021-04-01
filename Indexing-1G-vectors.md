@@ -264,7 +264,7 @@ Note that for 1M and 4M centroids we trained the vocabulary on GPU before buildi
 
 <details><summary>bigann1B, 64 bytes / code</summary>
 
-![](img/plots_10m_1G/tradeoffs_bigann1B_cs64_r1.png)
+![](img/plots_pq4/tradeoffs_bigann1B_cs64_r1.png)
 
 </details>
 
