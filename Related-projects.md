@@ -14,6 +14,8 @@ There are projects to interface Faiss with other languages, see
 
 - ruby wrapper here https://github.com/ankane/faiss
 
+- golang wrapper here:  https://github.com/DataIntelligenceCrew/go-faiss/
+
 Other platforms: 
 
 - Faiss is reported to work on Raspberry Pi (see https://github.com/facebookresearch/faiss/issues/1071) **update** Faiss runs on ARM server machines with Linux.
