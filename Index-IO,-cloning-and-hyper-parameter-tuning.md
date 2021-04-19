@@ -68,8 +68,8 @@ Auto-tuning is performed on the runtime parameters. The parameters that are adju
 | Refine | IndexRefine | kf_factor | determines how many vectors are verified per queried result
 
 The auto-tuning explores the speed-accuracy space and keeps the Pareto-optimal points in that space. 
-When a parameters applies to a coarse quantizer in an IVF index, it is prefixed by `ivf_`. 
-For example for an `IVF_HSNW32,Flat` index, the HNSW efSearch parameter can be set with `ivf_efSearch`.
+When a parameters applies to a coarse quantizer in an IVF index, it is prefixed by `quantizer_`. 
+For example for an `IVF_HSNW32,Flat` index, the HNSW efSearch parameter can be set with `quantizer_efSearch`.
 
 ### The `AutoTuneCriterion` object
 
