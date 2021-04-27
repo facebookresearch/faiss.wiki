@@ -52,6 +52,8 @@ Faiss is based on years of research. Most notably it implements:
 
 * The in-register vector comparisons from ["Quicker ADC : Unlocking the Hidden Potential of Product Quantization with SIMD"](https://arxiv.org/abs/1812.09162), André et al, PAMI'19, also used in ["Accelerating Large-Scale Inference with Anisotropic Vector Quantization"](https://arxiv.org/abs/1908.10396), Guo, Sun et al, ICML'20.
 
+* The residual quantizer implementation from ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong et al, AAAI'15.
+
 A general paper about product quantization and related methods: ["A Survey of Product Quantization"](https://www.jstage.jst.go.jp/article/mta/6/1/6_2/_pdf), Yusuke Matsui, Yusuke Uchida, Hervé Jégou,
 Shin’ichi Satoh, ITE transactions on MTA, 2018. 
 
