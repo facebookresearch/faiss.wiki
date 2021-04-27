@@ -191,3 +191,21 @@ index.nprobe = 5
 ```
 
 See the chapter about `IndexIVFFlat` for the setting of `ncentroids`. The `code_size` is typically a power of two between 4 and 64. Like for `IndexPQ`, `d` should be a multiple of `m`.
+
+## Indexes based on a residual quantizer
+
+The [`ResidualQuantizer` object](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h#L25) encodes a vector using a vector quantizer that progressively refines the residuals of the previous quantization. 
+A greedy version of this produces sub-optimal vectors, and computing the codes of all possible centroids is too expensive. 
+Therefore, as a tradeoff, the residual quantization is implemented with a beam search. 
+The beam size is set via the `max_beam_size` field of the ResidualQuantizer object: the larger the slower and the more accurate.
+
+The ResidualQuantizer object takes in its constructor the number of bits of each quantizer step. 
+For example [16, 8, 8] means that there is one 16-bit quantizer (65536 centroids) followed by two 8-bit quantizers.
+
+Example usage can be found in the tests [test_residual_quantizer.py](https://github.com/facebookresearch/faiss/blob/master/tests/test_residual_quantizer.py)
+
+The `ResidualQuantizer` object is used in two types of indexes:
+
+- the `IndexResidual` index is a straightforward use of it to encode vectors. It can also be used as a codec.
+
+- the `ResidualCoarseQuantizer` can be used as a coarse quantizer for an `IndexIVF`. 
