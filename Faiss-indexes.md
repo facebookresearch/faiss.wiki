@@ -44,6 +44,7 @@ The available encodings are (from least to strongest compression):
 - 16-bit float encoding (`IndexScalarQuantizer` with `QT_fp16`): the vectors are compressed to 16-bit floats, which may cause some loss of precision;
 - 8/6/4-bit integer encoding (`IndexScalarQuantizer` with `QT_8bit`/`QT_6bit`/`QT_4bit`): vectors quantized to 256/64/16 levels;
 - PQ encoding (`IndexPQ`): vectors are split into sub-vectors that are each quantized to a few bits (usually 8). See the example below.
+- Residual encodings (`IndexResidual`): vectors are quantized and progressively refined by residual. At each quantization stage, the size of the codebook can be refined.
 
 ## Cell-probe methods (`IndexIVF*` indexes) 
 
