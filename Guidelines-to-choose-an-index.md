@@ -55,9 +55,9 @@ _Supported on GPU: yes_
 
 `PQ`_M_ compresses the vectors using a product quantizer that outputs _M_-byte codes. _M_ is typically <= 64, for larger codes SQ is usually as accurate and faster. OPQ is a linear transformation of the vectors to make them easier to compress. _D_ is a dimension such that:
 
-- _d_ is a multiple of _M_ (required)
+- _D_ is a multiple of _M_ (required)
 - _D_ <= _d_, with _d_ the dimension of the input vectors (preferable)
-- _M_ = 4*_d_ (preferable)
+- _D_ = 4*_M_ (preferable)
 
 _Supported on GPU: yes (note: the OPQ transform is done on CPU, but it is not performance critical)_
 
