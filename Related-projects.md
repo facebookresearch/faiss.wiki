@@ -61,3 +61,8 @@ You may be interested in:
 
 - Google's SCANN package (very fast!): https://github.com/google-research/google-research/tree/master/scann
 
+# To read & watch about Faiss
+
+- Faiss tips by @matsui528: https://github.com/matsui528/faiss_tips
+
+- Faiss presentation at the Milvus summit (nov 2020): https://www.youtube.com/watch?v=Un1Q92lfhPM
