@@ -4,7 +4,7 @@ Faiss is a library for efficient similarity search and clustering of dense vecto
 
 # What is similarity search?
 
-Given a set of vectors x_i in dimension d, Faiss build a data structure in RAM from it. 
+Given a set of vectors x_i in dimension d, Faiss builds a data structure in RAM. 
 After the structure is constructed, when given a new vector x in dimension d it performs efficiently the operation:
 
 i = argmin_i ||x - x_i||
