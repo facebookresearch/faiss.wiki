@@ -69,7 +69,7 @@ How to spawn the search thread:
 
 - in C++: with eg. `pthread_create` + `pthread_join`
 
-- in Python: with eg. `thread.start_new_thread` + a lock, or with `multiprocessing.dummy.Pool`. The search, add and train functions release the Global Interpreter Lock.
+- in Python: with eg. `thread.start_new_thread` + a lock, or with `multiprocessing.pool.ThreadPool`. The search, add and train functions release the Global Interpreter Lock.
 
 <!--
 - in Lua: it is bit more complicated because if the index was allocated in the main thread, Lua will try to serialize it, which does not work. Therefore, there is an `AsyncIndex` object that spawns a C++ thread that does the search. See the example [[https://phabricator.fb.com/diffusion/FBS/browse/master/fbcode/deeplearning/projects/faiss/tests/test_async.lua | tests/test_async.lua]].
