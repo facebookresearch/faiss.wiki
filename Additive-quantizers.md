@@ -1,4 +1,3 @@
-# Additive Quantizers
 
 An additive quantizer approximates a vector x in dimension d as 
 
@@ -20,7 +19,7 @@ The product quantization can be considered as a special case of additive quantiz
 
 A good introduction to additive quantization is [Additive quantization for extreme vector compression](https://www.cv-foundation.org/openaccess/content_cvpr_2014/html/Babenko_Additive_Quantization_for_2014_CVPR_paper.html), Babenko and Lempitsky, CVPR'14.
 
-## Faiss implementation
+# Faiss implementation
 
 The Faiss implementation is based on the [`AdditiveQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/AdditiveQuantizer.h) object.
 
@@ -31,7 +30,7 @@ The decoding of an additive quantizer is unambiguous.
 However there is no simple method to train an additive quantizer. 
 Therefore, Faiss contains two implementations of additive quantizers: the Residual Quantizer and the Local Search Quantizer. 
 
-### The residual quantizer 
+## The residual quantizer 
 
 The Faiss residual quantizer is in the [`ResidualQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h) object. 
 
@@ -47,7 +46,7 @@ The beam size is given by the `max_beam_size` field of `ResidualQuantizer`: the 
 At training time, the tables are trained sequentially by k-means at each step. The `max_beam_size` is also used for that. 
 The `ResidualQuantizer` supports a version of k-means that starts training in a lower dimension, as described in ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong et al, AAAI'15.
 
-### The Local Search Quantizer
+## The Local Search Quantizer
 
 The LSQ quantizer is from ["LSQ++: Lower running time and higher recall in multi-codebook quantization"](https://openaccess.thecvf.com/content_ECCV_2018/html/Julieta_Martinez_LSQ_lower_runtime_ECCV_2018_paper.html), Julieta Martinez, et al. ECCV 2018. 
 It is implemented in the [`LocalSearchQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/LocalSearchQuantizer.h) object.
@@ -57,7 +56,7 @@ The parameter that determines the speed vs. accuracy tradeoff is the number of o
 
 The Faiss LSQ implementation is limited to constant codebook sizes K_1 = ... = K_M.
 
-## As a codec 
+# As a codec 
 
 The simplest usage of the additive quantizers is as codecs. 
 Like other Faiss codecs, they have a `compute_codes` function and a `decode` function. 
@@ -66,18 +65,18 @@ Since encoding is approximate and iterative, the tradeoff between them is mainly
 
 In the following, we compare different quantizers in terms of reconstruction error and recall for symmetric comparison. 
 
-### Comparison of the additive quantizer options
+## Comparison of the additive quantizer options
 
 TODO  Deep1M, SIFT1M, 8x8 6x10 5x12, PQ RQ LSQ
 
 
-## Flat indexes
+# Flat indexes
 
 Additive quantizers can be used to do compressed-domain distance comparisons to do efficient comparisons between one query and many encoded vectors. 
 The flat indexes are implemented in `IndexAdditiveQuantizer`, parent class of `IndexResidualQuantizer` and `IndexLSQ`.
 The search function depends only on the additive quantization decoder, therefore it is in common between the two child classes.
 
-### LUT implementation 
+## LUT implementation 
 
 For a given query q, it is possible to precompute look-up tables 
 
@@ -87,7 +86,7 @@ Then the dot product with x' encoded as [i_1,..., i_M] is:
 
   <q, x> ~= <q, x'> = LUT_1(i_1) + ... + LUT_m(i_M)
 
-### The issue with L2 search and storing the norm
+## The issue with L2 search and storing the norm
 
 LUTs cannot be used directly to compute L2 distances. However, 
 
@@ -104,14 +103,14 @@ It can take the following values:
 
 - `ST_norm_float`, `ST_norm_qint8`, `ST_norm_qint4`: use various levels of compression
 
-### Evaluation
+## Evaluation
 
 TODO evaluate the accuracy of ST_decompress vs. ST_norm_float and friends on SIFT1M with IndexResidual and IndexLSQ
 
 
 
 
-## IVF indexes with additive quantizer codes 
+# IVF indexes with additive quantizer codes 
 
 The additive quantizers can be used as a drop-in replacement for product or scalar quantization: 
 the database vectors x are then stored in different buckets, as determined by a first-level coarse quantizer. 
@@ -122,14 +121,38 @@ In addition, each bucket is associated to a centroid c given by the coarse quant
 Is usually more accurate to encode the residual vector x-c since it usually has a lower norm. 
 The flag `by_residual` determines whether the vector is stored directly or by residual. 
 
-### Evaluation 
+## Evaluation 
 
 TODO evaluate IndexIVFResidual and IndexIVFLSQ vs. IndexIVFPQ in terms of accuracy vs. distance computations because IVFAdditiveQuantizer is not well optimized for speed 
 
-## Coarse quantizers 
+# Coarse quantizers 
+
+Every quantizer has a set of reproduction values, ie. the span of elements that it can decode. 
+If the number of values is not too large, they can be considered as a set of centroids. 
+By performing nearest-neighbor search in the set of centroids, we obtain a coarse quantizer for an IVF index. 
+
+Visiting nprobe > 1 buckets is supported naturally by searching for the nprobe nearest centroids. 
+
+Compared to a "flat" coarse quantizer, the accuracy is a bit lower. 
+However, the assignment is more efficient and the coarse quantizer codebook is much more compact. 
+
+The coarse quantizer versions are `AdditiveCoarseQuantizer` and its children `ResidualCoarseQuantizer` and `LSQCoarseQuantizer`. 
+
+## Evaluation 
+
+TODO comparison on 1M vectors / 262k centroids with IMI, IVF_HSNW 
 
 
+## Splitting a residual quantizer into prefix and suffix
 
+There is a special property of residual quantizers: a flat IndexResidual can be converted without re-encoding into an IndexIVFResidual. 
+This works as follows: 
 
+- codes are split into a prefix and a suffix, for example [i_1,..,i_3] and [i_4,...,i_M]
 
-### Splitting a residual quantizer into prefix and suffix
+- the residual codec is split into a `ResidualCoarseQuantizer` for the first 3 codebooks and an IndexIVFResidual for the remaining M-3 ones.
+
+- the codes [i_4, ... , i_M] are stored in the inverted lists 
+
+At search time, the distances computed are equivalent to the flat IndexResidual, except that the search can be performed in a non-exhaustive way. 
+
