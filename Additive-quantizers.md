@@ -45,11 +45,11 @@ To avoid the local minima, the encoder maintains a beam of possible codes and pi
 The beam size is given by the `max_beam_size` field of `ResidualQuantizer`: the larger the more accurate, but also the slower.  
 
 At training time, the tables are trained sequentially by k-means at each step. The `max_beam_size` is also used for that. 
-The `ResidualQuantizer` supports a version of k-means that starts training in a lower dimension. 
+The `ResidualQuantizer` supports a version of k-means that starts training in a lower dimension, as described in ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong et al, AAAI'15.
 
 ### The Local Search Quantizer
 
-
+The LSQ quantizer is from ["LSQ++: Lower running time and higher recall in multi-codebook quantization"](https://openaccess.thecvf.com/content_ECCV_2018/html/Julieta_Martinez_LSQ_lower_runtime_ECCV_2018_paper.html), Julieta Martinez, et al. ECCV 2018. 
 
 ## As a codec 
 
