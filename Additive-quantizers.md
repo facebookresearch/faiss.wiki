@@ -66,6 +66,7 @@ Since encoding is approximate and iterative, the tradeoff between them is mainly
 
 In the following, we compare different quantizers in terms of reconstruction error and recall for symmetric comparison. 
 
+### Comparison of the additive quantizer options
 
 TODO  Deep1M, SIFT1M, 8x8 6x10 5x12, PQ RQ LSQ
 
@@ -99,13 +100,36 @@ It can take the following values:
 
 - `ST_decompress`: no norm stored, decompress database vector at runtime
 
-- `ST_LUT_nonorm`: just treat ||x'|| = 0 (may be OK for normalized vectors
+- `ST_LUT_nonorm`: just treat ||x'|| = 0 (may be OK for normalized vectors)
 
 - `ST_norm_float`, `ST_norm_qint8`, `ST_norm_qint4`: use various levels of compression
 
+### Evaluation
 
+TODO evaluate the accuracy of ST_decompress vs. ST_norm_float and friends on SIFT1M with IndexResidual and IndexLSQ
+
+
+
+
+## IVF indexes with additive quantizer codes 
+
+The additive quantizers can be used as a drop-in replacement for product or scalar quantization: 
+the database vectors x are then stored in different buckets, as determined by a first-level coarse quantizer. 
+
+This is implemented in the objects `IndexIVFAdditiveQuantizer`, `IndexIVFResidual` and `IndexIVFLSQ`.
+
+In addition, each bucket is associated to a centroid c given by the coarse quantizer. 
+Is usually more accurate to encode the residual vector x-c since it usually has a lower norm. 
+The flag `by_residual` determines whether the vector is stored directly or by residual. 
+
+### Evaluation 
+
+TODO evaluate IndexIVFResidual and IndexIVFLSQ vs. IndexIVFPQ in terms of accuracy vs. distance computations because IVFAdditiveQuantizer is not well optimized for speed 
 
 ## Coarse quantizers 
 
 
-## IVF indexes with additive quantizer codes 
+
+
+
+### Splitting a residual quantizer into prefix and suffix
