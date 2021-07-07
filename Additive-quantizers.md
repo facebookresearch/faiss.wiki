@@ -91,6 +91,7 @@ The regime is in 8x8 bits (64 bits total)
 
 TODO  Deep1M, SIFT1M, 8x8 6x10 5x12, PQ RQ LSQ
 
+Data from [this gist](https://gist.github.com/mdouze/50960105bf22af88facc916a4e1ab121)
 
 # Flat indexes
 
