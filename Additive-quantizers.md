@@ -13,7 +13,7 @@ It is of size
 
    ceil(log_2(K_1)) + ... + ceil(log_2(K_M)). 
 
-As usual with data-adaptive quantizers, the tables T_1, ..., T_M are computed from a training set. 
+As usual with data-adaptive quantizers, the tables T_1, ..., T_M are learned on a training set. 
 
 The product quantization can be considered as a special case of additive quantization where only a sub-vector of size d/M is non-zero in each table T_m. 
 
