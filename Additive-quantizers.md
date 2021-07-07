@@ -59,11 +59,26 @@ The Faiss LSQ implementation is limited to constant codebook sizes K_1 = ... = K
 
 ## As a codec 
 
-The 
+The simplest usage of the additive quantizers is as codecs. 
+Like other Faiss codecs, they have a `compute_codes` function and a `decode` function. 
+
+Since encoding is approximate and iterative, the tradeoff between them is mainly on encoding time vs. accuracy. 
+
+In the following, we compare different quantizers in terms of reconstruction error and recall for symmetric comparison. 
 
 
-## At search time 
+TODO  Deep1M, SIFT1M, 8x8 6x10 5x12, PQ RQ LSQ
+
+
+## Additive flat indexes
+
+
 
 ### LUT implementation 
 
 ### The issue with L2 search and storing the norm
+
+## Additive coarse quantizers 
+
+
+## IndexIVF with additive quantizer codes 
