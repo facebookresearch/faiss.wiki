@@ -50,8 +50,16 @@ The `ResidualQuantizer` supports a version of k-means that starts training in a 
 ### The Local Search Quantizer
 
 The LSQ quantizer is from ["LSQ++: Lower running time and higher recall in multi-codebook quantization"](https://openaccess.thecvf.com/content_ECCV_2018/html/Julieta_Martinez_LSQ_lower_runtime_ECCV_2018_paper.html), Julieta Martinez, et al. ECCV 2018. 
+It is implemented in the [`LocalSearchQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/LocalSearchQuantizer.h) object.
+
+At encoding time, LSQ starts from a random encoding of the vector and proceeds to a simulated annealing optimization to optimize the codes. 
+The parameter that determines the speed vs. accuracy tradeoff is the number of optimization steps `encode_ils_iters`. 
+
+The Faiss LSQ implementation is limited to constant codebook sizes K_1 = ... = K_M.
 
 ## As a codec 
+
+The 
 
 
 ## At search time 
