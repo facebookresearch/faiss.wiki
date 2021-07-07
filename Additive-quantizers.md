@@ -1,3 +1,5 @@
+[This page is Work In Progress and depends on a PR that has not been merged yet]
+
 
 An additive quantizer approximates a vector x in dimension d as 
 
@@ -66,6 +68,26 @@ Since encoding is approximate and iterative, the tradeoff between them is mainly
 In the following, we compare different quantizers in terms of reconstruction error and recall for symmetric comparison. 
 
 ## Comparison of the additive quantizer options
+
+We compare the additive quantizer options on the SIFT1M dataset. 
+The results are compareable with the [Codec benchmarks](https://github.com/facebookresearch/faiss/wiki/Vector-codec-benchmarks#sift1m).
+The regime is in 8x8 bits (64 bits total)
+
+| quantizer | train time | parameters | encoding time | reconstruction error | 1-recall@1 | 
+|-----------|------------|------------|---------------|----------------------|------------| 
+| ProductQuantizer |9.0  |            | 2.4         | 23742.8              | 0.1301     | 
+| ResidualQuantizer| 124.7 | beam_size=1 | 8.4  | 25089.0 | 0.1233 | 
+|                  |       | beam_size=2 | 11.7 | 23370.7 | 0.1395 | 
+|                  |       | beam_size=4 | 27.9 | 22217.8 | 0.1531 | 
+|                  |       | beam_size=8 | 60.0 | 21474.0 | 0.1560 | 
+|                  |       | beam_size=16| 174.4| 21011.0 | 0.1641 | 
+| LocalSearchQuantizer| 839.5 | encode_ils_iters=2 | 95.2  | 20257.0 | 0.1381 | 
+|                     |       | encode_ils_iters=3 | 140.1 | 19547.0 | 0.1492 | 
+|                     |       | encode_ils_iters=4 | 167.0 | 19084.2 | 0.1589 | 
+|                     |       | encode_ils_iters=8 | 330.8 | 18097.2 | 0.1727 | 
+|                     |       | encode_ils_iters=12| 506.0 | 17619.9 | 0.1710 |
+
+
 
 TODO  Deep1M, SIFT1M, 8x8 6x10 5x12, PQ RQ LSQ
 
