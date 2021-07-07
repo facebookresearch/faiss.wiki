@@ -2,7 +2,7 @@
 
 An additive quantizer approximates a vector x in dimension d as 
 
-   x ~= T_1(i_1) + ... + T_M(i_M)
+   x ~= x' = T_1(i_1) + ... + T_M(i_M)
 
 where T_m is a table of d-dimensional vectors indexed by i_m. 
 The size of table m is K_m. 
@@ -70,15 +70,42 @@ In the following, we compare different quantizers in terms of reconstruction err
 TODO  Deep1M, SIFT1M, 8x8 6x10 5x12, PQ RQ LSQ
 
 
-## Additive flat indexes
+## Flat indexes
 
-
+Additive quantizers can be used to do compressed-domain distance comparisons to do efficient comparisons between one query and many encoded vectors. 
+The flat indexes are implemented in `IndexAdditiveQuantizer`, parent class of `IndexResidualQuantizer` and `IndexLSQ`.
+The search function depends only on the additive quantization decoder, therefore it is in common between the two child classes.
 
 ### LUT implementation 
 
+For a given query q, it is possible to precompute look-up tables 
+
+  LUT_m(i) = <T_m(i), q> for all m=1..M and i=1..K_m
+
+Then the dot product with x' encoded as [i_1,..., i_M] is: 
+
+  <q, x> ~= <q, x'> = LUT_1(i_1) + ... + LUT_m(i_M)
+
 ### The issue with L2 search and storing the norm
 
-## Additive coarse quantizers 
+LUTs cannot be used directly to compute L2 distances. However, 
+
+  ||q - x'||^2 = ||q||^2 + ||x'||^2 - <q, x'>
+
+Therefore if the norm of ||x'|| is stored, the distances can be computed. 
+This is determined by the `search_type` field in the `AdditiveQuantizer` object. 
+
+It can take the following values: 
+
+- `ST_decompress`: no norm stored, decompress database vector at runtime
+
+- `ST_LUT_nonorm`: just treat ||x'|| = 0 (may be OK for normalized vectors
+
+- `ST_norm_float`, `ST_norm_qint8`, `ST_norm_qint4`: use various levels of compression
 
 
-## IndexIVF with additive quantizer codes 
+
+## Coarse quantizers 
+
+
+## IVF indexes with additive quantizer codes 
