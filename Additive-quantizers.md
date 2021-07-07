@@ -2,15 +2,21 @@
 
 An additive quantizer approximates a vector x in dimension d as 
 
-x ~= T_1(i_1) + ... + T_M(i_M)
+   x ~= T_1(i_1) + ... + T_M(i_M)
 
 where T_m is a table of d-dimensional vectors indexed by i_m. 
 The size of table m is K_m. 
-The code that is stored to represent x is [i_1,..., i_M]. It is of size ceil(log_2(K_1)) + ... + ceil(log_2(K_M)). 
+The code that is stored to represent x is 
 
-As usual with data-adaptive quantizers, the tables T_1, ..., T_M are determined on a training set. 
+   [i_1,..., i_M]. 
 
-The product quantization can be considered as a special case of additive quantization where only a subvector of size d/M is non-zero in table T_m. 
+It is of size 
+
+   ceil(log_2(K_1)) + ... + ceil(log_2(K_M)). 
+
+As usual with data-adaptive quantizers, the tables T_1, ..., T_M are computed from a training set. 
+
+The product quantization can be considered as a special case of additive quantization where only a sub-vector of size d/M is non-zero in each table T_m. 
 
 A good introduction to additive quantization is [Additive quantization for extreme vector compression](https://www.cv-foundation.org/openaccess/content_cvpr_2014/html/Babenko_Additive_Quantization_for_2014_CVPR_paper.html), Babenko and Lempitsky, CVPR'14.
 
@@ -22,12 +28,24 @@ The Faiss implementation imposes that K_m is a power of two.
 It does not in general impose that the K_m's are all identical. 
 
 The decoding of an additive quantizer is unambiguous. 
-However there is no universal 
-
-
+However there is no simple method to train an additive quantizer. 
+Therefore, Faiss contains two implementations of additive quantizers: the Residual Quantizer and the Local Search Quantizer. 
 
 ### The residual quantizer 
 
+The Faiss residual quantizer is in the [`ResidualQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h) object. 
+
+In a residual quantizer, the encoding is sequential. 
+At stage m of the encoding of x, the encoder picks the entry that best reconstructs the residual of vector x w.r.t. the previous encoding steps:
+
+  i_m = argmin_j || T_m(j) - (x - T_1(i_1) + ... + T_{m-1}(i_{m-1})) ||^2 
+
+This is a greedy approach, which tends to get trapped in local minima.
+To avoid the local minima, the encoder maintains a beam of possible codes and picks the best code at stage M. 
+The beam size is given by the `max_beam_size` field of `ResidualQuantizer`: the larger the more accurate, but also the slower.  
+
+At training time, the tables are trained sequentially by k-means at each step. The `max_beam_size` is also used for that. 
+The `ResidualQuantizer` supports a version of k-means that starts training in a lower dimension. 
 
 ### The Local Search Quantizer
 
