@@ -28,7 +28,9 @@ This is all what Faiss is about. It can also:
 
 - return all elements that are within a given radius of the query point (range search)
 
-- store the index on disk rather than in RAM.
+- store the index on disk rather than in RAM
+
+- index binary vectors rather than floating-point vectors.
 
 # Research foundations of Faiss
 
@@ -51,6 +53,8 @@ Faiss is based on years of research. Most notably it implements:
 * The HNSW indexing method from ["Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs"](https://arxiv.org/abs/1603.09320), Malkov & al., ArXiv 1603.09320, 2016
 
 * The in-register vector comparisons from ["Quicker ADC : Unlocking the Hidden Potential of Product Quantization with SIMD"](https://arxiv.org/abs/1812.09162), André et al, PAMI'19, also used in ["Accelerating Large-Scale Inference with Anisotropic Vector Quantization"](https://arxiv.org/abs/1908.10396), Guo, Sun et al, ICML'20.
+
+* The binary multi-index hashing method from ["Fast Search in Hamming Space with Multi-Index Hashing"](http://www.cs.toronto.edu/~norouzi/research/papers/multi_index_hashing.pdf), Norouzi et al, CVPR’12.
 
 * The graph-based indexing method NSG from ["Fast Approximate Nearest Neighbor Search With The Navigating Spreading-out Graph"](https://arxiv.org/abs/1707.00143), Cong Fu et al, VLDB 2019.
 
