@@ -82,7 +82,7 @@ Data from [this gist](https://gist.github.com/mdouze/74e9de764e49c66714ba16e4eb1
 # Flat indexes
 
 Additive quantizers can be used to do compressed-domain distance comparisons to do efficient comparisons between one query and many encoded vectors. 
-The flat indexes are implemented in `IndexAdditiveQuantizer`, parent class of `IndexResidualQuantizer` and `IndexLSQ`.
+The flat indexes are implemented in `IndexAdditiveQuantizer`, parent class of `IndexResidualQuantizer` and `IndexLocalSearchQuantizer`.
 The search function depends only on the additive quantization decoder, therefore it is in common between the two child classes.
 
 ## LUT implementation 
@@ -114,7 +114,7 @@ It can take the following values:
 
 ## Evaluation
 
-TODO evaluate the accuracy of ST_decompress vs. ST_norm_float and friends on SIFT1M with IndexResidual and IndexLSQ
+TODO evaluate the accuracy of ST_decompress vs. ST_norm_float and friends on SIFT1M with IndexResidualQuantizer and IndexLocalSearchQuantizer.
 
 
 
@@ -124,7 +124,7 @@ TODO evaluate the accuracy of ST_decompress vs. ST_norm_float and friends on SIF
 The additive quantizers can be used as a drop-in replacement for product or scalar quantization: 
 the database vectors x are then stored in different buckets, as determined by a first-level coarse quantizer. 
 
-This is implemented in the objects `IndexIVFAdditiveQuantizer`, `IndexIVFResidual` and `IndexIVFLSQ`.
+This is implemented in the objects `IndexIVFAdditiveQuantizer`, `IndexIVFResidualQuantizer` and `IndexIVFLocalSearchQuantizer`.
 
 In addition, each bucket is associated to a centroid c given by the coarse quantizer. 
 Is usually more accurate to encode the residual vector x-c since it usually has a lower norm. 
@@ -132,7 +132,7 @@ The flag `by_residual` determines whether the vector is stored directly or by re
 
 ## Evaluation 
 
-TODO evaluate IndexIVFResidual and IndexIVFLSQ vs. IndexIVFPQ in terms of accuracy vs. distance computations because IVFAdditiveQuantizer is not well optimized for speed 
+TODO evaluate IndexIVFResidualQuantizer and IndexIVFLocalSearchQuantizer vs. IndexIVFPQ in terms of accuracy vs. distance computations because IVFAdditiveQuantizer is not well optimized for speed 
 
 # Coarse quantizers 
 
