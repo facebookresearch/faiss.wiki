@@ -42,6 +42,8 @@ Other packages:
 
 - EFANNA, a k-NN graph construction method that can use Faiss: https://github.com/ZJULearning/efanna_graph
 
+- Autofaiss, a library from Criteo that automatically selects a Faiss index: https://github.com/criteo/autofaiss
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
