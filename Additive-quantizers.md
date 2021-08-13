@@ -47,7 +47,8 @@ The beam size is given by the `max_beam_size` field of `ResidualQuantizer`: the 
 
 At training time, the tables are trained sequentially by k-means at each step. The `max_beam_size` is also used for that. 
 The `ResidualQuantizer` supports a version of k-means that starts training in a lower dimension, as described in ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong et al, AAAI'15.
-We found that this k-means implementation was more useful for residual quantizer training than for general k-means.
+We found that this k-means implementation was more useful for residual quantizer training than for k-means used in non-recursive settings (like IVF training).
+The alternative k-means is implemented in the [`ProgressiveDimClustering`](https://github.com/facebookresearch/faiss/blob/master/faiss/Clustering.h#L142) object.
 
 ## The Local Search Quantizer
 
