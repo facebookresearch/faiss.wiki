@@ -11,7 +11,7 @@ The code that is stored to represent x is
 
    [i_1,..., i_M]. 
 
-It is of size 
+It is of size (in bits)
 
    ceil(log_2(K_1)) + ... + ceil(log_2(K_M)). 
 
