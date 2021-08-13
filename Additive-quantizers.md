@@ -29,12 +29,12 @@ The Faiss implementation imposes that K_m is a power of two.
 It does not in general impose that the K_m's are all identical. 
 
 The decoding of an additive quantizer is unambiguous. 
-However there is no simple method to train an additive quantizer. 
+However there is no simple method to (1) train an additive quantizer and (2) perform the encoding. 
 Therefore, Faiss contains two implementations of additive quantizers: the Residual Quantizer and the Local Search Quantizer. 
 
 ## The residual quantizer 
 
-The Faiss residual quantizer is in the [`ResidualQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h) object. 
+The Faiss residual quantizer is in the [`ResidualQuantizer`] (https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h) object. 
 
 In a residual quantizer, the encoding is sequential. 
 At stage m of the encoding of x, the encoder picks the entry that best reconstructs the residual of vector x w.r.t. the previous encoding steps:
@@ -47,6 +47,7 @@ The beam size is given by the `max_beam_size` field of `ResidualQuantizer`: the 
 
 At training time, the tables are trained sequentially by k-means at each step. The `max_beam_size` is also used for that. 
 The `ResidualQuantizer` supports a version of k-means that starts training in a lower dimension, as described in ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong et al, AAAI'15.
+We found that this k-means implementation was more useful for residual quantizer training than for general k-means.
 
 ## The Local Search Quantizer
 
