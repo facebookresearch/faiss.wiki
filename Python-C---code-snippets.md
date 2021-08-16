@@ -21,6 +21,11 @@ See [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219
 Use the function `faiss.contrib.inspect_tools.get_invlist`, or see this code: 
 [get_invlists.ipynb](https://gist.github.com/mdouze/b0a65aba70a64b00d6425b0e268a4c80)
 
+## How can I get the link structure of a HNSW index?
+
+See this code snippet: [demo_hnsw_struct.ipynb](https://gist.github.com/mdouze/7d5271e49a3d4b8c9c8d1eac8f4b9748)
+
+
 ## How can I merge normal ArrayInvertedLists?
 
 See [demo_merge_array_invertedlists.ipynb](https://gist.github.com/mdouze/7331e6fc1da2334f30706b9b9962068b)
