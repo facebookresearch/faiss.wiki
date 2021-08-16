@@ -24,7 +24,7 @@ Use the function `faiss.contrib.inspect_tools.get_invlist`, or see this code:
 ## How can I get the link structure of a HNSW index?
 
 See this code snippet: [demo_hnsw_struct.ipynb](https://gist.github.com/mdouze/7d5271e49a3d4b8c9c8d1eac8f4b9748)
-
+[alternative rendering](https://gist.github.com/mdouze/42c10ff901970d94ddb1cc182e392f2a).
 
 ## How can I merge normal ArrayInvertedLists?
 
