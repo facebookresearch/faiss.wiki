@@ -275,7 +275,13 @@ Visiting nprobe > 1 buckets is supported naturally by searching for the nprobe n
 Compared to a "flat" coarse quantizer, the accuracy is a bit lower. 
 However, the assignment is more efficient and the coarse quantizer codebook is much more compact. 
 
-The coarse quantizer versions are `AdditiveCoarseQuantizer` and its children `ResidualCoarseQuantizer` and `LSQCoarseQuantizer`. 
+The coarse quantizer versions are `AdditiveCoarseQuantizer` and its children `ResidualCoarseQuantizer` and `LocalSearchCoarseQuantizer`. 
+
+When searching with L2 distance, both coarse quantizers store the norms of all centroids. 
+The `ResidualCoarseQuantizer` uses beam search by default to find the nearest centroids. 
+The size of the beam is beam_factor * nprobe (`beam_factor` is a field of `ResidualCoarseQuantizer`). 
+If the beam_factor is set to a negative value, then exhaustive search is used. 
+`LocalSearchCoarseQuantizer` always uses exhaustive search.
 
 ## Evaluation 
 
