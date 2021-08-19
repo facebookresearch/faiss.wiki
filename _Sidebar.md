@@ -36,6 +36,8 @@
 
 [Special operations on indexes](Special-operations-on-indexes)
 
+[Additive quantizers](Additive-quantizers)
+
 ## GPU Faiss
 
 [GPU overview](Faiss-on-the-GPU)
