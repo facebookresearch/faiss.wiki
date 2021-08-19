@@ -34,7 +34,7 @@ Therefore, Faiss contains two implementations of additive quantizers: the Residu
 
 ## The residual quantizer 
 
-The Faiss residual quantizer is in the [`ResidualQuantizer`] (https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h) object. 
+The Faiss residual quantizer is in the [`ResidualQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h) object. 
 
 In a residual quantizer, the encoding is sequential. 
 At stage m of the encoding of x, the encoder picks the entry that best reconstructs the residual of vector x w.r.t. the previous encoding steps:
