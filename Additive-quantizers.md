@@ -138,21 +138,7 @@ It can take the following values:
 
 ## Evaluation
 
-For datasets of scale 1M elements, we keep the coarse quantizer the same (Flat, 1024 centroids). 
-Then we compare the speed vs. accuracy tradeoff of the IVF variants.
-
-### Comparison of LSQ and residual quantizer
-
-![](img/AQ_IVF_sift1M.png)
-![](img/AQ_IVF_deep1M.png)
-
-### residual quantizer with look-up tables
-
-![](img/AQ_IVF_sift1M_LUT.png)
-![](img/AQ_IVF_deep1M_LUT.png)
-
-
-
+TODO 
 
 # IVF indexes with additive quantizer codes 
 
@@ -167,7 +153,45 @@ The flag `by_residual` determines whether the vector is stored directly or by re
 
 ## Evaluation 
 
-TODO evaluate IndexIVFResidualQuantizer and IndexIVFLocalSearchQuantizer vs. IndexIVFPQ in terms of accuracy vs. distance computations because IVFAdditiveQuantizer is not well optimized for speed 
+
+For datasets of scale 1M elements, we keep the coarse quantizer the same (Flat, 1024 centroids). 
+Then we compare the speed vs. accuracy tradeoff of the IVF variants, varying the `nprobe` parameter. 
+We also indicate the addition time, because as before the encoding time can be a limiting factor.
+See [The index factory](https://github.com/facebookresearch/faiss/wiki/The-index-factory) for an explanation of the quantizer strings.
+
+### Comparison of LSQ and residual quantizer
+
+![](img/AQ_IVF_sift1M.png)
+![](img/AQ_IVF_deep1M.png)
+
+Observations: 
+
+- IVF PQ is faster than the additive quantizer variants. This is mainly because the precomputed tables options is not implemented for the additive quantizers yet. 
+
+- for the additive quantizers we fixed the size to 7x8 bits plus 8 bits of norm (qint8), so that the total size is 64 bits like PQ8x8. 
+Suprisingly, the exact encoding of the vectors (_Nfloat) is not necessarily better than quantizing it to 8 bits (_Nqint8)
+
+- The additive quantizer options have a significant advantage in terms of accuracy.
+
+- LSQ addition is faster than for the residual quantizers.
+
+In this experiment the residual quantizer beam size was fixed at 30. 
+In the following we vary this parameter.
+
+### residual quantizer with look-up tables
+
+Here we enable LUTs, with `use_beam_LUT=1`. 
+Then we vary the beam size (hence the BSx suffix).
+
+![](img/AQ_IVF_sift1M_LUT.png)
+![](img/AQ_IVF_deep1M_LUT.png)
+
+Observations: 
+
+- enabling look-up tables makes RQ encoding much faster
+
+- the largest beam is not necessarily the most accurate. 
+
 
 # Coarse quantizers 
 
