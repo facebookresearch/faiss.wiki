@@ -279,10 +279,27 @@ The coarse quantizer versions are `AdditiveCoarseQuantizer` and its children `Re
 
 ## Evaluation 
 
-TODO comparison on 1M vectors / 262k centroids with IMI, IVF_HSNW 
+We compare four coarse quantization options: a flat quantizer, an IMI (inverted multi-index) quantizer and the residual coarse quantizer. 
 
-[]
+The fourth option is a 2-level quantization. This is one very simple approach was suggested to me by Harsha Simhadri, from Microsoft, who organizes the [billion-scale ANN challenge](https://big-ann-benchmarks.com/). It simply consists in doing a two-level hierachical clustering to obtain the centroids. However, the centroids are then considered in a full table (ie. there is no hierarchical routing at assignment time).
 
+Each experiment runs an IndexIVFFlat with different quantizers that all produce nlist = 128^2 = 16384 centroids. At search time, different settings of nprobe obtain a tradeoff between the 1-recall@1 and the the number of distances computed (a reproducible proxy for search time).
+
+![](img/AQ_coarse_quant_bigann1M.png)
+![](img/AQ_coarse_quant_deep1M.png)
+
+Observations: 
+
+- flat quantization and 2-level clustering the best options, but they require to store all centroids. 
+Among the "compact" options, RCQ is significantly more accurate than IMI.
+
+- The training times are indicated. This is a small scale experiment, the training time grows quadratically for the flat index (that is already the slowest).
+
+- For the 2-level clustering and the flat options the full set of centroids needs to be searched at addition time. It is usual to do this with a HNSW index on top of the centroids. However, in this small-scale case, the HNSW index is so accurate that the difference with the curves is not visible.
+
+
+
+Evaluation code: [large_coarse_quantizer.ipynb](https://gist.github.com/mdouze/4d8cd80b97eee9db2225133d4e931cc6)
 
 ## Splitting a residual quantizer into prefix and suffix
 
