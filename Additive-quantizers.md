@@ -138,7 +138,18 @@ It can take the following values:
 
 ## Evaluation
 
-TODO evaluate the accuracy of ST_decompress vs. ST_norm_float and friends on SIFT1M with IndexResidualQuantizer and IndexLocalSearchQuantizer.
+For datasets of scale 1M elements, we keep the coarse quantizer the same (Flat, 1024 centroids). 
+Then we compare the speed vs. accuracy tradeoff of the IVF variants.
+
+### Comparison of LSQ and residual quantizer
+
+![](img/AQ_IVF_sift1M.png)
+![](img/AQ_IVF_deep1M.png)
+
+### residual quantizer with look-up tables
+
+![](img/AQ_IVF_sift1M_LUT.png)
+![](img/AQ_IVF_deep1M_LUT.png)
 
 
 
