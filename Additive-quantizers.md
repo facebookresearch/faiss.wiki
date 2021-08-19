@@ -1,4 +1,4 @@
-[This page is Work In Progress and depends on a PR that has not been merged yet]
+[This page is Work In Progress and depends on a PR #1961 that has not been merged yet]
 
 
 An additive quantizer approximates a vector x in dimension d as 
