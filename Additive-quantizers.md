@@ -281,6 +281,8 @@ The coarse quantizer versions are `AdditiveCoarseQuantizer` and its children `Re
 
 TODO comparison on 1M vectors / 262k centroids with IMI, IVF_HSNW 
 
+[]
+
 
 ## Splitting a residual quantizer into prefix and suffix
 
