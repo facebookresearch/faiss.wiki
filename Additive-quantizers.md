@@ -314,3 +314,4 @@ This works as follows:
 
 At search time, the distances computed are equivalent to the flat IndexResidual, except that the search can be performed in a non-exhaustive way. 
 
+This is tested in [test_residual_quantizer.TestIndexResidualQuantizer.test_equiv_rq](https://github.com/facebookresearch/faiss/blob/master/tests/test_residual_quantizer.py)
