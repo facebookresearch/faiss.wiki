@@ -264,7 +264,7 @@ Plot with: [this notebook](https://gist.github.com/mdouze/62bcfe432101eea3a09ab3
 </details>
 
 
-# Coarse quantizers 
+# Additive coarse quantizers 
 
 Every quantizer has a set of reproduction values, ie. the span of elements that it can decode. 
 If the number of values is not too large, they can be considered as a set of centroids. 
