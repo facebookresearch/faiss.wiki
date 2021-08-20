@@ -1,6 +1,3 @@
-[This page is Work In Progress and depends on a PR #1961 that has not been merged yet]
-
-
 An additive quantizer approximates a vector x in dimension d as 
 
    x ~= x' = T_1(i_1) + ... + T_M(i_M)
