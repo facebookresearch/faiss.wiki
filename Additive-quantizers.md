@@ -140,7 +140,7 @@ Then the dot product with x' encoded as [i_1,..., i_M] is:
 
 LUTs cannot be used directly to compute L2 distances. However, 
 
-  ||q - x'||^2 = ||q||^2 + ||x'||^2 - <q, x'>
+  ||q - x'||^2 = ||q||^2 + ||x'||^2 - 2 * <q, x'>
 
 Therefore if the norm of ||x'|| is stored, the distances can be computed. 
 This is determined by the `search_type` field in the `AdditiveQuantizer` object. 
