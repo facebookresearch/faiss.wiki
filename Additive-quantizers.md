@@ -69,7 +69,7 @@ In the following, we compare different quantizers in terms of reconstruction err
 ## Comparison of the additive quantizer options
 
 We compare the additive quantizer options on the Deep1M and Bigann1M datasets (bigann rather than SIFT1M because we need more than 100k training vectors). 
-The results are compareable with the [Codec benchmarks](https://github.com/facebookresearch/faiss/wiki/Vector-codec-benchmarks#sift1m).
+The results are in terms of average symmetric L2 encoding error, to be comparable with the [Codec benchmarks](https://github.com/facebookresearch/faiss/wiki/Vector-codec-benchmarks#sift1m).
 The regimes are in 64 bits and 128 bits.
 Since the limiting factor of additive quantizers is often the encoding time, we plot the accuracy vs. encoding time.
 The different operating points for a given codec are obtained by varying the `max_beam_size` parameters (for the residual quantizer) or the `encode_ils_iters` parameter (for the LSQ). 
