@@ -88,7 +88,7 @@ One can observe that:
 
 - the PQ variants (PQ and OPQ) are the fastest options by far
 
-- it is worthwhile to experiment with other sizes than the traditions 8-bit elementary quantizers. 
+- it is worthwhile to experiment with other sizes than the traditional 8-bit elementary quantizers. 
 Many interesting operating points are obtained with laerger vocabularies (although training time can be prohibitive)
 
 - for most use cases, the residual quantizer is better than LSQ
