@@ -63,6 +63,8 @@ You may be interested in:
 
 - Google's SCANN package (very fast!): https://github.com/google-research/google-research/tree/master/scann
 
+- Poeem (by JD.com): joint training of recommendation embeddings and index: https://github.com/jdcomsearch/poeem
+
 # To read & watch about Faiss
 
 - Faiss tips by @matsui528: https://github.com/matsui528/faiss_tips
