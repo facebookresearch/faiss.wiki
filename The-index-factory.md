@@ -34,8 +34,9 @@ These strings map to `VectorTransform` objects that can be applied on vectors be
 
 ## Non-exhaustive search components 
 
-Inverted files all inherit from `IndexIVF`. 
+Inverted files all inherit from `IndexIVF`.
 The non-exhaustive component specifies what the coarse quantizer (first parameter of the constructor) should be.
+The factory strings start with IVF or IMI, followed systematically by a comma and an encoding (see below)
 
 | String | Quantizer class | Number of centroids | Comments |
 |--------|------------|----------|-----------|
