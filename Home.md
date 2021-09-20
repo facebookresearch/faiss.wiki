@@ -60,7 +60,7 @@ Faiss is based on years of research. Most notably it implements:
 
 * The Local search quantization method from ["Revisiting additive quantization"](https://drive.google.com/file/d/1dDuv6fQozLQFS2AJoNNFGTH499QIp_vO/view), Julieta Martinez, et al. ECCV 2016 and ["LSQ++: Lower running time and higher recall in multi-codebook quantization"](https://openaccess.thecvf.com/content_ECCV_2018/html/Julieta_Martinez_LSQ_lower_runtime_ECCV_2018_paper.html), Julieta Martinez, et al. ECCV 2018.
 
-* The residual quantizer implementation from ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong et al, AAAI'15.
+* The residual quantizer implementation from ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong Liu et al, AAAI'15.
 
 A general paper about product quantization and related methods: ["A Survey of Product Quantization"](https://www.jstage.jst.go.jp/article/mta/6/1/6_2/_pdf), Yusuke Matsui, Yusuke Uchida, Hervé Jégou,
 Shin’ichi Satoh, ITE transactions on MTA, 2018. 
