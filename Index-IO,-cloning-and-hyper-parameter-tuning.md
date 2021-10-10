@@ -109,7 +109,7 @@ If a parameter is not recognized, `set_index_parameters` throws an exception.
 
 ## Example usage
 
-See `faiss/tests/demo_sift1M.cpp` for an example usage of auto-tuning. The output reads like: 
+See [`faiss/demos/demo_sift1M.cpp`](https://github.com/facebookresearch/faiss/blob/main/demos/demo_sift1M.cpp) for an example usage of auto-tuning. The output reads like: 
 
 ```
   0/500: cno=0 nprobe=1,ht=2 bounds [perf<=1.000 t>=0.000]  perf 0.000 t 0.061
