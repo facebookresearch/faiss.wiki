@@ -43,7 +43,7 @@ How to whiten data with Faiss and compute Mahalnobis distance: [demo_whitening.i
 
 ## How can I do max Inner Product search on indexes that support only L2?
 
-Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See  http://ulrichpaquet.com/Papers/SpeedUp.pdf section 3 that transforms inner product computations into L2 distance computations. 
+Vectors can be transformed by adding one dimension so that max IP search becomes equivalent to L2 search. See [Speeding up the xbox recommender system using a euclidean transformation for inner-product spaces, Bachrach et al, ACM conf on recommender systems, 2014](http://ulrichpaquet.com/Papers/SpeedUp.pdf) section 3 that transforms inner product computations into L2 distance computations. 
 See an implementation here [demo_IP_to_L2.ipynb](https://gist.github.com/mdouze/e4bdb404dbd976c83fe447e529e5c9dc).
 
 
