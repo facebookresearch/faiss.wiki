@@ -30,7 +30,7 @@ See this code snippet: [demo_hnsw_struct.ipynb](https://gist.github.com/mdouze/7
 
 See [demo_merge_array_invertedlists.ipynb](https://gist.github.com/mdouze/7331e6fc1da2334f30706b9b9962068b)
 
-## Faiss/pytorch interop: how can I use a PQ codec with without leaving the GPU?
+## Faiss/pytorch interop: how can I use a PQ codec without leaving the GPU?
 
 See [PQ_codec_pytorch.ipynb](https://gist.github.com/mdouze/94bd7a56d912a06ac4719c50fa5b01ac).
 
