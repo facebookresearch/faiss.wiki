@@ -46,7 +46,7 @@ Another type of methods is to use a graph between points and to a BFS on this gr
 
 3-level indexes have been used in "Searching in one billion vectors: re-rank with source coding”, Jegou & al., ICASSP’11 and is implemented as IVFPQR in Faiss. It does provide some improvement over IVFADC in terms of accuracy but is quite hard to tune. 
 
-From a pure encoding perspective, the most accurate methods do use non-orthogonal codebooks, i.e. sums of arbitrary vectors. However encoding is slow. The first paper to do this is "Additive quantization for extreme vector compression”, Babenko & Lempitsky, CVPR’14
+From a pure encoding perspective, the most accurate methods do use non-orthogonal codebooks, i.e. sums of arbitrary vectors. However encoding is slow. See [Additive quantizers](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers) on how to use that.
 
 ## How can I reproduce results from the original PQ paper?
 
