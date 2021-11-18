@@ -12,6 +12,9 @@ We also show plots of the symmetric search accuracy.
 The codecs we tested were chosen from a reasonable set of baselines. 
 It is possible that a bit more of fine-tuning can increase their performance. 
 
+These experiments have not been updated to include additive quantization options, which currently offer the best accuracy vs. memory usage tradeoffs. 
+Please refer to the [additive quantizers wiki](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers) for results on these. 
+
 # SIFT1M
 
 This is a very classical academic dataset of 1M SIFT vectors in 128D. The vectors come encoded as bytes, so it does not make sense to use more than 128 bytes to encode it. 
