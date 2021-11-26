@@ -3,7 +3,7 @@ It is intended to facilitate the construction of index structures, especially if
 The `index_factory` argument typically includes a preprocessing component, and inverted file and an encoding component. 
 This page summarizes the `index_factory` components and arguments.
 
-A formal definition of the factory strings in Backus–Naur form can be found here: [https://gist.github.com/mdouze/c3111d5f12d1308f5adf78dcd48cdf37](factory_string.bnf).
+A formal definition of the factory strings in Backus–Naur form can be found here: [factory_string.bnf](https://gist.github.com/mdouze/c3111d5f12d1308f5adf78dcd48cdf37).
 
 Examples: 
 
