@@ -185,4 +185,4 @@ Observations:
 
 The evaluation code is in [bench_standalone_codec.py](XXXX).
 
-The plots were produced with [this notebook](XXXX)
+The plots were produced with [this notebook](https://gist.github.com/mdouze/1d30c06f7c77fd983007636271cbc800)
