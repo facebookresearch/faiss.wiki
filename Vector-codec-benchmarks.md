@@ -183,6 +183,6 @@ Observations:
 - the lattice quantizer is very competitive in this setting. It obtains competitive accuracies with the PQ variants.
 
 
-The evaluation code is in [bench_standalone_codec.py](XXXX).
+The evaluation code is in [bench_standalone_codec.py](https://gist.github.com/mdouze/39fad49ae4a1d7888d10d21115f4ce73) with driver script [run_on_cluster.bash](https://gist.github.com/mdouze/b4d7920d31f706aca350c1fa4d8aec3e).
 
 The plots were produced with [this notebook](https://gist.github.com/mdouze/1d30c06f7c77fd983007636271cbc800)
