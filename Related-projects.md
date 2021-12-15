@@ -44,6 +44,8 @@ Other packages:
 
 - Autofaiss, a library from Criteo that automatically selects a Faiss index: https://github.com/criteo/autofaiss
 
+- Managed Faiss, a service built on top of Faiss with higher level functionalities: https://www.pinecone.io/managed-faiss
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
@@ -55,18 +57,26 @@ You may be interested in:
 
 - Annoy (Approximate Nearest Neighbors in C++/Python): https://github.com/spotify/annoy
 
-- Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks
-
-- Another benchmark: https://github.com/matsui528/annbench
-
 - A promising GPU index here (vaporware as of 2020-01-20): https://github.com/cgtuebingen/ggnn 
 
 - Google's SCANN package (very fast!): https://github.com/google-research/google-research/tree/master/scann
 
 - Poeem (by JD.com): joint training of recommendation embeddings and index: https://github.com/jdcomsearch/poeem
 
+- Weaviate: a text indexing service with a custom HNSW implementation https://www.semi.technology/developers/weaviate/current/vector-index-plugins/
+
+# Benchmarks
+
+- Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks
+
+- Another benchmark: https://github.com/matsui528/annbench
+
+- The billion-scale approximate nearest neighbor challenge: https://big-ann-benchmarks.com/ (Faiss was used as a baseline and is integrated into the winner solution of Track 1)
+
 # To read & watch about Faiss
 
 - Faiss tips by @matsui528: https://github.com/matsui528/faiss_tips
 
 - Faiss presentation at the Milvus summit (nov 2020): https://www.youtube.com/watch?v=Un1Q92lfhPM
+
+- a less terse tutorial than Faiss' official one: https://www.pinecone.io/learn/faiss-tutorial/
