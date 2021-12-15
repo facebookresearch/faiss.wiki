@@ -67,7 +67,7 @@ You may be interested in:
 
 # Benchmarks
 
-- Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks
+- Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks (The benchmark is notoriously outdated even w.r.t. accepted PRs)
 
 - Another benchmark: https://github.com/matsui528/annbench
 
