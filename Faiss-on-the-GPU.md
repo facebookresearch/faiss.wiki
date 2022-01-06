@@ -97,7 +97,7 @@ Multiple device support can be obtained by:
 
 This is done automatically when transferring an index to GPU with `index_cpu_to_gpu_multiple`. 
 By default, it builds an `IndexReplicas`. 
-To build an `IndexShards` instead, pass a `GpuMultipleClonerOptions` argument with the field `shards` set to `true`.
+To build an `IndexShards` instead, pass a `GpuMultipleClonerOptions` argument with the field `shard` set to `true`.
 
 
 ## Performance
