@@ -165,7 +165,7 @@ ie. the clustering is 8.2x times faster than with an exhaustive assignment, with
 There is an efficient 4-bit PQ implementation in Faiss. 
 We compare the Faiss fast-scan implementation with Google's [SCANN](https://github.com/google-research/google-research/tree/master/scann), version 1.1.1. 
 The 4-bit PQ implementation of Faiss is heavily inspired by SCANN. 
-
+The data layout is tuned to be efficient with AVX instructions, see [simulate_kernels_PQ4.ipynb](https://gist.github.com/mdouze/5c32300cf3bd20946a7762f6c016e823).
 
 <details><summary> details </summary>
 
