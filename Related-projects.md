@@ -22,6 +22,8 @@ Other platforms:
 
 - Faiss compiles on PowerPC, see issues [#529](https://github.com/facebookresearch/faiss/issues/529) and [#1098](https://github.com/facebookresearch/faiss/issues/1098)
 
+- Faiss compiles on the Apple M1, see [#2111](https://github.com/facebookresearch/faiss/issues/2111). We will soon add this as a supported platform.
+
 Other packages: 
 
 - Faiss C++ on CPU is available via a Brew package: https://github.com/Homebrew/homebrew-core/pull/49235
