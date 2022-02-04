@@ -60,7 +60,7 @@
 
 [Brute force search without an index](Brute-force-search-without-an-index)
 
-[Fast-accumulation-of-PQ-and-AQ-codes-(FastScan)](Fast-accumulation-of-PQ-and-AQ-codes-(FastScan))
+[Fast accumulation of PQ and AQ codes (FastScan)](Fast-accumulation-of-PQ-and-AQ-codes-(FastScan))
 
 [Implementation notes](Implementation-notes)
 
