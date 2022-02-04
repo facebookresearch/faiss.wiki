@@ -77,6 +77,7 @@ For bbs = 32 and a PQ of M sub-quantizers, the codes are laid out in blocks of 3
 | (M/2 - 1) * 32 | M-2 and M-1 |  
 
 Each 32-byte block represents the codes for 2 sub-quantizers for 32 vectors. 
+This table gives where the quantization indexes are located for the 32 vectors, for sub-quantizers m and m+1:
 
 ![](fast_scan_code_layout.jpg)
 
