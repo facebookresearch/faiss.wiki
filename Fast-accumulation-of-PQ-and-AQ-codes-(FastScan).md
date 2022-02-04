@@ -79,12 +79,15 @@ Each 32-byte block represents the codes for 2 sub-quantizers for 32 vectors.
 
 ![](fast_scan_code_layout.jpg)
 
-A didactic Python implementation: [simulate_kernels_PQ4.ipynb](https://gist.github.com/mdouze/5c32300cf3bd20946a7762f6c016e823)
+A didactic Python implementation: [simulate_kernels_PQ4.ipynb](https://gist.github.com/mdouze/5c32300cf3bd20946a7762f6c016e823) (the relevant section is loop3)
 
 The C++ implementation [pq4_fast_scan.h](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/pq4_fast_scan.h).
+
 
 ### Look-up table quantization
 
 
+
+### Look-up table layout
 
 ### handling multiple queries 
