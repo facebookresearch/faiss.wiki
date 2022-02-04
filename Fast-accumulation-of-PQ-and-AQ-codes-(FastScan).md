@@ -10,7 +10,7 @@ Another way is to store the search-time look-up tables in **registers**. This id
 
 The [`IndexPQFastScan`](https://www.internalfb.com/intern/diffusion/FBS/browsefile/master/fbcode/faiss/IndexPQFastScan.h) and [`IndexIVFPQFastScan`](https://www.internalfb.com/intern/diffusion/FBS/browsefile/master/fbcode/faiss/IndexIVFPQFastScan.h) objects perform 4-bit PQ fast scan. The implementation is heavily inspired by Google's (SCANN)[https://github.com/google-research/google-research/tree/master/scann].
 
-They do not inherit directly from `IndexPQ` and `IndexIVFPQ` because the codes are "packed" in batches of 32 (64 and 96 are supported as well but there are few operating points where they are competitive).
+They do not inherit directly from `IndexPQ` and `IndexIVFPQ` because the codes are "packed" in batches of bbs=32 (64 and 96 are supported as well but there are few operating points where they are competitive).
 
 Fitting look-up tables in registers is possible only under the following conditions:
 
@@ -61,8 +61,9 @@ The difference is that for the
 
 The computational kernel handles 32 vectors at a time. 
 
+The implementation is geared towards AVX but ARM Neon is also supported (thanks to @vorj, @n-miyamoto-fixstars, @LWisteria, and @matsui528). 
+It uses a small SIMD abstraction library, [simdlib.h](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/simdlib_avx2.h)
 
-Implementation is geared towards AVX but 
 
 ### Code layout 
 
@@ -86,8 +87,22 @@ The C++ implementation [pq4_fast_scan.h](https://github.com/facebookresearch/fai
 
 ### Look-up table quantization
 
+The basic look-up accumulation does 
 
+Computations in uint16 
+
+subtract biases 
+
+scale so that the max value fits in the result 
 
 ### Look-up table layout
 
+constrained by the look-up function
+
+low 8 and high 8 bit are separated 
+
+
 ### handling multiple queries 
+
+To increase arithmetic intensity, we handle multiple queries at a time
+
