@@ -1,5 +1,3 @@
-# Fast accumulation of PQ and AQ codes (FastScan)
-
 ## What is this?
 
 Most product quantizer (PQ) decompositions use 8 bits per sub-vector, which is convenient because it is byte-aligned. At search time, the look-up tables are stored in RAM (hopefully in cache) and can be used for distance computations, see equation (13) in [Product quantization for nearest neighbor search](https://hal.inria.fr/inria-00514462/document).
