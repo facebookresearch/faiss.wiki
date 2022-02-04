@@ -52,4 +52,39 @@ See a complex example [here](https://github.com/facebookresearch/faiss/wiki/The-
 
 From about 64 bytes per vector, it can be combined with reranking. For example, to fit in 64 bytes per vector, 8 bytes can be allocated to the fast-scan PQ and 56 bytes to the refinement index (a larger PQ). 
 
+## Additive quantization implementation
 
+The additive quantizer (implemented by [KinglittleQ](https://github.com/KinglittleQ)) works similarly to PQ at search time.
+The difference is that for the 
+
+## Implementation details
+
+The computational kernel handles 32 vectors at a time. 
+
+
+Implementation is geared towards AVX but 
+
+### Code layout 
+
+For bbs = 32 and a PQ of M sub-quantizers, the codes are laid out in blocks of 32 bytes as follows 
+
+| address (bytes) | sub-quantizer  | 
+|:------------|-----|  
+| 0  |  0 and 1    |  
+| 32 | 2 and 3    |  
+| ... | ... | 
+| (M/2 - 1) * 32 | M-2 and M-1 |  
+
+Each 32-byte block represents the codes for 2 sub-quantizers for 32 vectors. 
+
+![](fast_scan_code_layout.jpg)
+
+A didactic Python implementation: [simulate_kernels_PQ4.ipynb](https://gist.github.com/mdouze/5c32300cf3bd20946a7762f6c016e823)
+
+The C++ implementation [pq4_fast_scan.h](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/pq4_fast_scan.h).
+
+### Look-up table quantization
+
+
+
+### handling multiple queries 
