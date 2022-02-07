@@ -61,12 +61,12 @@ The difference is that for the L2 version of the additive quantization, the norm
 
 The objective is to efficiently compute the distance between query q and database vector b:
 ```
-  distance[q, b] = sum( LUT[q, sq, code[b, sq]], sq=0:M) + bias[q, list_no] 
+  distance[q, b] = sum( LUT[q, list_no, sq, code[b, sq]], sq=0:M) + bias[q, list_no] 
 ```
 
 The computational kernel handles 32 database vectors at a time. 
 The codes are 4 bit, so LUT[q, sq, :] is of size 16. 
-The bias term is used for the IVF variants of the index, it represents the correction term due to the residual quantization of the inverted lists (that why it depends on the inverted list index). 
+The bias term is used for the IVF variants of the index, it represents the correction term due to the residual quantization of the inverted lists (that why it depends on the inverted list number `list_no`). 
 
 The implementation is geared towards AVX but ARM Neon is also supported (thanks to @vorj, @n-miyamoto-fixstars, @LWisteria, and @matsui528). 
 It uses a small SIMD abstraction library, [simdlib.h](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/simdlib_avx2.h)
@@ -102,12 +102,20 @@ For the SIMD implementation, the distances are manipulated with integers:
 
 - the bias is 16-bit unsigned
 
-The rounding to integer is performed after the LUTs are computed, and the computation is performed in the integer domain:
+The rounding to integer is performed after the LUTs are computed, and the computation is performed in the integer domain (here we ignore the `q` for simplicity):
 ```
-  A * (distance[b] - B) ≈ distance_i[b] = sum( LUT_i[sq, code[b, sq]], sq=0:M) + bias_i[list_no] 
+  A * (distance[b] - B) ≈ distance_i[b] = sum( LUT_i[list_no, sq, code[b, sq]], sq=0:M) + bias_i[list_no] 
 ```
 The normalization terms A and B are chosen so that (1) the computation does not overflow and (2) accuracy loss is minimized, ie. A is as large as possible. 
 
+<!-- There are two cases. The simplest case is when the bias is 0 (the flat case) and the LUT are independent of `list_no`. 
+A is obtained by finding the minimum and maximum values of LUT: 
+
+A = (LUT[0, :, :].max(axis=2) - LUT[0, :, :].min(axis=2)).sum()
+
+But the individual distances also need to be below 255.  --> 
+
+A Python version of the code that finds the optimal A and B is here: [LUT_quantization.ipynb](https://gist.github.com/mdouze/f3a05bff5186c1874a77356452297357)
 
 ### Look-up table layout
 
