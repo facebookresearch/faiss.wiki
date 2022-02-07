@@ -106,7 +106,7 @@ The rounding to integer is performed after the LUTs are computed, and the comput
 ```
   A * (distance[b] - B) ≈ distance_i[b] = sum( LUT_i[list_no, sq, code[b, sq]], sq=0:M) + bias_i[list_no] 
 ```
-The normalization terms A and B are chosen so that (1) the computation does not overflow and (2) accuracy loss is minimized, ie. A is as large as possible. 
+The normalization terms A and B are chosen so that (1) accuracy loss is minimized, ie. A is as large as possible, (2) the 16-bit distances does not overflow and (3) the 8-bit look-up tables do not overflow either.
 
 <!-- There are two cases. The simplest case is when the bias is 0 (the flat case) and the LUT are independent of `list_no`. 
 A is obtained by finding the minimum and maximum values of LUT: 
@@ -119,9 +119,15 @@ A Python version of the code that finds the optimal A and B is here: [LUT_quanti
 
 ### Look-up table layout
 
-constrained by the look-up function
+The look-up table for a given query and quantizers m and m+1 is: 
 
-low 8 and high 8 bit are separated 
+![](fast_scan_LUT_layout.jpg)
+
+With proper masking and shifting, two SIMD lookups are enough to fetch the 2*32 table entries required to compute the distances 
+for 32 vectors and 2 sub-quantizers.
+The accumulation is done in 16 bits so 4 non-saturating additions are used. 
+
+See the code here: [faiss/impl/pq4_fast_scan_search_qbs.cpp](https://github.com/facebookresearch/faiss/blob/151e3d7be54aec844b6328dc3e7dd0b83fcfa5bc/faiss/impl/pq4_fast_scan_search_qbs.cpp#L48)
 
 
 ### handling multiple queries 
