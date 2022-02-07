@@ -55,15 +55,21 @@ From about 64 bytes per vector, it can be combined with reranking. For example, 
 ## Additive quantization implementation
 
 The additive quantizer (implemented by [KinglittleQ](https://github.com/KinglittleQ)) works similarly to PQ at search time.
-The difference is that for the 
+The difference is that for the L2 version of the additive quantization, the norm must also be included in the sum. 
 
 ## Implementation details
 
-The computational kernel handles 32 vectors at a time. 
+The objective is to efficiently compute the distance between query q and database vector b:
+```
+  distance[q, b] = sum( LUT[q, sq, code[b, sq]], sq=0:M) + bias[q, list_no] 
+```
+
+The computational kernel handles 32 database vectors at a time. 
+The codes are 4 bit, so LUT[q, sq, :] is of size 16. 
+The bias term is used for the IVF variants of the index, it represents the correction term due to the residual quantization of the inverted lists (that why it depends on the inverted list index). 
 
 The implementation is geared towards AVX but ARM Neon is also supported (thanks to @vorj, @n-miyamoto-fixstars, @LWisteria, and @matsui528). 
 It uses a small SIMD abstraction library, [simdlib.h](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/simdlib_avx2.h)
-
 
 ### Code layout 
 
@@ -85,16 +91,23 @@ A didactic Python implementation: [simulate_kernels_PQ4.ipynb](https://gist.gith
 
 The C++ implementation [pq4_fast_scan.h](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/pq4_fast_scan.h).
 
-
 ### Look-up table quantization
 
-The basic look-up accumulation does 
+In the non-fast-scan implementation, the accumulation is performed in float32, which is relatively simple to implement. 
+For the SIMD implementation, the distances are manipulated with integers: 
 
-Computations in uint16 
+- the LUT entries are 8 bit unsigned
 
-subtract biases 
+- the accumulator and distance is 16 bit unsigned
 
-scale so that the max value fits in the result 
+- the bias is 16-bit unsigned
+
+The rounding to integer is performed after the LUTs are computed, and the computation is performed in the integer domain:
+```
+  A * (distance[b] - B) ≈ distance_i[b] = sum( LUT_i[sq, code[b, sq]], sq=0:M) + bias_i[list_no] 
+```
+The normalization terms A and B are chosen so that (1) the computation does not overflow and (2) accuracy loss is minimized, ie. A is as large as possible. 
+
 
 ### Look-up table layout
 
