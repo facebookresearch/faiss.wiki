@@ -129,8 +129,10 @@ The accumulation is done in 16 bits so 4 non-saturating additions are used.
 
 See the code here: [faiss/impl/pq4_fast_scan_search_qbs.cpp](https://github.com/facebookresearch/faiss/blob/151e3d7be54aec844b6328dc3e7dd0b83fcfa5bc/faiss/impl/pq4_fast_scan_search_qbs.cpp#L48)
 
+Note: this way of computing is heavily geared towards the constraints of AVX, especially to avoid doing cross-lane operations. 
+In fact, the accumulator is 2x too large because it accumulates even and odd sub-quantizers separately.
 
 ### handling multiple queries 
 
-To increase arithmetic intensity, we handle multiple queries at a time
-
+To increase arithmetic intensity, the code handles multiple queries at a time. 
+This means that a single scan though the codes of a list can compute several distance tables. 
