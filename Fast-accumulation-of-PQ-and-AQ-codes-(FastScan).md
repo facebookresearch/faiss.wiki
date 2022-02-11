@@ -8,7 +8,7 @@ Another way is to store the search-time look-up tables in **registers**. This id
 
 ## Implementation
 
-The [`IndexPQFastScan`](https://www.internalfb.com/intern/diffusion/FBS/browsefile/master/fbcode/faiss/IndexPQFastScan.h) and [`IndexIVFPQFastScan`](https://www.internalfb.com/intern/diffusion/FBS/browsefile/master/fbcode/faiss/IndexIVFPQFastScan.h) objects perform 4-bit PQ fast scan. The implementation is heavily inspired by Google's (SCANN)[https://github.com/google-research/google-research/tree/master/scann].
+The [`IndexPQFastScan`](https://www.internalfb.com/intern/diffusion/FBS/browsefile/master/fbcode/faiss/IndexPQFastScan.h) and [`IndexIVFPQFastScan`](https://www.internalfb.com/intern/diffusion/FBS/browsefile/master/fbcode/faiss/IndexIVFPQFastScan.h) objects perform 4-bit PQ fast scan. The implementation is heavily inspired by Google's [SCANN](https://github.com/google-research/google-research/tree/master/scann).
 
 They do not inherit directly from `IndexPQ` and `IndexIVFPQ` because the codes are "packed" in batches of bbs=32 (64 and 96 are supported as well but there are few operating points where they are competitive).
 
