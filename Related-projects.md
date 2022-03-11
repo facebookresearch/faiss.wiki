@@ -83,4 +83,4 @@ You may be interested in:
 
 - a less terse tutorial than Faiss' official one: https://www.pinecone.io/learn/faiss-tutorial/
 
-- video tutorial on how to use FAISS to index sentence embeddings: https://www.youtube.com/watch?v=sKyvsdEv6rk
+- video tutorial for FAISS (application case is sentence embeddings): https://www.youtube.com/watch?v=sKyvsdEv6rk
