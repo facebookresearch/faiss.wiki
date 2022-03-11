@@ -83,4 +83,4 @@ You may be interested in:
 
 - a less terse tutorial than Faiss' official one: https://www.pinecone.io/learn/faiss-tutorial/
 
-- video tutorial for FAISS with an explanation of non-exhaustive search and PQ compression: https://www.youtube.com/watch?v=sKyvsdEv6rk
+- a series of video tutorials from James Briggs on FAISS and other similarity search topics: https://www.youtube.com/watch?v=B7wmo_NImgM&list=PLIUOU7oqGTLhlWpTz4NnuT3FekouIVlqc&index=4
