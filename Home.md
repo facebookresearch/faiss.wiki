@@ -111,6 +111,7 @@ Matsui+, “Reconfigurable Inverted Index”, ACMMM 18
 Ning+, “Scalable Image Retrieval by Sparse Product Quantization”, IEEE TMM 17
 Norouzi and Fleet, “Cartesian k-means”, CVPR 13
 Ozan+, “Competitive Quantization for Approximate Nearest Neighbor Search”, IEEE TKDE 16
+Shicong+, “Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search”, AAAI 15
 Spyromitros-Xious+, “A Comprehensive Study over VLAD and Product Quantization in Large-scale Image Retrieval”, IEEE TMM 14
 Yu+, “Product Quantization Network for Fast Image Retrieval”, ECCV 18
 Yu+, “Generative Adversarial Product Quantization”, ACMMM 18
