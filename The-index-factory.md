@@ -36,6 +36,8 @@ These strings map to `VectorTransform` objects that can be applied on vectors be
 
 ## Non-exhaustive search components 
 
+### Inverted file indexes
+
 Inverted files all inherit from `IndexIVF`.
 The non-exhaustive component specifies what the coarse quantizer (first parameter of the constructor) should be.
 The factory strings start with IVF or IMI, followed systematically by a comma and an encoding (see below)
@@ -48,21 +50,29 @@ The factory strings start with IVF or IMI, followed systematically by a comma an
 | IVF65536(PQ16x4) | arbitrary | 65536 | Use the string in parenthesis to construct the coarse quantizer. | 
 | IVF1024(RCQ2x5)  | `ResidualCoarseQuantizer` | 1024 | This is a special case of the previous. The coarse quantizer is a residual quantizer. |
 
-HNSW indexes inherit from `IndexHNSW`. 
-The `IndexHNSW` relies on a flat storage that stores the actual vectors. 
-Memory overheads: 
+### Graph-based indexes
 
-- In `HNSW32`, 32 encodes the number of links, the lowest level that uses most memory has 32 * 2 links, or 32 * 2 * 4 = 256 bytes per vector.
-
-- For the IVF and IMI indexes, the main overhead is that the 64-bit id of each vector is stored as well (ie. an overhead of 8 bytes per vector)
+HNSW and NSG are graph based indexes. They inherit from `IndexHNSW` and `IndexNSG`.
+Both rely on a flat storage `IndexFlatCodes` that stores the actual vectors. 
 
 | String | Storage class | Comment | 
 |--------|---------------|---------|
-| HNSW32 | `IndexFlatL2` | Arguably the most useful HNSW variant, because when the links are stored, it does not make much sense to compress the vectors. | 
+| HNSW32, HNSW | `IndexFlatL2` | Arguably the most useful HNSW variant, because when the links are stored, it does not make much sense to compress the vectors. 32 (the number of links per vertex) is the default and can be omitted. | 
 | HNSW32_SQ8 | `IndexScalarQuantizer` | SQ8 scalar quantizer | 
 | HNSW32_PQ12 | `IndexPQ`             | PQ12x8 index | 
 | HNSW32_16384+PQ12 | `Index2Layer`   | 1st layer is a flat index, the PQ encodes the residual of the quantizer | 
 | HNSW32_2x10+PQ12 | `Index2Layer`   | 1st layer is an IMI index, the PQ encodes the residual of the quantizer | 
+
+The NSG variants are the same, except that HNSW is replaced with NSG.
+
+### Memory overheads
+
+Memory overheads: 
+
+- In `HNSW32` or `NSG32`, 32 encodes the number of links, the lowest level that uses most memory has 32 * 2 links, or 32 * 2 * 4 = 256 bytes per vector. So the overhead is quite significant.
+
+- For the IVF and IMI indexes, the main overhead is that the 64-bit id of each vector is stored as well (ie. an overhead of 8 bytes per vector)
+
 
 ## Encodings
 
