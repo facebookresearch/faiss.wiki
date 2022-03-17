@@ -12,7 +12,7 @@ The functions take a matrix of database vectors and a matrix of query vectors an
 
 ## Brute force search on CPU 
 
-On CPU, the relevant function is `knn_L2sqr` or `knn_inner_product`.
+On CPU, the relevant function is `knn_L2sqr` or `knn_inner_product`, see [utils/distances.h](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances.h#L200)
 
 In Python, these functions are exposed as `contrib.exhaustive_search.knn`, see [tests/test_contrib.py](https://github.com/facebookresearch/faiss/blob/master/tests/test_contrib.py#L66).
 
