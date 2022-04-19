@@ -48,6 +48,8 @@ Other packages:
 
 - Managed Faiss, a service built on top of Faiss with higher level functionalities: https://www.pinecone.io/managed-faiss
 
+- Haystack retriever, that manages document stores: https://haystack.deepset.ai/
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
