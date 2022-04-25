@@ -112,6 +112,8 @@ See [issue #641](https://github.com/facebookresearch/faiss/issues/641) for a dis
 
 ## Why does python Faiss not accept `float64`/`float32`/`float16` vectors or `uint64` ids or non-contiguous arrays?
 
+**Update:** automatic conversion is supported in Faiss 1.7.3
+
 Python Faiss is intended to be a shallow wrapper above C++. 
 Therefore the choice was to not implicitly convert data when the C++ API does not support them. 
 
