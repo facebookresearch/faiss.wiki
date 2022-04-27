@@ -52,6 +52,8 @@ Other packages:
 
 - Haystack retriever, that manages document stores: https://haystack.deepset.ai/
 
+- OpenSearch k-NN a nearest-neighbor search service built on top of Faiss (and used in AWS) https://opensearch.org/docs/latest/search-plugins/knn/index/
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
