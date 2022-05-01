@@ -52,9 +52,15 @@ From a pure encoding perspective, the most accurate methods do use non-orthogona
 
 The paper in question is ['Product quantization for nearest neighbor search'](https://hal.inria.fr/inria-00514462/document), Jegou, Douze, Schmid, PAMI'11. 
 
-See
+See [#1045](https://github.com/facebookresearch/faiss/issues/1045)
 
-https://github.com/facebookresearch/faiss/issues/1045
+## How can I index 2D or 3D data?
+
+Indexing low-dimensional data (for any dimension) is not addressed well in Faiss. 
+This is because these cases are better addressed with tree-based structures like kd-trees: they offer exact search results at logarithmic search time. 
+An example implementation is in [Scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KDTree.html).
+
+See also: [#1709](https://github.com/facebookresearch/faiss/issues/1709) [#1630](https://github.com/facebookresearch/faiss/issues/1630)
 
 
 # Questions on the API 
