@@ -43,7 +43,11 @@ An example usage in python, from pytorch GPU data is here: [test_pytorch_faiss.p
 
 ## Brute force search _without Faiss_
 
-This demonstrates how to do brute force search without using Faiss at all: [demo_pytorch_knn-ipynb](https://gist.github.com/mdouze/551ef6fa0722f2acf58fa2c6fce732d6#file-demo_pytorch_knn-ipynb).
+This demonstrates how to do brute force search without using Faiss at all: 
+
+- In numpy [demo_numpy_knn.ipynb](https://gist.github.com/mdouze/a8c914eb8c5c8306194ea1da48a577d2)
+
+- in pytorch (GPU optional) [demo_pytorch_knn.ipynb](https://gist.github.com/mdouze/551ef6fa0722f2acf58fa2c6fce732d6#file-demo_pytorch_knn-ipynb).
 
 
 ## Combining the results from several searches
