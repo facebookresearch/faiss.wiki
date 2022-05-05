@@ -21,8 +21,6 @@ In Python, these functions are exposed as `contrib.exhaustive_search.knn`, see [
 On GPU, the relevant function is `bfKnn`. 
 An additional advantage is that it takes both CPU and GPU resident data as input or output. 
 
-
-
 Note that on GPU, the synchronization is needed because Faiss uses a non-default CUDA stream. 
 The easiest workaround is to force it to use the default stream. This is done via  
 ```
@@ -43,6 +41,9 @@ In Python there are two function wrappers that expose this functionality:
 
 An example usage in python, from pytorch GPU data is here: [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/test/test_pytorch_faiss.py)
 
+## Brute force search _without Faiss_
+
+This demonstrates how to do brute force search without using Faiss at all: [demo_pytorch_knn-ipynb](https://gist.github.com/mdouze/551ef6fa0722f2acf58fa2c6fce732d6#file-demo_pytorch_knn-ipynb).
 
 
 ## Combining the results from several searches
