@@ -28,11 +28,12 @@ A formalization of finite precision computations: see chapter 2.7 in the book "M
 `IndexIVFPQ` (aka `"IVFx,PQy"`) relies on vector compression and an inverted list that restricts the distance computations to just a fraction of the dataset. 
 If the accuracy of an `IndexIVFPQ` is too low:
 
-- set the `nprobe` to the number of centroids to scan the whole dataset instead, and see how it performs. Note that the default `nprobe` is 1, which is on the low side.
+- set the `nprobe` to the number of centroids to scan the whole dataset, and see how it performs. The accuracy loss at that point is due to just the PQ compression. Note that the default `nprobe` is 1, which is on the low side. 
 
-- build `IndexIVFFlat` (aka `"IVFx,Flat"`) instead of `IndexIVFPQ` to see how much is lost in the vector compression. 
+- build `IndexIVFFlat` (aka `"IVFx,Flat"`) instead of `IndexIVFPQ`. This will show how much accuracy is lost due to the non-exhaustive search. 
 
 The combination of both should yield 100% accuracy.
+If the accuracy is not 100%, this could be due to ties in the distances, ie. the ordering of results is arbitrary.
 
 ## Why is multi-level IVF search not supported in Faiss?
 
