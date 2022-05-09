@@ -304,3 +304,8 @@ Table of available `index_binary_factory` strings:
 
 
 The bytes per vector are approximate, there is additional memory overhead due to geometric `std::vector` allocation, the coarse quantizer in the IVF and the HSNW tree.
+
+# Asymmetric search with binary codes 
+
+Asymmetric search (ie. database vectors are compressed but the queries are not) is not supported directly with binary indexes. 
+Here is a script that does it manually: [demo_asymmetric_binary.ipynb](https://gist.github.com/mdouze/b2e6c6144d4e06fca8287f5257f15fed).
