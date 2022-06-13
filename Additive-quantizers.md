@@ -279,15 +279,16 @@ The coarse quantizer versions are `AdditiveCoarseQuantizer` and its children `Re
 For coarse quantizers with L2 distance, the norms of all centroids are stored by default for efficiency. 
 To disable this storage, set the `ResidualQuantizer::Skip_codebook_tables` bit in  `rcq.rq.train_type`. 
 
-There are two ways of searching the nearest centroids: 
+There are two ways of searching the nearest centroids, which are selected using the `beam_factor` field of `ResidualCoarseQuantizer`:
 
 - the `ResidualCoarseQuantizer` uses beam search by default to find the nearest centroids. 
-The size of the beam is `beam_factor` * `nprobe` (`beam_factor` is a field of `ResidualCoarseQuantizer`). 
+The size of the beam is `beam_factor` * `nprobe`. 
 
-- exhaustive search: the distances to all centroids are computed and the `nprobe` nearest centroids are kept. 
-If the `beam_factor` is set to a negative value, then exhaustive search is used. 
+- exhaustive search (`beam_factor` is set to a negative value): the distances to all centroids are computed and the `nprobe` nearest centroids are kept. 
+Here the norms are required so `Skip_codebook_tables` cannot be set.
 `LocalSearchCoarseQuantizer` always uses exhaustive search.
-Here the norms are not required so `Skip_codebook_tables` can be used.
+
+The `set_beam_factor` method sets the `beam_factor` field, does some checks and computes the tables if required.
 
 
 ## Evaluation 
