@@ -74,12 +74,10 @@ mt = np.random.rand(1000, 40).astype('float32')
 mat = faiss.PCAMatrix (40, 10)
 mat.train(mt)
 assert mat.is_trained
-tr = mat.apply_py(mt)
+tr = mat.apply(mt)
 # print this to show that the magnitude of tr's columns is decreasing
 print (tr ** 2).sum(0)
 ```
-
-Note that in C++, `apply_py` is replaced with `apply` (apply is a reserved word in Python).
 
 ### PQ encoding / decoding
 
