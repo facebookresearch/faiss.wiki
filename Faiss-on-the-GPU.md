@@ -22,7 +22,7 @@ The `GpuClonerOptions` are defined in [gpu/GpuClonerOptions.h](https://github.co
 
 ### Passing in Pytorch tensors 
 
-Pytorch tensors can be input directly to `search()` and `add()`, see [test_pytorch_faiss.py](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/test/test_pytorch_faiss.py)
+Pytorch tensors can be input directly to `search()` and `add()`, see [torch_test_contrib_gpu.py](https://github.com/facebookresearch/faiss/blob/main/faiss/gpu/test/torch_test_contrib_gpu.py)
 
 ## The GpuResources object
 
