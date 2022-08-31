@@ -87,6 +87,7 @@ You may be interested in:
 
 - Faiss presentation at the Milvus summit (nov 2020): https://www.youtube.com/watch?v=Un1Q92lfhPM
 
-- a less terse tutorial than Faiss' official one: https://www.pinecone.io/learn/faiss-tutorial/
+- a less terse tutorial than Faiss' official one: https://www.pinecone.io/learn/faiss-tutorial/ (James Briggs expanded it to a full-fledged
+ book "Faiss: the missing manual")
 
 - a series of video tutorials from James Briggs on FAISS and other similarity search topics: https://www.youtube.com/watch?v=B7wmo_NImgM&list=PLIUOU7oqGTLhlWpTz4NnuT3FekouIVlqc&index=4
