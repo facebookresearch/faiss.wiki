@@ -141,3 +141,55 @@ If that directory is not writable or a dangling symlink or a very slow disk, the
 - For GPU faiss, `add` and `search` API calls need to be restructured somewhat to handle massive inputs in some cases, due to 32/64 bit integer confusion in various places. 32 bit integer math is much faster on the GPU, and this fact sadly leaked to the CPU side of GPU faiss. This is on the TODO list. Ideally, GPU faiss will handle any paging needed (so you can, say, pass a pointer to a 1 TB region of memory-mapped vectors to `add` or `search` and it would just work), but this requires some cleanup.
 
 - Excessive memory requests on the GPU do not produce friendly errors (e.g., attempting to enable precomputed codes on massive databases with a large number of coarse centroids, which may require 5+ GB of free storage). We will try to intercept this and make it friendlier in the future.
+
+## Deadlocking FAISS
+
+It is possible to deadlock FAISS in Python / pybind11 interaction in the following scenario. Consider a simple pybind11 call from Python:
+```python
+from faisstest_module import RunFaissTest
+
+if __name__ == "__main__":
+    RunFaissTest()
+```
+
+And the following C++ pybind11 module:
+```c++
+#include "faiss/Index.h"
+#include "faiss/IndexIVFPQ.h"
+#include "faiss/impl/io.h"
+#include "faiss/index_factory.h"
+#include "faiss/index_io.h"
+
+void DoTest() {
+  constexpr size_t numEmbeddings = 1048576;
+  constexpr size_t embeddingDim = 256;
+
+  std::vector<float> input(numEmbeddings * embeddingDim);
+
+  std::unique_ptr<faiss::Index> index(faiss::index_factory(embeddingDim, "PQ32np"));
+
+  index->train(numEmbeddings, input.data());
+
+  std::cout << "Trained!" << std::endl;
+}
+
+PYBIND11_MODULE(faisstest_module, m) {
+  m.def("RunFaissTest", []() {
+    std::thread thr([] {
+      // PyThreadState* state = PyEval_SaveThread();
+      DoTest();
+      // PyEval_RestoreThread(state);
+    });
+    thr.join();
+  });
+}
+```
+
+The python code will deadlock unless the commented rows are uncommented, such as
+```c++
+      PyThreadState* state = PyEval_SaveThread();
+      DoTest();
+      PyEval_RestoreThread(state);
+```
+
+The reason is that Python wrapper for FAISS installs a handler that checks whether Python wants to interrupt some computations. The handler interacts with GIL API. The handler is here https://github.com/facebookresearch/faiss/blob/main/faiss/python/swigfaiss.swig#L865 .
