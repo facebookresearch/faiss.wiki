@@ -91,3 +91,6 @@ You may be interested in:
  book "Faiss: the missing manual")
 
 - a series of video tutorials from James Briggs on FAISS and other similarity search topics: https://www.youtube.com/watch?v=B7wmo_NImgM&list=PLIUOU7oqGTLhlWpTz4NnuT3FekouIVlqc&index=4
+
+- not really about Faiss, but about vector search engines like Weaviate: https://www.youtube.com/watch?v=WijYx9_Bpkw (this episode is with Yury Malkov, the inventor of HNSW).
+
