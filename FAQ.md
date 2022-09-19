@@ -139,6 +139,13 @@ Faiss does not do that by default because it would have a run-time and memory im
 However, the `IndexFlatDedup` index does de-duplication. 
 Also, `MatrixStats` will find whether a dataset has duplicates.
 
+## Reproducibility 
+
+In Faiss, all random seeds are set to constant values, which normally means that two runs of training produce bit-exact same results. 
+This is not always possible for performance reasons, see [Reproducibility with multiple threads](https://github.com/facebookresearch/faiss/wiki/Threads-and-asynchronous-calls#reproducibility-with-multiple-threads).
+
+Explicit seeds can be provided to the random generators, see for example  [demo_seeds_ivfpq](https://gist.github.com/mdouze/1892178b5663b80e85ab076966c59c28).
+
 # Questions about training 
 
 ## Can I ignore "WARNING clustering XXX points to YYY centroids"?
