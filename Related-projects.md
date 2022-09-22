@@ -73,6 +73,8 @@ You may be interested in:
 
 - Weaviate: a text indexing service with a custom HNSW implementation https://www.semi.technology/developers/weaviate/current/vector-index-plugins/
 
+- Pyserini: a document indexing library that uses Lucene and Faiss https://github.com/castorini/pyserini
+
 # Benchmarks
 
 - Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks (The benchmark is notoriously outdated even w.r.t. accepted PRs)
