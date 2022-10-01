@@ -79,7 +79,57 @@ tr = mat.apply(mt)
 print (tr ** 2).sum(0)
 ```
 
-### PQ encoding / decoding
+## Quantizers
+
+The quantizer objects inherit from `Quantizer` that offers three common methods (see : 
+
+- `train`: train the quantizer on a matrix of vectors
+
+- `compute_codes` and `decode`: encoder and decoder. The encoder is usually lossy and returns a `uint8` matrix of codes for each input vector. 
+
+- `get_DistanceComputer` is a method returning a `DistanceComputer` object (see below). 
+
+The state of the `Quantizer` object is the result of the training (codebook tables or normalization coefficients). 
+
+### Types of quantizers 
+
+The supported quantizer types are: 
+
+- `ScalarQuantizer`: quantizes each vector component separately in a linear range. 
+
+- `ProductQuantizer`: performs vector quantization on sub-vectors
+
+- `AdditiveQuantizer`: encodes a vector as a sum of codebook entries, see [Addtive Quantizers](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers) for details. 
+Additive quantizers can be trained in several ways, hence the sub-classes `ResidualQuantizer`, `LocalSearchQuantizer`, `ProductAdditiveQuantizer`. 
+
+Interestingly, each quantizer is a superset of the previous one. 
+
+Each quantizer has a corresponding index type that also stores a set of quantized vectors.
+
+| Quantizer class | Flat index class | IVF index class | 
+|------------|-------------|------------| 
+| `ScalarQuantizer` | `IndexScalarQuantizer` | `IndexIVFScalarQuantizer` | 
+| `ProductQuantizer` | `IndexPQ` | `IndexIVFPQ` | 
+| `AdditiveQuantizer` | `IndexAdditiveQuantizer` | `IndexIVFAdditiveQuantizer` | 
+| `ResidualQuantizer` | `IndexResidualQuantizer` | `IndexIVFResidualQuantizer` | 
+| `LocalSearchQuantizer` | `IndexLocalSearchQuantizer` | `IndexIVFLocalSearchQuantizer` | 
+
+In addition all indexes except the ScalarQuantizer ones exist in a `FastScan` version, see [Fast accumulation of PQ and AQ codes](https://github.com/facebookresearch/faiss/wiki/Fast-accumulation-of-PQ-and-AQ-codes-(FastScan))
+
+### Distance computers 
+
+Some quantizers return a `DistanceComputer` object. 
+Its purpose is to compute vector-to-code distances efficiently, when one vector is compared with many codes. 
+In that case, it is often possible to precompute a set of tables to compute the distances directly in the compressed domain. 
+
+Therefore, the `DistanceComputer` offers: 
+
+- a `set_query` method that sets the current uncompressed vector to compare with 
+
+- a `distance_to_code` method that computes the actual distance with a given code. 
+
+
+### Example: PQ encoding / decoding
 
 The `ProductQuantizer` object can be used to encode or decode vectors to codes:
 
