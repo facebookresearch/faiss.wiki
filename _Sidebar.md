@@ -64,6 +64,8 @@
 
 [Implementation notes](Implementation-notes)
 
+[Setting search parameters for one query](Setting-search-parameters-for-one-query)
+
 ## Typical use cases and benchmarks
 
 [Low level benchmarks](Low-level-benchmarks)
