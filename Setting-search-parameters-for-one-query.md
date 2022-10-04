@@ -1,4 +1,4 @@
-Faiss indexes have search parameters as object fields. 
+Faiss indexes have their search-time parameters as object fields. 
 
 However, it can be useful to set these parameters separately per query. 
 For example, for an `IndexIVF`, one query vector may be run with `nprobe=10` and another with `nprobe=20`. 
