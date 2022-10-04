@@ -18,13 +18,14 @@ D, I = index.search(xq, 10, params=faiss.SearchParametersIVFPQ(nprobe = 10)
 Note that the `params=` is mandatory, not to confuse the search parameters with possible `I` and `D` output buffers that can also be provided. 
 In C++: 
 ```c++
-
 idx_t *I = ...
 float *D = ...
 faiss::SearchParametersIVFPQ params; 
 params.nprobe = 10; 
 index.search(nq, xq, 10, D, I, &params);
 ```
+
+
 
 ## Searching in a subset of elements
 
