@@ -13,7 +13,7 @@ For example, `IndexIVFPQ` has a `SearchParameterIVFPQ` object.
 
 The search will look like: 
 ```python
-D, I = index.search(xq, 10, params=faiss.SearchParametersIVFPQ(nprobe = 10) 
+D, I = index.search(xq, 10, params=faiss.SearchParametersIVFPQ(nprobe=10) 
 ```
 Note that the `params=` is mandatory, not to confuse the search parameters with possible `I` and `D` output buffers that can also be provided. 
 In C++: 
@@ -25,7 +25,14 @@ params.nprobe = 10;
 index.search(nq, xq, 10, D, I, &params);
 ```
 
-
+SearchParameters can be nested, for example
+```python
+params=faiss.SearchParametersIVFPQ(
+    nprobe=10, 
+    quantizer_params=faiss.SearchParameterHNSW(efSearch=123)
+)
+```
+is valid for an `IVF1234_HNSW,...` index. 
 
 ## Searching in a subset of elements
 
