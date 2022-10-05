@@ -39,17 +39,53 @@ is valid for an `IVF1234_HNSW,...` index.
 It is possible to select a subset of vectors, based on their ids, to search from. 
 Similar to the `remove_ids` function, the subset is defined by an `IDSelector` object. 
 The `IDSelector::is_member(i)` returns `true` if vector `i` should be included in the search. 
+If the `sel` field of `SearchParameters` is non-null, the `IDSelector` will be used to filter vectors at search time. 
+
+In C++, it is possible to define an `IDSelector` subclass at will. 
+In Python this is also possible (see below) but inefficient. 
+
+By default, vectors are filtered using the `is_member` method but some combinations of index types and selector types are optimized.
 
 
 ### `IDSelectorRange`
 
+This selects ids that are in range `[imin, imax)`. 
 
-### `IDSelectorArray` 
+Specific optimizations: 
+
+- for `IndexFlat`, ignores the data matrix outside of the `[imin, imax)` range 
+
+- for `IndexIVF` with sorted ids, only the subsection of the inverted lists that contains the range is handled. 
+The ids are sorted either if vectors are added with `add` or if `add_with_ids` was called with increasing ids (weakly increasing, not strictly). 
+This can be checked with `index.check_sorted_ids`.
+
+- TODO: support for all flat indexes.
 
 
-### `IDSelectorBatch` and `IDSelectorBitmap`
+### `IDSelectorArray`, `IDSelectorBatch` and `IDSelectorBitmap`
 
+These three `IDSelectors` encapsulate a set of elements to process. 
+They differ by their properties, see below (n = nb of ids in index, k = nb of selected ids)
+
+| class     | storage  | lookup cost    |
+|-----------|----------|------------|
+| IDSelectorArray | O(k) | O(k)  | 
+| IDSelectorBatch | O(k) | O(1)  | 
+| IDSelectorBitmap | O(n) | O(1)  |
+
+
+For `IDSelectorArray`, the ids are just provided and stored as an array. 
+Therefore, merely calling `is_member` can be slow. 
+However, of `IndexFlat`, it simply picks up the database elements to compare with, which is fast.
+
+`IDselectorBatch` combines a hashtable (`unordered_set`) and a Bloom filter. 
+Thus the lookup is in constant time. 
+
+`IDSelectorBitmap` takes an array with 1 bit per vector id. 
+It is particularly interesting when a significant subset of vectors needs to be handled and ids are sequential. 
+Then it is more compact and faster than `IDselectorBatch`.
 
 ### `PyCallbackIDSelector`
 
-
+This wraps a Python function that implements `is_member`.
+This is inefficient but useful for debugging. 
