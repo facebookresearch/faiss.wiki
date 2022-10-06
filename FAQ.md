@@ -233,13 +233,16 @@ Possible solutions:
 
 ## Is it possible to dynamically exclude vectors based on some criterion?
 
-There is no easy way of restricting elements from the search for non-exhaustive indexes like `IndexIVF` and `IndexHNSW`. Faiss mainly relies on scanning strings of codes and computing distances. During the scan, it accesses the corresponding ID only if the code corresponds to a potentially interesting item. Skipping over some of the codes would require to do some ID-dependent operation, which slows the processing down.
+There is limited support for filtering vectors at search time, see [Searching in a subset of elements](https://github.com/facebookresearch/faiss/wiki/Setting-search-parameters-for-one-query#searching-in-a-subset-of-elements). 
+Filtering must be based on the vector ids. 
 
-There are two workarounds that may be useful: 
+Note that Faiss mainly relies on scanning strings of codes and computing distances. During the scan, it checks if the ID of a vector should be included into the result before computing the distance. This slows down the processing, so it is always more efficient to search on an index that contains just the relevant elements. 
 
-- query an index larger k than needed and filter out the irrelevant results post-hoc
+For maximum speed, there are two workarounds that may be useful: 
 
-- if the criterion is a discrete attribute with few distinct values, build one index per value of the attribute.
+- if only a small number of vectors should be ignore, query an index larger k than needed and filter out the irrelevant results post-hoc
+
+- if the criterion is a discrete attribute with few distinct values, build one index per value of the attribute. 
 
 ## What does it mean when a search returns -1 ids?
 
