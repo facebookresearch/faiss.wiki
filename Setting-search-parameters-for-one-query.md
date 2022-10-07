@@ -76,7 +76,7 @@ They differ by their properties, see below (n = nb of ids in index, k = nb of se
 
 For `IDSelectorArray`, the ids are just provided and stored as an array. 
 Therefore, merely calling `is_member` can be slow. 
-However, of `IndexFlat`, it simply picks up the database elements to compare with, which is fast.
+However, for some indexes (currently `IndexFlat`), it simply picks up the database elements to compare with, which is fast.
 
 `IDselectorBatch` combines a hashtable (`unordered_set`) and a Bloom filter. 
 Thus the lookup is in constant time. 
@@ -84,6 +84,14 @@ Thus the lookup is in constant time.
 `IDSelectorBitmap` takes an array with 1 bit per vector id. 
 It is particularly interesting when a significant subset of vectors needs to be handled and ids are sequential. 
 Then it is more compact and faster than `IDselectorBatch`.
+
+### `IDSelectorNot`
+
+This reverts another IDSelector
+```
+sel = faiss.IDSelectorNot(faiss.IDSelectorBatch(list_of_ids))
+```
+ignores the ids from the list. 
 
 ### `PyCallbackIDSelector`
 
