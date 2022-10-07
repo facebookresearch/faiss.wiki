@@ -85,10 +85,14 @@ Thus the lookup is in constant time.
 It is particularly interesting when a significant subset of vectors needs to be handled and ids are sequential. 
 Then it is more compact and faster than `IDselectorBatch`.
 
+`IDSelectorBatch` and `IDSelectorArray` are constructed from an array of ids to store. 
+`IDSelectorBitmap` takes the binary mask as an `uint8` array as argument. 
+
+
 ### `IDSelectorNot`
 
 This reverts another IDSelector
-```
+```python
 sel = faiss.IDSelectorNot(faiss.IDSelectorBatch(list_of_ids))
 ```
 ignores the ids from the list. 
