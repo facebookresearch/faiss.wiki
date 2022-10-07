@@ -34,6 +34,8 @@ params=faiss.SearchParametersIVFPQ(
 ```
 is valid for an `IVF1234_HNSW,...` index. 
 
+These functionalities are tested in [test_search_params.py](https://github.com/facebookresearch/faiss/blob/main/tests/test_search_params.py).
+
 ## Searching in a subset of elements
 
 It is possible to select a subset of vectors, based on their ids, to search from. 
@@ -44,7 +46,7 @@ If the `sel` field of `SearchParameters` is non-null, the `IDSelector` will be u
 In C++, it is possible to define an `IDSelector` subclass at will. 
 In Python this is also possible (see below) but inefficient. 
 
-By default, vectors are filtered using the `is_member` method but some combinations of index types and selector types are optimized.
+By default, vectors are filtered using the `is_member` method but some combinations of index types and selector types are optimized specifically.
 
 
 ### `IDSelectorRange`
@@ -56,8 +58,8 @@ Specific optimizations:
 - for `IndexFlat`, ignores the data matrix outside of the `[imin, imax)` range 
 
 - for `IndexIVF` with sorted ids, only the subsection of the inverted lists that contains the range is handled. 
-The ids are sorted either if vectors are added with `add` or if `add_with_ids` was called with increasing ids (weakly increasing, not strictly). 
-This can be checked with `index.check_sorted_ids`.
+The ids are sorted either if vectors are added with `add` or if `add_with_ids` was called with increasing ids (does not reqyure to be strictly). 
+This can be checked with `index_ivf.check_sorted_ids()`.
 
 - TODO: support for all flat indexes.
 
@@ -79,7 +81,7 @@ Therefore, merely calling `is_member` can be slow.
 However, for some indexes (currently `IndexFlat`), it simply picks up the database elements to compare with, which is fast.
 
 `IDselectorBatch` combines a hashtable (`unordered_set`) and a Bloom filter. 
-Thus the lookup is in constant time. 
+Thus the lookup is in constant time, but there is some memory overhead.
 
 `IDSelectorBitmap` takes an array with 1 bit per vector id. 
 It is particularly interesting when a significant subset of vectors needs to be handled and ids are sequential. 
