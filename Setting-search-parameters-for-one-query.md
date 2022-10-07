@@ -37,7 +37,7 @@ is valid for an `IVF1234_HNSW,...` index.
 ## Searching in a subset of elements
 
 It is possible to select a subset of vectors, based on their ids, to search from. 
-Similar to the `remove_ids` function, the subset is defined by an `IDSelector` object. 
+Similar to the [`remove_ids` method](https://github.com/facebookresearch/faiss/wiki/Special-operations-on-indexes#removing-elements-from-an-index), the subset is defined by an `IDSelector` object. 
 The `IDSelector::is_member(i)` returns `true` if vector `i` should be included in the search. 
 If the `sel` field of `SearchParameters` is non-null, the `IDSelector` will be used to filter vectors at search time. 
 
