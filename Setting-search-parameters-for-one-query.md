@@ -94,7 +94,7 @@ Then it is more compact and faster than `IDselectorBatch`.
 
 ### `IDSelectorNot`
 
-This reverts another IDSelector
+This reverts another IDSelector. For example: 
 ```python
 sel = faiss.IDSelectorNot(faiss.IDSelectorBatch(list_of_ids))
 ```
@@ -102,6 +102,16 @@ ignores the ids from the list.
 
 ### `PyCallbackIDSelector`
 
-This wraps a Python function that implements `is_member`. 
-It's just a plain python function that takes an `int` and returns a `bool`.  
-This is inefficient but useful for debugging. 
+This wraps a Python function and exposes it at the `is_member`. 
+The Python function must take an `int` and return a `bool`.  
+
+```python
+value = 123
+
+def my_condition(i): 
+    return i % value == 0 
+
+sel = faiss.PyCallbackIDSelector(my_condition) 
+```
+
+This is inefficient because the Python function is called for every database entry (after capturing the GIL), but useful for debugging. 
