@@ -40,14 +40,15 @@ These functionalities are tested in [test_search_params.py](https://github.com/f
 
 It is possible to select a subset of vectors, based on their ids, to search from. 
 Similar to the [`remove_ids` method](https://github.com/facebookresearch/faiss/wiki/Special-operations-on-indexes#removing-elements-from-an-index), the subset is defined by an `IDSelector` object. 
-The `IDSelector::is_member(i)` returns `true` if vector `i` should be included in the search. 
-If the `sel` field of `SearchParameters` is non-null, the `IDSelector` will be used to filter vectors at search time. 
+The `IDSelector::is_member(i)` returns `true` if vector with id `i` should be included in the search. 
 
-In C++, it is possible to define an `IDSelector` subclass at will. 
+The `IDSelector` is provided via the `sel` field of `SearchParameters` (if it is non-null). 
+
+For customization, in C++, it is possible to define an `IDSelector` subclass at will. 
 In Python this is also possible (see below) but inefficient. 
 
-By default, vectors are filtered using the `is_member` method but some combinations of index types and selector types are optimized specifically.
-
+By default, vectors are filtered using the `is_member` method but some combinations of index types and selector types are directly optimized specifically.
+Below, we define the predefined `IDSelector` classes. 
 
 ### `IDSelectorRange`
 
@@ -101,5 +102,6 @@ ignores the ids from the list.
 
 ### `PyCallbackIDSelector`
 
-This wraps a Python function that implements `is_member`.
+This wraps a Python function that implements `is_member`. 
+It's just a plain python function that takes an `int` and returns a `bool`.  
 This is inefficient but useful for debugging. 
