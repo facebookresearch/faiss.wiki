@@ -1,4 +1,9 @@
-A few words on the coding conventions
+
+## Overall architecture 
+
+Faiss has a layered architecture that uses several computer languages.
+
+![Faiss architecture](faiss_diagram.png)
 
 ## Compilation 
 
