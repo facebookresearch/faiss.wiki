@@ -101,3 +101,14 @@ If binary codes are required, mainly because they must be compared in the compre
 ## How does it compare to plain Faiss indexes
 
 A Faiss index contains (potentially) compressed vectors, plus additional structure to index them quickly. It is possible to extract the compressed vectors from the index, but it is not very convenient. The standalone codec addresses this issue.
+
+# (Experimental) High-performance decoder kernels
+
+Faiss provides experimental high-performance decoders in the form of C++ templates for many codecs from IVFPQ, Residual+PQ and PQ families of codecs. Each of these templates provides the following functions:
+
+* `store()`: decodes a single vector into a provided buffer. This is similar to `sa_decode(1, ...)`. 
+* `accum()`: adds a weighted decoded single vector to a provided buffer. This allows to effectively create a linear combination of decoded vectors.
+
+Experimental decoder kernels allow to perform decoding operation much faster than a standard `sa_decode()` call. The price of the performance is that the parameters of the codec template have to be known beforehand. Also, please note that some of the combinations of parameters / dimensionality values are not currently supported due to the experimental nature of the code.
+
+Please refer to [SADecodeKernels.h](https://github.com/facebookresearch/faiss/blob/main/faiss/cppcontrib/SaDecodeKernels.h) for the full list of accepted decoders and to [test_cppcontrib_sa_decode.cpp](https://github.com/facebookresearch/faiss/blob/main/tests/test_cppcontrib_sa_decode.cpp) for the examples of code.
