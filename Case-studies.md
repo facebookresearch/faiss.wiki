@@ -15,3 +15,9 @@ Conceptually, the queries vectors are users and the database vectors are items t
 There is a real-time constraint for this use case (should be returned in < 5 ms) and the accuracy should be as high as possible.
 
 [recommendation_2M.ipynb](https://gist.github.com/mdouze/eedf3d9afe78d09e5ee42e1931052b05#file-recommendation_2m-ipynb)
+
+## Limited size clustering 
+
+This script demonstrates how to do a k-means variant where in addition the clusters are constrained to contain no more than a maximum number of points.
+
+[limited_size_clustering.ipynb](https://gist.github.com/mdouze/9126b72eb9a4b8bd6f624e20649edf73#file-limited_size_clustering-ipynb)
