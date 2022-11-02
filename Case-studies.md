@@ -1,5 +1,5 @@
 In this page, we reference example use cases for Faiss, with some explanations. 
-The examples will most often be in the form of Python notebooks. 
+The examples will most often be in the form of Python notebooks, but as usual translation to C++ should be smooth. 
 
 ## Implementing an evolving IVF dataset 
 
