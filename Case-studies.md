@@ -21,3 +21,10 @@ There is a real-time constraint for this use case (should be returned in < 5 ms)
 This script demonstrates how to do a k-means variant where in addition the clusters are constrained to contain no more than a maximum number of points.
 
 [limited_size_clustering.ipynb](https://gist.github.com/mdouze/9126b72eb9a4b8bd6f624e20649edf73#file-limited_size_clustering-ipynb)
+
+## Asymmetric binary search
+
+This script demonstrates an asymmetric search use case: the query vectors are in full precision and the database vectors are compressed as binary vectors. This implementation is slow, it is mainly intended to show how much accuracy can be regained with asymmetric search.
+
+[demo_asymmetric_binary.ipynb](https://gist.github.com/mdouze/b2e6c6144d4e06fca8287f5257f15fed#file-demo_asymmetric_binary-ipynb)
+
