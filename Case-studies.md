@@ -8,4 +8,5 @@ This script demonstrates how to add/remove elements from an IVF dataset in a rol
 [demo_rolling_dataset.ipynb](https://gist.github.com/mdouze/430a67fbe0937482a1fd537e14c51af0#file-demo_rolling_dataset-ipynb)
 
 
-## 
+## Fast indexing of 20M vectors for max inner product search
+
