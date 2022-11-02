@@ -80,6 +80,8 @@
 
 [Binary hashing index benchmark](Binary-hashing-index-benchmark)
 
+[Case studies](Case-studies)
+
 ## Additional information
 
 [FAQ](FAQ)
