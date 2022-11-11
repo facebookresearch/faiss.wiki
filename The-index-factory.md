@@ -18,6 +18,8 @@ The numbers we indicate are examples, and d is the input dimension.
 | String                                     | Class name      | Comments |
 |--------------------------------------------|-----------------|----------|
 | IDMap                                      | `IndexIDMap`    | Used to enable `add_with_ids` on indexes that do not support it, mainly the flat indexes. |
+| IDMap2                                     | `IndexIDMap2`   | Same, but in addition supports `reconstruct`. |
+
 
 
 ## Vector transforms
