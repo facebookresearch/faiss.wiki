@@ -28,3 +28,10 @@ This script demonstrates an asymmetric search use case: the query vectors are in
 
 [demo_asymmetric_binary.ipynb](https://gist.github.com/mdouze/b2e6c6144d4e06fca8287f5257f15fed#file-demo_asymmetric_binary-ipynb)
 
+## Manual training of IVFPQ 
+
+This script demonstrates how to manually train an IVFPQ index enclosed in a OPQ pre-processor. This can be useful, for example, if there are pre-trained centroids handy for the data distribution.
+
+This is also implemented in the function [train_ivf_index_with_2level](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L86). It should be easy to expand to other types of composite indexes.
+
+[manual_IVFPQ_training.ipynb](https://gist.github.com/mdouze/8f43d37037d0ca19327539c0f8227f8e#file-manual_ivfpq_training-ipynb)
