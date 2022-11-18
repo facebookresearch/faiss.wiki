@@ -47,6 +47,41 @@ Calling `precompute_table()` takes `use_precomputed_table` into account and upda
 - on GPU, precomputed tables are enabled if the `GpuIndexIVFConfig::usePrecomputedTables` is set to true at construction. 
 The setting can be changed at runtime with `GpuIndexIVF::setPrecomputedCodes(bool enable)`. 
 
+# Transposed centroids table for PQ (Faiss 1.7.3+)
+
+Trained `ProductQuantizer` struct maintains a list of centroids in an 1D array field called `::centroids`, its layout is `(M, ksub, dsub)`. This allows to access the coordinates of the centroids directly.
+
+Faiss 1.7.3 introduces two new fields, which allow to perform the calls to `ProductQuantizer::compute_code()` faster:
+- `::transposed_centroids` which stores the coordinates of the centroids, its layout is `(dsub, M, ksub)`. 
+- `::centroids_sq_lengths` which stores the squared lengths of the centroids, its layout is `(M, ksub)`.
+
+These fields are not supposed to be accessed directly and are treated as temporary ones.
+
+Instead, 
+1. Prepare a ProductQuantizer
+2. Edit the coordinates of the centroids by accessing `::centroids` field, if needed.
+3. Use a new function `ProductQuantizer::sync_transposed_centroids()` which automatically populates these two fields based on the values in `::centroids` field. As a result, a different, more computationally efficient kernel will be used to evaluate `ProductQuantizer::compute_code()` call. Currently, the kernel is available for `dsub`=1, 2, 4 and 8.
+4. Perform `ProductQuantizer::compute_code()` or `ProductQuantizer::compute_codes()`.
+5. Use `ProductQuantizer::clear_transposed_centroids()` to clear this buffer, if it is not needed any more.
+
+The code snippet for ProductQuantizer is the following:
+```
+# prepare pq
+pq = faiss.ProductQuantizer(...)
+pq.train(...)
+
+# enable transposed centroids table to speedup compute_codes()
+pq.sync_transposed_centroids()
+
+# compute    
+codes_transposed = pq.compute_codes(...)
+
+# disable transposed centroids table once it is no longer needed
+pq.clear_transposed_centroids()
+```
+
+Please note that `pq.compute_codes()` might rarely produce a bit different results if transposed centroids tables are used (compared to the case if ones are not used) because of the finite precision of floating point values.
+
 # PCA matrix computation
 
 The PCA matrix is computed by: 
