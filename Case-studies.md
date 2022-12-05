@@ -35,3 +35,16 @@ This script demonstrates how to manually train an IVFPQ index enclosed in a OPQ 
 This is also implemented in the function [train_ivf_index_with_2level](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L86). It should be easy to expand to other types of composite indexes.
 
 [manual_IVFPQ_training.ipynb](https://gist.github.com/mdouze/8f43d37037d0ca19327539c0f8227f8e#file-manual_ivfpq_training-ipynb)
+
+## Mixed sparse-dense clustering 
+
+There is a sparse clustering implementation in `faiss.contrib.clustering`.
+This script demonstrates how to cluster vectors that are composed of a dense
+part of dimension d1 and a sparse part of dimension d2 where d2 >> d1. 
+The centroids are represented as full dense vectors. 
+
+The implementation relies on the `clustering.DatasetAssign` object, that abstracts
+away the representation of the vectors to cluster. The `clustering` module contains 
+a pure Python implementation of `kmeans` that can consume this `DatasetAssign`. 
+
+[sparse_dense_clustering.ipynb](https://gist.github.com/mdouze/f87ac3b5c66a6a0c3cfb8fbb59ff52e8#file-sparse_dense_clustering-ipynb)
