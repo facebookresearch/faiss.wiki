@@ -76,3 +76,8 @@ See [initial_centroids_demo.ipynb](https://gist.github.com/mdouze/9eb96d941c94ef
 ## How to transfer a trained OPQ and/or IVF centroids to another index? 
 
 See https://github.com/facebookresearch/faiss/issues/2455
+
+## How can I replace the inverted list content: 
+
+See 
+[demo_replace_invlists.ipynb](https://gist.github.com/mdouze/aef2078afdb12c027ed93672d9801399#file-demo_replace_invlists-ipynb)
