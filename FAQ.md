@@ -189,6 +189,17 @@ In C++ there is a helper function: [`fvecs_maybe_subsample`](https://github.com/
 If the dataset does not fit in RAM and/or comes from a stream, you need [reservoir sampling](https://en.wikipedia.org/wiki/Reservoir_sampling). 
 Here is an example implementation in Python: [reservoir_sampling.ipynb](https://gist.github.com/mdouze/92c5bafcf2b91356cf5e799e3889a0e9)
 
+## Can I use k-means with an inner-product index? 
+
+Running k-means with an inner-product dataset is supported. 
+The assignment then uses maximum inner product search and the centroids are updates with the mean of the vectors assigned to it. 
+
+Note however that k-means originally aims at minimizing the squared Euclidean distance between the training vectors and the centroids they are assigned to. The convergence properties of k-means are guaranteed in this setting. When using other metrics like inner product, there is no explicit loss to optimize and convergence is not guaranteed. 
+
+See also: [#2363](https://github.com/facebookresearch/faiss/issues/2363) [#2466](https://github.com/facebookresearch/faiss/issues/2466)
+
+
+
 ## Can I used an index trained on some kind of data to index some other type of data of the same dimension?
 
 No.
