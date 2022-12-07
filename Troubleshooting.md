@@ -173,12 +173,12 @@ And the following C++ pybind11 module:
 #include "faiss/index_io.h"
 
 void DoTest() {
-  constexpr size_t numEmbeddings = 1048576;
-  constexpr size_t embeddingDim = 256;
+  constexpr size_t numEmbeddings = 16384;
+  constexpr size_t embeddingDim = 16;
 
   std::vector<float> input(numEmbeddings * embeddingDim);
 
-  std::unique_ptr<faiss::Index> index(faiss::index_factory(embeddingDim, "PQ32np"));
+  std::unique_ptr<faiss::Index> index(faiss::index_factory(embeddingDim, "PQ4np"));
 
   index->train(numEmbeddings, input.data());
 
