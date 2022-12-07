@@ -1,13 +1,20 @@
 # Installing Faiss
 
-** This page is WIP, currently mainly notes ** 
-
 ## Standard installs
 
-See INSTALL.md
+We support compiling Faiss with cmake from source and installing via conda on a limited set of platforms: Linux (x86 and ARM), Mac (only x86), Windows (only x86). 
+For this, see [INSTALL.md](https://github.com/facebookresearch/faiss/blob/main/INSTALL.md). 
 
-## Compiling the python interface within an Anaconda install
+The reason why we don't support more platforms is because it is a lot of work to make sure Faiss runs 
+in the supported configurations: building the conda packages for a new release of Faiss always surfaces 
+compatibility issues. Anaconda provides a sufficiently controlled environment that we can be confident that it will run on 
+the user's machines (this is not the case with pip). 
 
+## Special configurations
+
+### Compiling the python interface within an Anaconda install
+
+The idea is to install everything via anaconda and link Faiss against that. 
 This is useful to make sure the MKL impementation is as fast as possible. 
 
 ```bash
@@ -18,30 +25,22 @@ git clone https://github.com/facebookresearch/faiss.git faiss_xx
 
 cd faiss_xx
 
-target_dir=$PWD/install_py
+LD_LIBRARY_PATH= MKLROOT=/private/home/matthijs/anaconda3/envs/host_env_for_faiss/lib CXX=$(which g++) \
+$cmake -B build -DBUILD_TESTING=ON -DFAISS_ENABLE_GPU=OFF \
+             -DFAISS_OPT_LEVEL=axv2 \
+             -DFAISS_ENABLE_C_API=ON \
+             -DCMAKE_BUILD_TYPE=Release \
+             -DBLA_VENDOR=Intel10_64_dyn .
 
-# often the system cmake is too old
-cmake=path_to_compiled_cmake
 
-$cmake -B build \
-    -DFAISS_ENABLE_GPU=OFF \
-    -DBLA_VENDOR=Intel10_64_dyn \
-    -DMKL_LIBRARIES=$CONDA_PREFIX/lib \
-    -DPython_EXECUTABLE=$(which python) \
-    -DFAISS_OPT_LEVEL=avx2 \
-    -DCMAKE_BUILD_TYPE=Release
+make -C build -j10 swigfaiss && (cd build/faiss/python ; python3 setup.py build)
 
-make -C build -j 10
-
-(cd build/faiss/python/ ; python setup.py install --prefix $target_dir )
-
-(cd ..; PYTHONPATH=$target_dir/lib/python3.7/site-packages/faiss-1.6.3-py3.7.egg/ python  -c "
-
+(cd tests ; PYTHONPATH=../build/faiss/python/build/lib/ OMP_NUM_THREADS=1 python -m unittest -v discover )
 
 ```
 
 
-## Compiling Faiss on ARM
+### Compiling Faiss on ARM
 
 Commands for an ubuntu 18 image on an Amazon c6g.8xlarge machine : 
 
