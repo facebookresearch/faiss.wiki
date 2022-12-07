@@ -27,15 +27,25 @@ We monitor issues actively.
 We label issues as: 
 - *question*    = you asked a question
 - *help wanted* = very basic question, maybe the community can help? 
+- *unconfirmed bug* = if what you report is correct, then it's a bug
 - *bug*         = we verified there is a bug
-- *install*     = install-time problem (compile, etc.)
-- *GPU*         = GPU-specific issue
+- *install*     = install-time problem (compile, conda, etc.)
+- *GPU* / *ARM* = GPU-specific or ARM-specific issue
 - *cant-repro*  = we cannot repro because there is insufficient info or the bug does not appear when we test
 - *enhancement* = we will consider implementing a fix (not necessarily soon)
+- *documentation* = issue with the documentation (docstrings / C++ code comments / wiki)
+- *invalid* / *out-of-scope* = we are not going to do anything about it 
 
 We expect users to close the issues they open. 
 However, we aggressively close issues after 15 days of inactivity, even if they are not fixed. 
 Feel free to re-open if you have the exact same problem.
+
+## Our pull request workflow
+
+We welcome contributions to Faiss, see [CONTRIBUTING](https://github.com/facebookresearch/faiss/blob/main/CONTRIBUTING.md). 
+There is quite some overhead for us to accept PRs and include them in Faiss. 
+Therefore, don't be surprised if it takes some time to accept very small PRs.
+
 
 # Compile errors
 
