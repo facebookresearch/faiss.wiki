@@ -156,6 +156,8 @@ If that directory is not writable or a dangling symlink or a very slow disk, the
 
 It is possible to deadlock FAISS in Python / pybind11 interaction in the following scenario. Consider a simple pybind11 call from Python:
 ```python
+import faiss
+
 from faisstest_module import RunFaissTest
 
 if __name__ == "__main__":
