@@ -81,3 +81,7 @@ See https://github.com/facebookresearch/faiss/issues/2455
 
 See 
 [demo_replace_invlists.ipynb](https://gist.github.com/mdouze/aef2078afdb12c027ed93672d9801399#file-demo_replace_invlists-ipynb)
+
+## How can I get access to non-8 bit quantization code entries in PQ / IVFPQ / AQ ?
+
+You need a `BitStringReader`, see [#2285](https://github.com/facebookresearch/faiss/issues/2285#issuecomment-1087228404)
