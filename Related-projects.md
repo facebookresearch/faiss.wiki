@@ -71,9 +71,16 @@ You may be interested in:
 
 - Poeem (by JD.com): joint training of recommendation embeddings and index: https://github.com/jdcomsearch/poeem
 
+- Pinecone: a fully fledged similarity search service (closed source, not based on Faiss) https://www.pinecone.io/
+
 - Weaviate: a text indexing service with a custom HNSW implementation https://www.semi.technology/developers/weaviate/current/vector-index-plugins/
 
 - Pyserini: a document indexing library that uses Lucene and Faiss https://github.com/castorini/pyserini
+
+- Qdrant: a vector search engine based on HNSW that supports filtering https://qdrant.tech/
+
+- Redis: a vector search engine that supports HNSW (k-nn and range search), https://redis.io/docs/stack/search/reference/vectors/
+
 
 # Benchmarks
 
@@ -94,5 +101,5 @@ You may be interested in:
 
 - a series of video tutorials from James Briggs on FAISS and other similarity search topics: https://www.youtube.com/watch?v=B7wmo_NImgM&list=PLIUOU7oqGTLhlWpTz4NnuT3FekouIVlqc&index=4
 
-- not really about Faiss, but about vector search engines like Weaviate: https://www.youtube.com/watch?v=WijYx9_Bpkw (this episode is with Yury Malkov, the inventor of HNSW).
+- not really about Faiss, but about vector search engines like Weaviate: https://www.youtube.com/watch?v=WijYx9_Bpkw (this episode is with Yury Malkov, the inventor of HNSW). Episode with Matthijs Douze about quantization and Faiss: https://open.spotify.com/episode/7i1ytL29K2IRbeQJjXsEKZ
 
