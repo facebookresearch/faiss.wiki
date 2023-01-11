@@ -53,3 +53,9 @@ Note however that while mathematically equivalent, this may not interact well wi
 The reverse transformation also uses an additional dimension to the vector, see [Asymmetric Mapping Quantization
 for Nearest Neighbor Search, Hong et al, PAMI'20](https://cse.buffalo.edu/~jsyuan/papers/2020/Asymmetric_Mapping_Quantization_for_Nearest_Neighbor_Search.pdf). 
 
+## How can I find the farthest away vector instead of the nearest one? 
+
+For cosine distance and inner product, just query the opposite vector. 
+
+For L2, there is a trick that also involves one additional dimension: 
+[demo_farthest_L2.ipynb](https://gist.github.com/mdouze/c7653aaa8c3549b28bad75bd67543d34#file-demo_farthest_l2-ipynb)
