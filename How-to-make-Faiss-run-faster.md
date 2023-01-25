@@ -1,5 +1,7 @@
 This page contains all the options and tricks to make Faiss run faster, including the speed-vs-accuracy tradeoffs where the speed is more important.
 
+The topics are provided in no particular order of importance.
+
 # Huge memory pages pages
 
 It is a typical situation that Faiss uses the random access pattern to reach the data that it needs. The most typical example is the access to codebooks. As a result, TLB cache operates under a very heavy pressure. It was observed that the use of 2M / 1G [huge memory pages](https://en.wikipedia.org/wiki/Page_(computer_memory)#Multiple_page_sizes) helps in certain cases. In particular, the use of 2M / 1G pages allowed to gain up to 20% speed increase in our certain vector codec experiments on x86-64 platform. Unfortunately, Faiss does not contain a built-in support for marking certain allocated memory blocks as huge-pages-are-important-here ones. So, the simpliest way to try out huge memory pages in your application is to use memory allocators that support ones, such as [mimalloc](https://github.com/microsoft/mimalloc).
