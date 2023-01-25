@@ -2,6 +2,10 @@ This page contains all the options and tricks to make Faiss run faster, includin
 
 The topics are provided in no particular order of importance.
 
+# Speed vs accuracy: pick the index family
+
+(todo: add)
+
 # Speed vs accuracy: pick the index parameters
 
 It is very common to instantiate an index via `faiss.index_factory()` call. But this way of instantiating does not allow to pick many of the available speed-related parameters. Many of Faiss components may utilize:
@@ -86,13 +90,21 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 (todo: add)
 
-# Speed vs accuracy: pick the index family
-
-(todo: add)
-
 # Speed vs accuracy: approximate versions of algorithms
 
 (todo: add about top-k heap)
+
+# Transposed centroid table for Product Quantizer for Faiss 1.7.3+
+
+Allows to trade some very minor amount of RAM for a speedup of `pq.search()` call.
+
+[The reference in wiki](https://github.com/facebookresearch/faiss/wiki/Implementation-notes#transposed-centroids-table-for-pq-faiss-173)
+
+This can be used for IndexPQ and IndexIVFPQ as well, for example:
+```python
+index_ivf.pq.sync_transposed_centroids()
+D, I = index.search(xq, k)
+```
 
 # Vector codecs
 
@@ -100,8 +112,8 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 # Advanced: C++ templates
 
-Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function (faiss/utils/distances_simd.cpp) that computes inner products between a single d-dimenionsal vector x and ny d-dimensional vectors y. As one may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and a compiler. 
-```
+Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function from [faiss/utils/distances_simd.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_simd.cpp) that computes inner products between a single `d`-dimenionsal vector `x` and `ny` `d`-dimensional vectors `y`. As one may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and a compiler. 
+```C++
 void fvec_inner_products_ny(
         float* dis,
         const float* x,
