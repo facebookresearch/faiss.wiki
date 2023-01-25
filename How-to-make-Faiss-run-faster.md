@@ -17,11 +17,11 @@ By default, the index parameters should work reasonably good in the most general
 
 # Speed vs accuracy: k-means clustering
 
-K-means clustering is an often facility inside Faiss. By default, k-means implementation in [faiss/Clustering.h](https://github.com/facebookresearch/faiss/blob/main/faiss/Clustering.h) uses 25 iterations and up to 256 samples from the input dataset per cluster needed. The samples are chosen randomly. For example, the default `PQx12` training is ~4x slower than `PQx10` training and ~16x slower than `PQx8` training because of the proportionally higher number of used samples from the input dataset.
+K-means clustering is an often used facility inside Faiss. By default, k-means implementation in [faiss/Clustering.h](https://github.com/facebookresearch/faiss/blob/main/faiss/Clustering.h) uses 25 iterations (`niter` variable) and up to 256 samples from the input dataset per cluster needed (`max_points_per_centroid` variable). The samples are chosen randomly. For example, the default `PQx12` training is ~4x slower than `PQx10` training and ~16x slower than `PQx8` training because of the proportionally higher number of used samples from the input dataset.
 
 IVF-based indices use 10 iterations of k-means by default ([faiss/IndexIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.h), [faiss/IndexBinaryIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexBinaryIVF.h), [faiss/gpu/GpuIndexIVF.cu](https://github.com/facebookresearch/faiss/blob/main/faiss/gpu/GpuIndexIVF.h)).
 
-One may play with these numbers. 
+**The recipe:** Play with parameters of k-means clustering `niter` and `max_points_per_centroid`.
 
 # Huge memory pages pages
 
