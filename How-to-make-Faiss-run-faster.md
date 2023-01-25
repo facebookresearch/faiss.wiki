@@ -4,7 +4,11 @@ The topics are provided in no particular order of importance.
 
 # Speed vs accuracy: pick the index family
 
-(todo: add)
+Start from picking the index [for similarity search](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index) or [for vector codec](https://github.com/facebookresearch/faiss/wiki/Vector-codecs) purposes.
+
+Additionally, please read the information about [additive quantizers](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers).
+
+Additionally, there is a family of ProductAdditiveQuantizer-based indices that is not fully documented and benchmarked yet :(, but we're working on it.
 
 # Speed vs accuracy: pick the index parameters
 
@@ -117,6 +121,8 @@ while app_is_running:
 # Vector codecs
 
 Fast vector decoding facilities were [added](https://github.com/facebookresearch/faiss/wiki/Vector-codecs#experimental-high-performance-decoder-kernels) in the form of C++ templates for certain indices.
+
+Do not use [Polysemous codes](https://github.com/facebookresearch/faiss/wiki/The-index-factory) for vector codec purposes. For example, use `PQ5x12np` instead of `PQ5x12`. 
 
 # Advanced: C++ templates
 
