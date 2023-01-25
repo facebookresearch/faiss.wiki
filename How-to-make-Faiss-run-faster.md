@@ -67,20 +67,22 @@ If a huge dataset is passed as an input, then it might be possible that the data
 
 # Intrinsics and AVX-512
 
-Faiss uses certain custom kernels that involve the usage AVX2 or ARM NEON intrinsics. Currently, Faiss does not provide specialized AVX-512 kernels (except for faiss/utils/distances_fused/avx512.h, which needs to be enabled manually). Historically, there are three reasons for this:
+Faiss uses certain custom kernels that involve the usage AVX2 or ARM NEON intrinsics. Currently, Faiss does not provide specialized AVX-512 kernels (except for [one](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_fused/avx512.h), which needs to be enabled manually). Historically, there are several reasons for this:
 * AVX-512 computations lead to CPU downclocking, which typically result in a lower performance (compared vs AVX2 version). 
 * AVX-512 kernels need developer time and dedication, and kernels may be tricky to create and benchmark.
 * AVX-512 would increase the compilation time on our end, because it would introduce a new set of binaries.
-Also, Faiss may use Intel MKL library that is capable of using AVX-512 under the hood (if MKL decides to), and it common that GEMM operations take the most of the time.
+* Faiss may use Intel MKL library that is capable of using AVX-512 under the hood (if MKL decides to), so expensive GEMM-related operations are accelerated via AVX-512.
 
 As of today (Jan 2023):
 * AVX-512 downclocking seems to be fixed in new generations of Intel CPUs. 
 * AMD Zen4 seems to provide support for AVX-512 instructions.
-* [bfloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instructions come to AVX-512, which can be used for certain cases, such as Additive Quantizers. But it needs to be created and benchmarked first.
+* [bfloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instructions come to AVX-512, which can be used for certain cases, such as Additive Quantizers. But the corresponding support needs to be added and benchmarked first.
 
 So, it is possible that Faiss will add some AVX-512 kernels in the future.
 
 Faiss may use Intel MKL library, which allows to enable/disable certain instruction sets via [the following](https://www.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/support-functions/miscellaneous/mkl-enable-instructions.html), if it fits your case and/or if the frequency downclocking is not beneficial.
+
+The only AVX-512 provided custom kernel so far is a [fused kernel](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_fused/avx512.h) that combines the L2 distance computation and the closest nearest search neighbor search. This kernel needs to be enabled manually. It may provide some additional minor speedup for PQ training or k-means clustering with small dimensionality values (1-16).
 
 # The hardware: CPU
 
@@ -147,10 +149,6 @@ void fvec_inner_products_ny(
 Custom specialized kernels tend to show better performance than a general-purpose code, but at the cost of the binary size.
 
 Please feel free to add some custom kernels that fit your case, if appropriate, and send us a pull request with your change! :)
-
-# Advanced: fused kernels
-
-faiss/utils/distances_fused/distances_fused.h contains a fused kernel that combines the L2 distance computation and the closest nearest search neighbor search. 
 
 # Feedback
 
