@@ -77,7 +77,7 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 # Speed vs accuracy: k-means
 
-By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed.
+By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed. As a result, the default PQx12 training is ~4x slower than PQx10 training and ~16x slower than PQx8 because of the proportionally higher number of used samples from the input dataset.
 
 IVF-based indices use 10 iterations of k-means by default (faiss/IndexIVF.h, faiss/BinaryIVF.h, faiss/gpu/GpuIndexIVF.cu).
 
