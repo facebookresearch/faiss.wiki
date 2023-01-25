@@ -65,7 +65,7 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 # Advanced: C++ templates
 
-Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function (faiss/utils/distances_simd.cpp) that computes inner products between a single d-dimenionsal vector x and ny d-dimensional vectors y. As you may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and the compiler. 
+Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function (faiss/utils/distances_simd.cpp) that computes inner products between a single d-dimenionsal vector x and ny d-dimensional vectors y. As one may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and a compiler. 
 ```
 void fvec_inner_products_ny(
         float* dis,
@@ -93,8 +93,12 @@ void fvec_inner_products_ny(
 ```
 Custom specialized kernels tend to show better performance than a general-purpose code, but at the cost of the binary size.
 
-Please feel free to add some custom cases and kernels that fit your cases, if appropriate, and send a pull request with your change! :)
+Please feel free to add some custom kernels that fit your case, if appropriate, and send us a pull request with your change! :)
+
+# Advanced: fused kernels
+
+faiss/utils/distances_fused/distances_fused.h contains a fused kernel that combines the L2 distance computation and the closest nearest search neighbor search. 
 
 # Feedback
 
-All the feedback regarding the Faiss execution speed is highly appreciated!
+All the feedback regarding the Faiss execution speed is highly appreciated! The most valuable feedback would be a reproducible standalone python script or a C++ small program that allows to detect hot-spots inside Faiss.
