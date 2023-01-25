@@ -63,6 +63,13 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 (todo: add about top-k heap)
 
+# Speed vs accuracy: k-means
+
+By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed. 
+IVF-based indices use 10 iterations (faiss/IndexIVF.h, faiss/BinaryIVF.h, faiss/gpu/GpuIndexIvf.cu).
+
+One may play with these numbers. 
+
 # Advanced: C++ templates
 
 Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function (faiss/utils/distances_simd.cpp) that computes inner products between a single d-dimenionsal vector x and ny d-dimensional vectors y. As one may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and a compiler. 
