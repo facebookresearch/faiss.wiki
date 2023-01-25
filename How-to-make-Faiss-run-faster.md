@@ -11,7 +11,7 @@ It is very common to instantiate an index via `faiss.index_factory()` call. But 
 * various internal buffers for processing an input data in chunks, mentioned on this page.
 * random number generators; these ones are used to ensure that results can be reproduced.
 
-By default, the index parameters should work reasonably good in the most general cases. But it is highly recommended to study the available parameters in order to find an optimal point in you speed-vs-accuracy-vs-RAM case.
+**The default index parameters should work reasonably good in the most general cases.** But it is highly recommended to study the available parameters in order to find an optimal point in your particular speed-vs-accuracy-vs-RAM case.
 
 **The recipe:** study the available parameters of a chosen index and its subindices.
 
@@ -22,6 +22,12 @@ K-means clustering is an often used facility inside Faiss. By default, k-means i
 IVF-based indices use 10 iterations of k-means by default ([faiss/IndexIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.h), [faiss/IndexBinaryIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexBinaryIVF.h), [faiss/gpu/GpuIndexIVF.cu](https://github.com/facebookresearch/faiss/blob/main/faiss/gpu/GpuIndexIVF.h)).
 
 **The recipe:** Play with parameters of k-means clustering `niter` and `max_points_per_centroid`.
+
+# Batches
+
+Faiss is optimized for working with batches of samples, rather than processing samples one by one.
+
+**The recipe:** Try to process your samples in batches, if appropriate.
 
 # Huge memory pages pages
 
@@ -42,10 +48,6 @@ The core team is aware that Faiss does not use support the operation under the m
 Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/documentation/get-started-with-mkl-for-dpcpp/top.html), if possible. MKL uses OpenMP library under the hood. According to the MKL manual, it runs the best if the number of threads equals to the number of physical cores ([for example](https://community.intel.com/t5/Intel-oneAPI-Math-Kernel-Library/MKL-no-of-threads-vs-no-of-processor/td-p/1072982)).
 
 **The recipe:** try setting the number of used OMP threads to the number of physical CPU cores, unless you're using a version of Faiss without any multithreading. So, on a 12C/24T machine run your application as 'OMP_NUM_THREADS=12 my-application'.
-
-# Batches
-
-Faiss is optimized for working with batches of samples, rather than processing samples one by one.
 
 # The sizes of various buffers
 
