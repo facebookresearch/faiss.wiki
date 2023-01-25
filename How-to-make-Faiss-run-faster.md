@@ -51,7 +51,7 @@ As of today (Jan 2023):
 * AMD Zen4 seems to provide support for AVX-512 instructions.
 * [bfloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instructions come to AVX-512, which can be used for certain cases, such as Additive Quantizers. But it needs to be created and benchmarked first.
 
-So, it is possible that Faiss will add the support of AVX-512 in the future.
+So, it is possible that Faiss will add some AVX-512 kernels in the future.
 
 Faiss may use Intel MKL library, which allows to enable/disable certain instruction sets via [the following](https://www.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/support-functions/miscellaneous/mkl-enable-instructions.html). Maybe, it will be beneficial for your CPU to disable AVX-512 for MKL.
 
@@ -69,19 +69,28 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 # Speed vs accuracy: pick the index parameters
 
+It is very common to instantiate an index via faiss.index_factory() call. But this way of instantiating does not allow to pick many of the available speed-related parameters. Many of Faiss components may imply:
+* iterative algorithms; the more iterations performed, the better the recall rate is.
+* heuristics that limit the number of possible candidates considered during the training or the search process, such as [beam search](https://en.wikipedia.org/wiki/Beam_search). The more candidates are evaluated, the better the recall rate is.
+* additional optional versions, such as LUT-based approximations; they allow to trade the speed for accuracy.
+* sizes of various internal buffers, mentioned on this page.
+* the use of random number generators; these ones are used to ensure that results can be reproduced.
+
+By default, the index parameters should work reasonably good in the most general cases. But it is highly recommended to study the available parameters in order to find an optimal point in you speed-vs-accuracy-vs-RAM case.
+
 (todo: add)
-
-# Speed vs accuracy: approximate versions of algorithms
-
-(todo: add about top-k heap)
 
 # Speed vs accuracy: k-means
 
-By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed. As a result, the default PQx12 training is ~4x slower than PQx10 training and ~16x slower than PQx8 because of the proportionally higher number of used samples from the input dataset.
+By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed. The samples are chosen randomly. As a result, the default PQx12 training is ~4x slower than PQx10 training and ~16x slower than PQx8 because of the proportionally higher number of used samples from the input dataset.
 
 IVF-based indices use 10 iterations of k-means by default (faiss/IndexIVF.h, faiss/BinaryIVF.h, faiss/gpu/GpuIndexIVF.cu).
 
 One may play with these numbers. 
+
+# Speed vs accuracy: approximate versions of algorithms
+
+(todo: add about top-k heap)
 
 # Vector codecs
 
