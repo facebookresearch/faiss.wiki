@@ -13,7 +13,7 @@ It is very common to instantiate an index via `faiss.index_factory()` call. But 
 * heuristics that limit the number of possible candidates considered during the training or the search process, such as [beam search](https://en.wikipedia.org/wiki/Beam_search). The more candidates are evaluated, the better the recall rate is.
 * additional optional versions, such as LUT-based approximations; they allow to trade the speed for accuracy.
 * computations that are optimized for a particular case, such as [big-batch IVF search](https://github.com/facebookresearch/faiss/pull/2567).
-* various internal buffers for processing an input data in chunks, mentioned on this page.
+* various internal buffers for processing an input data in chunks; see below.
 * random number generators; these ones are used to ensure that results can be reproduced.
 
 **The default index parameters should work reasonably good in the most general cases.** But it is highly recommended to study the available parameters in order to find an optimal point in your particular speed-vs-accuracy-vs-RAM case.
@@ -54,17 +54,19 @@ Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/d
 
 **The recipe:** try setting the number of used OMP threads to the number of physical CPU cores, unless you're using a version of Faiss without any multithreading. So, on a 12C/24T machine run your application as `OMP_NUM_THREADS=12 my-application`.
 
-# The sizes of various buffers
+# Sizes of various internal buffers
 
-If a huge dataset is passed as an input, then it might be possible that the dataset will be split into chunks and processed chunk-by-chunk under the hood. It is possible to speedup the overall processing by increasing the size of a chunk, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such allocations. Here is the list of various buffer sizes that one may vary:
+If a huge dataset is passed as an input, then it might be possible that the dataset will be split into chunks and processed chunk-by-chunk under the hood. It is possible to speedup the overall processing by increasing the size of a chunk, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such memory allocations. Here is the list of various internal buffer sizes that one may vary:
 
-* faiss::LocalSearchQuantizer.chunk_size
-* faiss::AdditiveQuantizer.max_mem_distances
-* faiss::multi_index_quantizer_search_bs
-* faiss::index2layer_sa_encode_bs
-* faiss::product_quantizer_compute_codes_bs
+* `faiss::LocalSearchQuantizer.chunk_size`
+* `faiss::AdditiveQuantizer.max_mem_distances`
+* `faiss::multi_index_quantizer_search_bs`
+* `faiss::index2layer_sa_encode_bs`
+* `faiss::product_quantizer_compute_codes_bs`
 
 (todo: add others)
+
+Unfortunately, some internal buffers are not currently exposed.
 
 # Intrinsics and AVX-512
 
@@ -99,9 +101,10 @@ Allows to trade some very minor amount of RAM for a speedup of `pq.search()` cal
 
 [The reference in wiki](https://github.com/facebookresearch/faiss/wiki/Implementation-notes#transposed-centroids-table-for-pq-faiss-173)
 
-This can be used for IndexPQ and IndexIVFPQ as well, for example:
+This can be used for CPU-based IndexPQ and IndexIVFPQ as well, for example:
 ```python
-# train an ivfpq index
+# train an IVFPQ CPU index
+...
 
 # create the tables
 index.pq.sync_transposed_centroids()
@@ -117,7 +120,7 @@ Fast vector decoding facilities were [added](https://github.com/facebookresearch
 
 # Advanced: C++ templates
 
-Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function from [faiss/utils/distances_simd.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_simd.cpp) that computes inner products between a single `d`-dimenionsal vector `x` and `ny` `d`-dimensional vectors `y`. As one may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and a compiler. 
+Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function from [faiss/utils/distances_simd.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_simd.cpp) that computes inner products between a single `d`-dimenionsal vector `x` and `ny` `d`-dimensional vectors `y`.  
 ```C++
 void fvec_inner_products_ny(
         float* dis,
@@ -143,6 +146,8 @@ void fvec_inner_products_ny(
 #undef DISPATCH
 }
 ```
+As one may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and a compiler.
+
 Custom specialized kernels tend to show better performance than a general-purpose code, but at the cost of the binary size.
 
 Please feel free to add some custom kernels that fit your case, if appropriate, and send us a pull request with your change! :)
