@@ -71,8 +71,9 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 # Speed vs accuracy: k-means
 
-By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed. 
-IVF-based indices use 10 iterations (faiss/IndexIVF.h, faiss/BinaryIVF.h, faiss/gpu/GpuIndexIvf.cu).
+By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed.
+
+IVF-based indices use 10 iterations of k-means by default (faiss/IndexIVF.h, faiss/BinaryIVF.h, faiss/gpu/GpuIndexIVF.cu).
 
 One may play with these numbers. 
 
