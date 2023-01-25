@@ -91,14 +91,6 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 
 The only AVX-512 provided custom kernel so far is a [fused kernel](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_fused/avx512.h) that combines the L2 distance computation and the closest nearest search neighbor search. This kernel needs to be enabled manually. It may provide some additional minor speedup for PQ training or k-means clustering in case of small dimensionality values (1-16).
 
-# The hardware: CPU
-
-(todo: add)
-
-# The hardware: GPU
-
-(todo: add)
-
 # Transposed centroid table for Product Quantizer for Faiss 1.7.3+
 
 Allows to trade some very minor amount of RAM for a speedup of `pq.search()` call.
