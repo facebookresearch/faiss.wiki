@@ -30,13 +30,71 @@ Faiss is optimized for working with batches of samples. So, if one passes a huge
 
 Faiss uses certain custom kernels that involve the usage AVX2 or ARM NEON intrinsics. Currently, Faiss does not provide specialized AVX-512 kernels (except for faiss/utils/distances_fused/avx512.h, which needs to be enabled manually). Historically, there are three reasons for this:
 * AVX-512 computations lead to CPU downclocking, which typically result in a lower performance (compared vs AVX2 version). 
-* AVX-512 kernels needs developer time and dedication. Kernels might be tricky, say, in case of PQ4fs.
+* AVX-512 kernels need developer time and dedication, and kernels may be tricky to create and benchmark (perf, Intel VTune, uica.uops.info, etc.)
 * AVX-512 increases the compilation time.
-Also, Faiss may use Intel MKL library that can use AVX-512 if it decides to, and typically GEMM operations take the most of the time.
+Also, Faiss may use Intel MKL library that is capable of using AVX-512 under the hood (if MKL decides to), and it common that GEMM operations take the most of the time.
 
 As of today (Jan 2023):
-* AVX-512 downclocking seems to be fixed in a new generation of Intel CPUs. 
+* AVX-512 downclocking seems to be fixed in new generations of Intel CPUs. 
 * AMD Zen4 seems to provide support for AVX-512 instructions.
-* BF16 comes to AVX-512, which can be used for certain cases, such as Additive Quantizers.
+* [bfloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instructions come to AVX-512, which can be used for certain cases, such as Additive Quantizers. But it needs to be created and benchmarked first.
 
-Faiss may use Intel MKL library, which allows to enable/disable certain instruction sets via [the following](https://www.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/support-functions/miscellaneous/mkl-enable-instructions.html).
+So, it is possible that Faiss will add the support of AVX-512 in the future.
+
+Faiss may use Intel MKL library, which allows to enable/disable certain instruction sets via [the following](https://www.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/support-functions/miscellaneous/mkl-enable-instructions.html). Maybe, it will be beneficial for your CPU to disable AVX-512 for MKL.
+
+# The hardware: CPU
+
+(todo: add)
+
+# The hardware: GPU
+
+(todo: add)
+
+# Speed vs accuracy: pick the index family
+
+(todo: add)
+
+# Speed vs accuracy: pick the index parameters
+
+(todo: add)
+
+# Speed vs accuracy: approximate versions of algorithms
+
+(todo: add about top-k heap)
+
+# Advanced: C++ templates
+
+Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function (faiss/utils/distances_simd.cpp) that computes inner products between a single d-dimenionsal vector x and ny d-dimensional vectors y. As you may see, there are specialized cases for the dimensionalities of 1, 2, 4, 8 and 12, which reference to custom kernels, otherwise the implementation relies on a general-purposes code and the compiler. 
+```
+void fvec_inner_products_ny(
+        float* dis,
+        const float* x,
+        const float* y,
+        size_t d,
+        size_t ny) {
+#define DISPATCH(dval)                                  \
+    case dval:                                          \
+        fvec_op_ny_D##dval<ElementOpIP>(dis, x, y, ny); \
+        return;
+
+    switch (d) {
+        DISPATCH(1)
+        DISPATCH(2)
+        DISPATCH(4)
+        DISPATCH(8)
+        DISPATCH(12)
+        default:
+            fvec_inner_products_ny_ref(dis, x, y, d, ny);
+            return;
+    }
+#undef DISPATCH
+}
+```
+Custom specialized kernels tend to show better performance than a general-purpose code, but at the cost of the binary size.
+
+Please feel free to add some custom cases and kernels that fit your cases, if appropriate, and send a pull request with your change! :)
+
+# Feedback
+
+All the feedback regarding the Faiss execution speed is highly appreciated!
