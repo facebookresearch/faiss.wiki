@@ -20,9 +20,13 @@ Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/d
 
 **The recipe:** try setting the number of used OMP threads to the number of physical CPU cores, unless you're using a version of Faiss without any multithreading. So, on a 12C/24T machine run your application as 'OMP_NUM_THREADS=12 my-application'.
 
+# Batches
+
+Faiss is optimized for working with batches of samples, rather than processing samples one by one.
+
 # The sizes of various buffers
 
-Faiss is optimized for working with batches of samples. So, if one passes a huge dataset, then it might be possible that the dataset will be processed in chunks inside Faiss. It is possible to speedup the overall processing by increasing the sizes of chunks, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such allocations. Here is the list of various buffer sizes that one may vary:
+If a huge dataset as an input, then it might be possible that the dataset will be processed in chunks inside Faiss. It is possible to speedup the overall processing by increasing the sizes of chunks, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such allocations. Here is the list of various buffer sizes that one may vary:
 
 * faiss::LocalSearchQuantizer.chunk_size
 * faiss::AdditiveQuantizer.max_mem_distances
@@ -76,6 +80,10 @@ By default, k-means implementation in faiss/Clustering.h uses 25 iterations and 
 IVF-based indices use 10 iterations of k-means by default (faiss/IndexIVF.h, faiss/BinaryIVF.h, faiss/gpu/GpuIndexIVF.cu).
 
 One may play with these numbers. 
+
+# Vector codecs
+
+(todo: add)
 
 # Advanced: C++ templates
 
