@@ -34,7 +34,7 @@ Note that this is equivalent to using an index with `METRIC_L2`, except that the
 
 ## Additional metrics
 
-Additional metrics are only supported by `IndexFlat`, and soon by `GpuIndexFlat`.
+Additional metrics are supported by `IndexFlat`, `IndexHNSW` and `GpuIndexFlat`.
 
 [`METRIC_L1`](https://en.wikipedia.org/wiki/Taxicab_geometry), [`METRIC_Linf`](https://en.wikipedia.org/wiki/Chebyshev_distance) and [`METRIC_Lp`](https://en.wikipedia.org/wiki/Lp_space) metrics are supported. `METRIC_Lp` includes use of `Index::metric_arg` (C++) / `index.metric_arg` (Python) to set the power.
 
