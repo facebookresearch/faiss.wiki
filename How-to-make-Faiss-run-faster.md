@@ -1,4 +1,4 @@
-This page contains all the options and tricks to make Faiss run faster, including speed-vs-accuracy tradeoffs.
+This page contains all the options and tricks to make Faiss run faster, including the speed-vs-accuracy tradeoffs where the speed is more important.
 
 # Huge memory pages pages
 
