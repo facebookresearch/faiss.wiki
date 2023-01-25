@@ -2,9 +2,30 @@ This page contains all the options and tricks to make Faiss run faster, includin
 
 The topics are provided in no particular order of importance.
 
+# Speed vs accuracy: pick the index parameters
+
+It is very common to instantiate an index via `faiss.index_factory()` call. But this way of instantiating does not allow to pick many of the available speed-related parameters. Many of Faiss components may utilize:
+* iterative algorithms; the more iterations performed, the better the recall rate is.
+* heuristics that limit the number of possible candidates considered during the training or the search process, such as [beam search](https://en.wikipedia.org/wiki/Beam_search). The more candidates are evaluated, the better the recall rate is.
+* additional optional versions, such as LUT-based approximations; they allow to trade the speed for accuracy.
+* various internal buffers for processing an input data in chunks, mentioned on this page.
+* random number generators; these ones are used to ensure that results can be reproduced.
+
+By default, the index parameters should work reasonably good in the most general cases. But it is highly recommended to study the available parameters in order to find an optimal point in you speed-vs-accuracy-vs-RAM case.
+
+**The recipe:** study the available parameters of a chosen index and its subindices.
+
+# Speed vs accuracy: k-means clustering
+
+K-means clustering is an often facility inside Faiss. By default, k-means implementation in [faiss/Clustering.h](https://github.com/facebookresearch/faiss/blob/main/faiss/Clustering.h) uses 25 iterations and up to 256 samples from the input dataset per cluster needed. The samples are chosen randomly. For example, the default `PQx12` training is ~4x slower than `PQx10` training and ~16x slower than `PQx8` training because of the proportionally higher number of used samples from the input dataset.
+
+IVF-based indices use 10 iterations of k-means by default ([faiss/IndexIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.h), [faiss/IndexBinaryIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexBinaryIVF.h), [faiss/gpu/GpuIndexIVF.cu](https://github.com/facebookresearch/faiss/blob/main/faiss/gpu/GpuIndexIVF.h)).
+
+One may play with these numbers. 
+
 # Huge memory pages pages
 
-It is a typical situation that Faiss uses the random access pattern to reach the data that it needs. The most typical example is the access to codebooks. As a result, TLB cache operates under a very heavy pressure. It was observed that the use of 2M / 1G [huge memory pages](https://en.wikipedia.org/wiki/Page_(computer_memory)#Multiple_page_sizes) helps in certain cases. In particular, the use of 2M / 1G pages allowed to gain up to 20% speed increase in our certain vector codec experiments on x86-64 platform. Unfortunately, Faiss does not contain a built-in support for marking certain allocated memory blocks as huge-pages-are-important-here ones. So, the simpliest way to try out huge memory pages in your application is to use memory allocators that support ones, such as [mimalloc](https://github.com/microsoft/mimalloc).
+It is a typical situation that Faiss uses the random access pattern to access the needed data, such as codebooks. As a result, TLB cache operates under a very heavy pressure. It was observed that the use of 2M / 1G [huge memory pages](https://en.wikipedia.org/wiki/Page_(computer_memory)#Multiple_page_sizes) helps in certain cases. In particular, the use of 2M / 1G pages allowed to gain up to 20% speed increase in our certain vector codec experiments on x86-64 platform. Unfortunately, Faiss does not contain a built-in support for marking certain allocated memory blocks as huge-pages-are-important-here ones. So, the simpliest way to try out huge memory pages in your application is to use memory allocators that support ones, such as [mimalloc](https://github.com/microsoft/mimalloc).
 
 We did not conduct any experiments with huge memory pages on ARM platform yet.
 
@@ -66,27 +87,6 @@ Faiss may use Intel MKL library, which allows to enable/disable certain instruct
 # Speed vs accuracy: pick the index family
 
 (todo: add)
-
-# Speed vs accuracy: pick the index parameters
-
-It is very common to instantiate an index via faiss.index_factory() call. But this way of instantiating does not allow to pick many of the available speed-related parameters. Many of Faiss components may imply:
-* iterative algorithms; the more iterations performed, the better the recall rate is.
-* heuristics that limit the number of possible candidates considered during the training or the search process, such as [beam search](https://en.wikipedia.org/wiki/Beam_search). The more candidates are evaluated, the better the recall rate is.
-* additional optional versions, such as LUT-based approximations; they allow to trade the speed for accuracy.
-* sizes of various internal buffers, mentioned on this page.
-* the use of random number generators; these ones are used to ensure that results can be reproduced.
-
-By default, the index parameters should work reasonably good in the most general cases. But it is highly recommended to study the available parameters in order to find an optimal point in you speed-vs-accuracy-vs-RAM case.
-
-(todo: add)
-
-# Speed vs accuracy: k-means
-
-By default, k-means implementation in faiss/Clustering.h uses 25 iterations and max 256 samples from the input dataset per cluster needed. The samples are chosen randomly. As a result, the default PQx12 training is ~4x slower than PQx10 training and ~16x slower than PQx8 because of the proportionally higher number of used samples from the input dataset.
-
-IVF-based indices use 10 iterations of k-means by default (faiss/IndexIVF.h, faiss/BinaryIVF.h, faiss/gpu/GpuIndexIVF.cu).
-
-One may play with these numbers. 
 
 # Speed vs accuracy: approximate versions of algorithms
 
