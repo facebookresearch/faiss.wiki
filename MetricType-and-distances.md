@@ -8,12 +8,23 @@ For the full list of metrics, [see here](https://github.com/facebookresearch/fai
 
 Faiss reports squared Euclidean (L2) distance, avoiding the square root. This is still monotonic as the Euclidean distance, but if exact distances are needed, an additional square root of the result is needed.
 
+This metric is invariant to rotations of the data (orthonormal matrix transformations). 
+
 ## METRIC_INNER_PRODUCT
 
-This is typically used for maximum inner product search. This is not by itself cosine similarity, unless the vectors are normalized (lie on the surface of a unit hypersphere; see cosine similarity below).
+This is typically used for maximum inner product search in recommendation systems. 
+The norm of the query vectors does not affect the ranking of results (of course the norm of the database vectors *does* matter). 
+This is not by itself cosine similarity, unless the vectors are normalized (lie on the surface of a unit hypersphere; see cosine similarity below).
 
 ## How can I index vectors for cosine similarity?
 
+The cosine similarity is defined by:
+
+cos(x, y) = <x, y> / (||x|| * ||y||)
+
+It is a similarity, not a distance, so one would typically search vectors with a *larger* similarity.  
+
+By normalizing query and database vectors beforehand, the problem can be mapped back to a maximum inner product search.
 To do this: 
 - build an index with `METRIC_INNER_PRODUCT`
 - normalize the vectors prior to adding them to the index (with `faiss.normalize_L2` in Python)
@@ -55,7 +66,8 @@ for Nearest Neighbor Search, Hong et al, PAMI'20](https://cse.buffalo.edu/~jsyua
 
 ## How can I find the farthest away vector instead of the nearest one? 
 
-For cosine distance and inner product, just query the opposite vector. 
+For cosine similarity and inner product, just query the opposite vector. 
 
-For L2, there is a trick that also involves one additional dimension: 
+For L2, there is a trick that involves one additional dimension: 
 [demo_farthest_L2.ipynb](https://gist.github.com/mdouze/c7653aaa8c3549b28bad75bd67543d34#file-demo_farthest_l2-ipynb)
+
