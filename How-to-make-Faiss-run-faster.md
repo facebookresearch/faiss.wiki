@@ -22,7 +22,7 @@ Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/d
 
 # The sizes of various buffers
 
-Faiss is optimized for working with batches of samples. So, if one passes a huge dataset, then it might be possible that the dataset is going to be processed in chunks inside Faiss. It is possible to speedup the overall processing by increasing the sizes of chunks, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, increases the amount of RAM for the allocated chunks and the time that is needed for such allocations. Here is the list of various buffer sizes that one may vary:
+Faiss is optimized for working with batches of samples. So, if one passes a huge dataset, then it might be possible that the dataset will be processed in chunks inside Faiss. It is possible to speedup the overall processing by increasing the sizes of chunks, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such allocations. Here is the list of various buffer sizes that one may vary:
 
 * faiss::LocalSearchQuantizer.chunk_size
 * faiss::AdditiveQuantizer.max_mem_distances
