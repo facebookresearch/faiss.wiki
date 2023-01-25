@@ -18,9 +18,11 @@ This is not by itself cosine similarity, unless the vectors are normalized (lie 
 
 ## How can I index vectors for cosine similarity?
 
-The cosine similarity is defined by:
+The cosine similarity between vectors $x$ and $y$ is defined by:
 
-cos(x, y) = <x, y> / (||x|| * ||y||)
+$$
+\cos(x, y) = \frac{\langle x, y \rangle}{\|x\| \times \|y\|}
+$$
 
 It is a similarity, not a distance, so one would typically search vectors with a *larger* similarity.  
 
@@ -30,7 +32,7 @@ To do this:
 - normalize the vectors prior to adding them to the index (with `faiss.normalize_L2` in Python)
 - normalize the vectors prior to searching them 
 
-Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by d_L2^2 = 2 - 2 * d_IP.
+Note that this is equivalent to using an index with `METRIC_L2`, except that the distances are related by $\| x - y \|^2 = 2 - 2 \times \langle x, y \rangle$ for normalized vectors.
 
 ## Additional metrics
 
