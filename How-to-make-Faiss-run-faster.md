@@ -49,13 +49,13 @@ The core team is aware that Faiss does not have a NUMA-supported code. This mean
 
 # Intel MKL library
 
-Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/documentation/get-started-with-mkl-for-dpcpp/top.html), if possible. MKL uses OpenMP library under the hood. According to the MKL manual, it runs the best if the number of used threads equals to the number of physical cores ([for example](https://community.intel.com/t5/Intel-oneAPI-Math-Kernel-Library/MKL-no-of-threads-vs-no-of-processor/td-p/1072982)).
+Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/documentation/get-started-with-mkl-for-dpcpp/top.html), if possible. MKL uses OpenMP library under the hood. According to the MKL manual, it runs the best if the number of used threads equals to the number of physical cores ([for example](https://community.intel.com/t5/Intel-oneAPI-Math-Kernel-Library/MKL-no-of-threads-vs-no-of-processor/td-p/1072982)), which is in agreement with our benchmarks.
 
 **The recipe:** try setting the number of used OMP threads to the number of physical CPU cores, unless you're using a version of Faiss without any multithreading. So, on a 12C/24T machine run your application as `OMP_NUM_THREADS=12 my-application`.
 
 # The sizes of various buffers
 
-If a huge dataset as an input, then it might be possible that the dataset will be processed in chunks inside Faiss. It is possible to speedup the overall processing by increasing the sizes of chunks, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such allocations. Here is the list of various buffer sizes that one may vary:
+If a huge dataset is passed as an input, then it might be possible that the dataset will be split into chunks and processed chunk-by-chunk under the hood. It is possible to speedup the overall processing by increasing the size of a chunk, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such allocations. Here is the list of various buffer sizes that one may vary:
 
 * faiss::LocalSearchQuantizer.chunk_size
 * faiss::AdditiveQuantizer.max_mem_distances
@@ -102,8 +102,14 @@ Allows to trade some very minor amount of RAM for a speedup of `pq.search()` cal
 
 This can be used for IndexPQ and IndexIVFPQ as well, for example:
 ```python
-index_ivf.pq.sync_transposed_centroids()
-D, I = index.search(xq, k)
+# train an ivfpq index
+
+# create the tables
+index.pq.sync_transposed_centroids()
+
+# do the search
+while app_is_running:
+  D, I = index.search(xq, k)
 ```
 
 # Vector codecs
