@@ -15,7 +15,7 @@ Additionally, there is a family of ProductAdditiveQuantizer-based indices that i
 Matthijs: leaving it out since we did not document it yet ;-) 
 --> 
 
-## Speed vs accuracy: pick the index parameters
+## Pick the index parameters
 
 XXXXX Please provide names of the fields to be more concrete 
 
@@ -31,7 +31,7 @@ It is very common to instantiate an index via `faiss.index_factory()` call. But 
 
 **The recipe:** study the available parameters of a chosen index and its subindices.
 
-## Speed vs accuracy: k-means clustering
+## K-means clustering
 
 K-means clustering is an often used facility inside Faiss. By default, k-means implementation in [faiss/Clustering.h](https://github.com/facebookresearch/faiss/blob/main/faiss/Clustering.h) uses 25 iterations (`niter` parameter) and up to 256 samples from the input dataset per cluster needed (`max_points_per_centroid` parameter). The samples are chosen randomly. For example, the default `PQx12` training is ~4x slower than `PQx10` training and ~16x slower than `PQx8` training because of the proportionally higher number of used samples from the input dataset.
 
