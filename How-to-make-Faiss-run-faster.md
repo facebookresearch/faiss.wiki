@@ -1,4 +1,4 @@
-This page contains all the options and tricks to make Faiss run faster, including the speed-vs-accuracy tradeoffs where the speed is more important.
+This page contains a few sparse performance tips to make Faiss run faster, including the speed-vs-accuracy tradeoffs where the speed is more important.
 
 The topics are provided in no particular order of importance.
 
@@ -8,12 +8,17 @@ Start from picking the index [for similarity search](https://github.com/facebook
 
 Additionally, please read the information about [additive quantizers](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers).
 
-Additionally, there is a family of ProductAdditiveQuantizer-based indices that is not fully documented and benchmarked yet :(, but we're working on it.
+<!-- 
+Additionally, there is a family of ProductAdditiveQuantizer-based indices that is not fully documented and benchmarked yet :(, but we're working on it. 
+Matthijs: leaving it out since we did not document it yet ;-) 
+--> 
 
 # Speed vs accuracy: pick the index parameters
 
-It is very common to instantiate an index via `faiss.index_factory()` call. But this way of instantiating does not allow to pick many of the available speed-related parameters. Many of Faiss components may utilize:
-* iterative algorithms; the more iterations performed, the better the recall rate is.
+XXXXX Please provide names of the fields to be more concrete 
+
+It is very common to instantiate an index via `faiss.index_factory()` call. But this way of instantiating sets the index parameters to safe values, while there are many speed-related parameters. Many of Faiss components may utilize:
+* iterative algorithms used at encoding time; the more iterations performed, the better the recall rate is (HNSW `efConstruction`, ResidualQuantizer `beam_size`, LocalSearchQuantizer `encode_ils_iters`). 
 * heuristics that limit the number of possible candidates considered during the training or the search process, such as [beam search](https://en.wikipedia.org/wiki/Beam_search). The more candidates are evaluated, the better the recall rate is.
 * additional optional versions, such as LUT-based approximations; they allow to trade the speed for accuracy.
 * computations that are optimized for a particular case, such as [big-batch IVF search](https://github.com/facebookresearch/faiss/pull/2567).
@@ -35,12 +40,15 @@ IVF-based indices use 10 iterations of k-means by default ([faiss/IndexIVF.h](ht
 # Batches
 
 Faiss is optimized for working with batches of samples, rather than processing samples one by one.
+Internally, Faiss parallelizes over the batch elements in a way that is more efficient than if parallelization was performed by the caller. 
 
 **The recipe:** try to process your samples in batches, if appropriate.
 
 # Huge memory pages pages
 
-It is a typical situation that Faiss uses the random access pattern to access the needed data, such as codebooks. As a result, TLB cache operates under a very heavy pressure. It was observed that the use of 2M / 1G [huge memory pages](https://en.wikipedia.org/wiki/Page_(computer_memory)#Multiple_page_sizes) helps in certain cases. In particular, the use of 2M / 1G pages allowed to gain up to 20% speed increase in our certain vector codec experiments on x86-64 platform. Unfortunately, Faiss does not contain a built-in support for marking certain allocated memory blocks as huge-pages-are-important-here ones. So, the simplest way to try out huge memory pages in your application is to use a memory allocator that support ones, such as [mimalloc](https://github.com/microsoft/mimalloc).
+XXXX specify what system (kernel) support is needed for that
+
+It is a typical situation that Faiss uses the random access pattern to access the needed data, such as codebooks. As a result, TLB cache operates under a very heavy pressure. It was observed that the use of 2M / 1G [huge memory pages](https://en.wikipedia.org/wiki/Page_(computer_memory)#Multiple_page_sizes) helps in certain cases. In particular, the use of 2M / 1G pages allowed to gain up to 20% speed increase in our certain vector codec experiments on x86-64 platform. Faiss does not contain a built-in support for marking certain allocated memory blocks as huge-pages-are-important-here ones. So, the simplest way to try out huge memory pages in your application is to use a memory allocator that support ones, such as [mimalloc](https://github.com/microsoft/mimalloc).
 
 We did not conduct any experiments with huge memory pages on ARM platform yet.
 
@@ -48,13 +56,13 @@ We did not conduct any experiments with huge memory pages on ARM platform yet.
 
 # NUMA nodes
 
-The core team is aware that Faiss does not have a NUMA-supported code. This means that Faiss does not have certain internal facilities that, for example, coordinate memory allocations in order to minimize the traffic between the NUMA nodes. As an example, we had an observation where two runs of the same benchmark on a single 12C/24T NUMA node and on four NUMA nodes on the same machine would yield the same running time!
+Faiss does not have a NUMA-aware code. This means that Faiss does not coordinate memory allocations in order to minimize the traffic between the NUMA nodes. As an example, we had an observation where two runs of the same benchmark on a single 12C/24T NUMA node and on four NUMA nodes on the same machine would yield the _same_ running time!
 
 **The recipe:** try playing with the number of cpu resources that you allocate for your application. 
 
 # Intel MKL library
 
-Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/documentation/get-started-with-mkl-for-dpcpp/top.html), if possible. MKL uses OpenMP library under the hood. According to the MKL manual, it runs the best if the number of used threads equals to the number of physical cores ([for example](https://community.intel.com/t5/Intel-oneAPI-Math-Kernel-Library/MKL-no-of-threads-vs-no-of-processor/td-p/1072982)), which is in agreement with our benchmarks.
+Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/documentation/get-started-with-mkl-for-dpcpp/top.html), if possible. MKL uses OpenMP library under the hood. According to the MKL manual, it runs the best if the number of used threads equals to the number of physical cores ([for example](https://community.intel.com/t5/Intel-oneAPI-Math-Kernel-Library/MKL-no-of-threads-vs-no-of-processor/td-p/1072982)), which is in agreement with our benchmarks. The default setting is that it uses the number of hyperthreads (twice the number of cores). 
 
 **The recipe:** try setting the number of used OMP threads to the number of physical CPU cores, unless you're using a version of Faiss without any multithreading. So, on a 12C/24T machine run your application as `OMP_NUM_THREADS=12 my-application`.
 
@@ -70,11 +78,12 @@ If a huge dataset is passed as an input, then it might be possible that the data
 
 (todo: add others)
 
-Unfortunately, some internal buffers are not currently exposed.
+<!-- Unfortunately, some internal buffers are not currently exposed. --> 
 
-# Intrinsics and AVX-512
+# AVX-512 support 
 
-Faiss uses certain custom kernels that involve the usage AVX2 or ARM NEON intrinsics. Currently, Faiss does not provide specialized AVX-512 kernels (except for [one](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_fused/avx512.h), which needs to be enabled manually). Historically, there are several reasons for this:
+Faiss uses custom kernels that involve the usage AVX2 or ARM NEON intrinsics. Currently, Faiss does not provide specialized AVX-512 kernels (except for [one](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_fused/avx512.h), which must be enabled manually). 
+We consider supporting AVX-512 more widely, but: 
 * Faiss may use Intel MKL library (if available) that is capable of using AVX-512 under the hood (if MKL decides to). So, expensive GEMM-related operations are accelerated via AVX-512.
 * AVX-512 computations lead to CPU downclocking, which may result in a lower performance (compared vs AVX2 version).
 * AVX-512 kernels need developer time and dedication, and kernels may be tricky to create and benchmark.
@@ -85,16 +94,17 @@ As of today (Jan 2023):
 * AMD Zen4 seems to provide support for AVX-512 instructions.
 * [bfloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instructions come to AVX-512, which can be used for certain cases, such as Additive Quantizers. But the corresponding support needs to be added and benchmarked first.
 
-So, it is possible that Faiss will add some AVX-512 kernels in the future.
+<!-- So, it is possible that Faiss will add some AVX-512 kernels in the future. --> 
 
 Faiss may use Intel MKL library, which allows to enable/disable certain instruction sets via [the following](https://www.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/support-functions/miscellaneous/mkl-enable-instructions.html), if it fits your case and/or if the frequency downclocking is not beneficial.
 
 The only AVX-512 provided custom kernel so far is a [fused kernel](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_fused/avx512.h) that combines the L2 distance computation and the closest nearest search neighbor search. This kernel needs to be enabled manually. It may provide some additional minor speedup for PQ training or k-means clustering in case of small dimensionality values (1-16).
 
-# Transposed centroid table for Product Quantizer for Faiss 1.7.3+
+# Transposed centroid table for Product Quantizer 
+
+(Faiss 1.7.3+)
 
 Allows to trade some very minor amount of RAM for a speedup of `pq.search()` call.
-
 [The reference in wiki](https://github.com/facebookresearch/faiss/wiki/Implementation-notes#transposed-centroids-table-for-pq-faiss-173)
 
 This can be used for CPU-based IndexPQ and IndexIVFPQ as well, for example:
@@ -112,11 +122,11 @@ while app_is_running:
 
 # Vector codecs
 
-Fast vector decoding facilities were [added](https://github.com/facebookresearch/faiss/wiki/Vector-codecs#experimental-high-performance-decoder-kernels) in the form of C++ templates for certain indices.
+Fast vector decoding facilities were [added](https://github.com/facebookresearch/faiss/wiki/Vector-codecs#experimental-high-performance-decoder-kernels) in the form of C++ templates for certain codecs.
 
-Do not use [Polysemous codes](https://github.com/facebookresearch/faiss/wiki/The-index-factory) for vector codec purposes. For example, use `PQ5x12np` instead of `PQ5x12`. 
+To speed up training, do not use [Polysemous codes](https://github.com/facebookresearch/faiss/wiki/The-index-factory) for vector codec purposes. For example, use `PQ5x12np` instead of `PQ5x12`. 
 
-# Advanced: C++ templates
+# Implmentation-level: C++ templates
 
 Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function from [faiss/utils/distances_simd.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_simd.cpp) that computes inner products between a single `d`-dimenionsal vector `x` and `ny` `d`-dimensional vectors `y`.  
 ```C++
@@ -152,4 +162,4 @@ Please feel free to add some custom kernels that fit your case, if appropriate, 
 
 # Feedback
 
-All the feedback regarding the Faiss execution speed is highly appreciated! The most valuable feedback would be a reproducible standalone python script or a C++ small program that allows to detect hot-spots inside Faiss.
+All the feedback regarding the Faiss execution speed is highly appreciated! The most valuable feedback would be a reproducible standalone python script or a small C++ program that exposes performance hot-spots inside Faiss.
