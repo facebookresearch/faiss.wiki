@@ -92,8 +92,15 @@ If a huge dataset is passed as an input, then it might be possible that the data
 * `faiss.multi_index_quantizer_search_bs`
 * `faiss.index2layer_sa_encode_bs`
 * `faiss.product_quantizer_compute_codes_bs`
-
-(todo: add others)
+* `faiss.index_ivfpq_add_core_o_bs`
+* `faiss.precomputed_table_max_bytes`
+* `faiss.hamming_batch_size`
+* `faiss.rowwise_minmax_sa_encode_bs`
+* `faiss.rowwise_minmax_sa_decode_bs`
+* `faiss.distance_compute_blas_threshold`
+* `faiss.distance_compute_blas_query_bs`
+* `faiss.distance_compute_blas_database_bs`
+* `faiss.distance_compute_min_k_reservoir`
 
 <!-- Unfortunately, some internal buffers are not currently exposed. --> 
 
