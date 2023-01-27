@@ -66,6 +66,8 @@
 
 [Setting search parameters for one query](Setting-search-parameters-for-one-query)
 
+[How to make Faiss run faster](How-to-make-Faiss-run-faster)
+
 ## Typical use cases and benchmarks
 
 [Low level benchmarks](Low-level-benchmarks)
