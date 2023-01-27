@@ -50,11 +50,11 @@ Internally, Faiss parallelizes over the batch elements in a way that is more eff
 
 These tips are about the environment of Faiss: threading, memory configuration, etc.
 
-## Huge memory pages pages
+## Huge memory pages
 
-XXXX specify what system (kernel) support is needed for that
+Most modern CPU architectures and operating systems support [Huge memory pages](https://en.wikipedia.org/wiki/Page_(computer_memory)#Multiple_page_sizes).
 
-It is a typical situation that Faiss uses the random access pattern to access the needed data, such as codebooks. As a result, TLB cache operates under a very heavy pressure. It was observed that the use of 2M / 1G [huge memory pages](https://en.wikipedia.org/wiki/Page_(computer_memory)#Multiple_page_sizes) helps in certain cases. In particular, the use of 2M / 1G pages allowed to gain up to 20% speed increase in our certain vector codec experiments on x86-64 platform. Faiss does not contain a built-in support for marking certain allocated memory blocks as huge-pages-are-important-here ones. So, the simplest way to try out huge memory pages in your application is to use a memory allocator that support ones, such as [mimalloc](https://github.com/microsoft/mimalloc).
+It is a typical situation that Faiss uses the random access pattern to access the needed data, such as codebooks. As a result, TLB cache operates under a very heavy pressure. It was observed that the use of helps in certain cases. In particular, the use of 2M / 1G pages allowed to gain up to 20% speed increase in our certain vector codec experiments on x86-64 platform. Faiss does not contain a built-in support for marking certain allocated memory blocks as huge-pages-are-important-here ones. So, the simplest way to try out huge memory pages in your application is to use a memory allocator that support ones, such as [mimalloc](https://github.com/microsoft/mimalloc).
 
 We did not conduct any experiments with huge memory pages on ARM platform yet.
 
