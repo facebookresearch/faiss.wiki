@@ -17,12 +17,21 @@ Matthijs: leaving it out since we did not document it yet ;-)
 
 ## Pick the index parameters
 
-XXXXX Please provide names of the fields to be more concrete 
-
 It is very common to instantiate an index via `faiss.index_factory()` call. But this way of instantiating sets the index parameters to safe values, while there are many speed-related parameters. Many of Faiss components may utilize:
-* iterative algorithms used at encoding time; the more iterations performed, the better the recall rate is (HNSW `efConstruction`, ResidualQuantizer `beam_size`, LocalSearchQuantizer `encode_ils_iters`). 
+* iterative algorithms used at encoding time; the more iterations performed, the better the recall rate is.
+  * HNSW: `efConstruction`
+  * ResidualQuantizer: `niter_codebook_refine`
+  * LocalSearchQuantizer: `encode_ils_iters`, `icm_iters`, `train_iters`, `encode_ils_iters` (for vector codecs)
 * heuristics that limit the number of possible candidates considered during the training or the search process, such as [beam search](https://en.wikipedia.org/wiki/Beam_search). The more candidates are evaluated, the better the recall rate is.
-* additional optional versions, such as LUT-based approximations; they allow to trade the speed for accuracy.
+  * IndexBinaryIVF: `nprobe`, `max_codes`
+  * IndexIVF: `nprobe`, `max_codes`
+  * ResidualQuantizer: `max_beam_size`
+  * HNSW: `efSearch`
+* additional optional versions, such as LUT-based approximations; they allow to trade the speed for accuracy
+  * IndexIVFPQ: `do_polysemous_training`, `polysemous_ht`, `use_precomputed_table`
+  * IndexIVFPQFastScan: `use_precomputed_table`
+  * IndexPQ: `do_polysemous_training`, `polysemous_ht`, `search_type`
+  * ResidualQuantizer: `use_beam_LUT`, `approx_topk_mode`, `train_type`
 * computations that are optimized for a particular case, such as [big-batch IVF search](https://github.com/facebookresearch/faiss/pull/2567).
 * various internal buffers for processing an input data in chunks; see below.
 * random number generators; these ones are used to ensure that results can be reproduced.
@@ -76,11 +85,12 @@ Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/d
 
 If a huge dataset is passed as an input, then it might be possible that the dataset will be split into chunks and processed chunk-by-chunk under the hood. It is possible to speedup the overall processing by increasing the size of a chunk, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such memory allocations. Here is the list of various internal buffer sizes that one may vary:
 
-* `faiss::LocalSearchQuantizer.chunk_size`
-* `faiss::AdditiveQuantizer.max_mem_distances`
-* `faiss::multi_index_quantizer_search_bs`
-* `faiss::index2layer_sa_encode_bs`
-* `faiss::product_quantizer_compute_codes_bs`
+* `IndexBinaryFlat.query_batch_size`
+* `LocalSearchQuantizer.chunk_size`
+* `AdditiveQuantizer.max_mem_distances`
+* `faiss.multi_index_quantizer_search_bs`
+* `faiss.index2layer_sa_encode_bs`
+* `faiss.product_quantizer_compute_codes_bs`
 
 (todo: add others)
 
