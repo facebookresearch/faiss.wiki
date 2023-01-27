@@ -32,6 +32,7 @@ It is very common to instantiate an index via `faiss.index_factory()` call. But 
   * IndexIVFPQFastScan: `use_precomputed_table`
   * IndexPQ: `do_polysemous_training`, `polysemous_ht`, `search_type`
   * ResidualQuantizer: `use_beam_LUT`, `approx_topk_mode`, `train_type`
+  * LocalSearchQuantizer: `update_codebooks_with_double`
 * computations that are optimized for a particular case, such as [big-batch IVF search](https://github.com/facebookresearch/faiss/pull/2567).
 * various internal buffers for processing an input data in chunks; see below.
 * random number generators; these ones are used to ensure that results can be reproduced.
