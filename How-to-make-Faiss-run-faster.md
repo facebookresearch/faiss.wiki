@@ -1,8 +1,10 @@
 This page contains a few sparse performance tips to make Faiss run faster, including the speed-vs-accuracy tradeoffs where the speed is more important.
 
-The topics are provided in no particular order of importance.
+# Speed vs. accuracy index parameters
 
-# Speed vs accuracy: pick the index family
+Here is a summary of parameters to look at when configuring an index.
+
+## Pick the index family
 
 Start from picking the index [for similarity search](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index) or [for vector codec](https://github.com/facebookresearch/faiss/wiki/Vector-codecs) purposes.
 
@@ -13,7 +15,7 @@ Additionally, there is a family of ProductAdditiveQuantizer-based indices that i
 Matthijs: leaving it out since we did not document it yet ;-) 
 --> 
 
-# Speed vs accuracy: pick the index parameters
+## Speed vs accuracy: pick the index parameters
 
 XXXXX Please provide names of the fields to be more concrete 
 
@@ -29,7 +31,7 @@ It is very common to instantiate an index via `faiss.index_factory()` call. But 
 
 **The recipe:** study the available parameters of a chosen index and its subindices.
 
-# Speed vs accuracy: k-means clustering
+## Speed vs accuracy: k-means clustering
 
 K-means clustering is an often used facility inside Faiss. By default, k-means implementation in [faiss/Clustering.h](https://github.com/facebookresearch/faiss/blob/main/faiss/Clustering.h) uses 25 iterations (`niter` parameter) and up to 256 samples from the input dataset per cluster needed (`max_points_per_centroid` parameter). The samples are chosen randomly. For example, the default `PQx12` training is ~4x slower than `PQx10` training and ~16x slower than `PQx8` training because of the proportionally higher number of used samples from the input dataset.
 
@@ -37,14 +39,18 @@ IVF-based indices use 10 iterations of k-means by default ([faiss/IndexIVF.h](ht
 
 **The recipe:** play with parameters of k-means clustering `niter` and `max_points_per_centroid`.
 
-# Batches
+## Query batches
 
 Faiss is optimized for working with batches of samples, rather than processing samples one by one.
 Internally, Faiss parallelizes over the batch elements in a way that is more efficient than if parallelization was performed by the caller. 
 
 **The recipe:** try to process your samples in batches, if appropriate.
 
-# Huge memory pages pages
+# System configuration
+
+These tips are about the environment of Faiss: threading, memory configuration, etc.
+
+## Huge memory pages pages
 
 XXXX specify what system (kernel) support is needed for that
 
@@ -54,19 +60,19 @@ We did not conduct any experiments with huge memory pages on ARM platform yet.
 
 **The recipe:** try a memory allocator that supports huge memory pages and try to run your application with ones being enabled. Please be aware that huge memory pages is a scarce resources and it needs to be managed carefully.
 
-# NUMA nodes
+## NUMA nodes
 
 Faiss does not have a NUMA-aware code. This means that Faiss does not coordinate memory allocations in order to minimize the traffic between the NUMA nodes. As an example, we had an observation where two runs of the same benchmark on a single 12C/24T NUMA node and on four NUMA nodes on the same machine would yield the _same_ running time!
 
 **The recipe:** try playing with the number of cpu resources that you allocate for your application. 
 
-# Intel MKL library
+## Intel MKL library
 
 Faiss uses [Intel MKL library](https://www.intel.com/content/www/us/en/develop/documentation/get-started-with-mkl-for-dpcpp/top.html), if possible. MKL uses OpenMP library under the hood. According to the MKL manual, it runs the best if the number of used threads equals to the number of physical cores ([for example](https://community.intel.com/t5/Intel-oneAPI-Math-Kernel-Library/MKL-no-of-threads-vs-no-of-processor/td-p/1072982)), which is in agreement with our benchmarks. The default setting is that it uses the number of hyperthreads (twice the number of cores). 
 
 **The recipe:** try setting the number of used OMP threads to the number of physical CPU cores, unless you're using a version of Faiss without any multithreading. So, on a 12C/24T machine run your application as `OMP_NUM_THREADS=12 my-application`.
 
-# Sizes of various internal buffers
+## Sizes of various internal buffers
 
 If a huge dataset is passed as an input, then it might be possible that the dataset will be split into chunks and processed chunk-by-chunk under the hood. It is possible to speedup the overall processing by increasing the size of a chunk, thus increasing the effectiveness of cache and linear algebra operations. On the other hand, it increases the amount of RAM for the allocated chunks and the time that is needed for such memory allocations. Here is the list of various internal buffer sizes that one may vary:
 
@@ -80,7 +86,7 @@ If a huge dataset is passed as an input, then it might be possible that the data
 
 <!-- Unfortunately, some internal buffers are not currently exposed. --> 
 
-# AVX-512 support 
+## AVX-512 support 
 
 Faiss uses custom kernels that involve the usage AVX2 or ARM NEON intrinsics. Currently, Faiss does not provide specialized AVX-512 kernels (except for [one](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_fused/avx512.h), which must be enabled manually). 
 We consider supporting AVX-512 more widely, but: 
@@ -126,7 +132,11 @@ Fast vector decoding facilities were [added](https://github.com/facebookresearch
 
 To speed up training, do not use [Polysemous codes](https://github.com/facebookresearch/faiss/wiki/The-index-factory) for vector codec purposes. For example, use `PQ5x12np` instead of `PQ5x12`. 
 
-# Implmentation-level: C++ templates
+# Implementation-level
+
+There are tradeoffs in terms of code size vs. runtime that can be adjusted at implementation time. 
+
+## C++ templates
 
 Faiss is implemented in C++ and it heavily utilizes template dispatching for various cases. For example, this is the function from [faiss/utils/distances_simd.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances_simd.cpp) that computes inner products between a single `d`-dimenionsal vector `x` and `ny` `d`-dimensional vectors `y`.  
 ```C++
@@ -159,6 +169,10 @@ As one may see, there are specialized cases for the dimensionalities of 1, 2, 4,
 Custom specialized kernels tend to show better performance than a general-purpose code, but at the cost of the binary size.
 
 Please feel free to add some custom kernels that fit your case, if appropriate, and send us a pull request with your change! :)
+
+## CUDA templates 
+
+Due to the rigid constraints of GPU computations, templates are more heavily used in the CUDA code than in the C++ code. 
 
 # Feedback
 
