@@ -55,3 +55,5 @@ To reach higher precisions (and fully use the GPU memory), the size of the codes
 
 ![](img/hybrid_cpu_gpu/hybrid_cpu_gpu_PQ64.png)
 
+* In these cases the best options are either the IVF Flat coarse quantizer or the flat one
+* The cost of the list scanning is relatively more important than for smaller codes. 
