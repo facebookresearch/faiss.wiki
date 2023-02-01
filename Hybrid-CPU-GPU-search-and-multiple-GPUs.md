@@ -26,6 +26,7 @@ The achievable tradeoffs are:
 
 For each plot, the platoform of the coarse quantizer is indicated first then that of the inverted list scanning. 
 The indexes that work out-of-the-box are indicated with `*`. Others are simulated in Python with `search_precomputed`. 
+Note that the x-axis is scaled arbitrarily to show all operating points.
 
 Observations: 
 * CPU scanning is not competitive -- the index should be on GPU
