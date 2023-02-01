@@ -82,6 +82,8 @@
 
 [Binary hashing index benchmark](Binary-hashing-index-benchmark)
 
+[Hybrid CPU/GPU and multiple GPUs](Hybrid-CPU-GPU-search-and-multiple-GPUs)
+
 [Case studies](Case-studies)
 
 ## Additional information
