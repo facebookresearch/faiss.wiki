@@ -22,7 +22,7 @@ On a single GPU, the degrees of freedom are:
 
 The achievable tradeoffs are: 
 
-[hybrid_cpu_gpu_1GPU.png](hybrid_cpu_gpu_1GPU.png)
+![](img/hybrid_cpu_gpu/hybrid_cpu_gpu_1GPU.png)
 
 
 ## Multiple GPU experiments 
