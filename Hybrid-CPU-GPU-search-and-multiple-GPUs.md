@@ -24,12 +24,28 @@ The achievable tradeoffs are:
 
 ![](img/hybrid_cpu_gpu/hybrid_cpu_gpu_1GPU.png)
 
+For each plot, the platoform of the coarse quantizer is indicated first then that of the inverted list scanning. 
+The indexes that work out-of-the-box are indicated with `*`. Others are simulated in Python with `search_precomputed`. 
+
 Observations: 
 * CPU scanning is not competitive -- the index should be on GPU
 * A non-exhaustive coarse quantizer is important for almost all operating points: can be a GPU IVFFlat or a HNSW
-* Tiling the computation helps only marginally (there are 100k queries so need already pretty large tiles)
-* The indexes that work out-of-the-box are indicated with `*`. Others are simulated in Python with `search_precomputed`. 
-
-
+* Tiling the computation helps only marginally (the tile size here is 16384)
+* The supported indexes cover the optimal operating points quite well. For example to obtain a HNSW coarse quantizer and inverted lists on GPU, use `index_cpu_to_gpu` on the index, since that will not convert the HNSW coarse quantizer to GPU. 
 
 ## Multiple GPU experiments 
+
+Here we run the same experiment with 4 GPUs, and we keep only the options where the inverted lists are stored on GPU. 
+In that case, in addition to the CPU / GPU options, we have the option to make replicas of the dataset or shard it (see [the Faiss paper](https://arxiv.org/abs/1702.08734), section 5.4). 
+
+
+![](img/hybrid_cpu_gpu/hybrid_cpu_gpu_4GPU.png)
+
+
+Observations: 
+* Using replicas gets the best results for most operating points, but this is not possible when GPU RAM is the limiting factor, then shards are the only option (set `GpuMultipleClonerOptions.shard = true`)
+* Sharding with a common quantizer (implemented in `IndexShardsIVF`) gets the best operating points. This is enabled via `GpuMultipleClonerOptions.common_ivf_quantizer = true`
+* in this setting the ratio of GPU compute over CPU compute increases, so it becomes less interesting to use the CPU (HNSW) to do coarse quantization
+* the best coarse quantizers are the GPU IVFFlat and the Flat one, depending on the operating point. 
+
+
