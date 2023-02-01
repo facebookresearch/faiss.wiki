@@ -53,4 +53,5 @@ Observations:
 
 To reach higher precisions (and fully use the GPU memory), the size of the codes must be increased. This is possible up to 64 bytes per vector in this case. We do an additional experiment on the Deep1B dataset. 
 
+![](img/hybrid_cpu_gpu/hybrid_cpu_gpu_PQ64.png)
 
