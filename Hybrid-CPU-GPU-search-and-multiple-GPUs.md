@@ -24,5 +24,12 @@ The achievable tradeoffs are:
 
 ![](img/hybrid_cpu_gpu/hybrid_cpu_gpu_1GPU.png)
 
+Observations: 
+* CPU scanning is not competitive -- the index should be on GPU
+* A non-exhaustive coarse quantizer is important for almost all operating points: can be a GPU IVFFlat or a HNSW
+* Tiling the computation helps only marginally (there are 100k queries so need already pretty large tiles)
+* The indexes that work out-of-the-box are indicated with `*`. Others are simulated in Python with `search_precomputed`. 
+
+
 
 ## Multiple GPU experiments 
