@@ -49,4 +49,8 @@ Observations:
 * in this setting the ratio of GPU compute over CPU compute increases, so it becomes less interesting to use the CPU (HNSW) to do coarse quantization
 * the best coarse quantizers are the GPU IVFFlat and the Flat one, depending on the operating point. 
 
+## Larger codes
+
+To reach higher precisions (and fully use the GPU memory), the size of the codes must be increased. This is possible up to 64 bytes per vector in this case. We do an additional experiment on the Deep1B dataset. 
+
 
