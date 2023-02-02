@@ -1,20 +1,17 @@
-An additive quantizer approximates a vector x in dimension d as 
+An additive quantizer approximates a vector $x$ in dimension $d$ as 
 
-   x ~= x' = T_1(i_1) + ... + T_M(i_M)
+$$
+   x \approx x' = T_1[i_1] + ... + T_M[i_M]
+$$
 
-where T_m is a table of d-dimensional vectors indexed by i_m. 
-The size of table m is K_m. 
-The code that is stored to represent x is 
+where $T_m$ is a table of $d$-dimensional vectors indexed by $i_m$. 
+The size of table m is $K_m$. 
+The code that is stored to represent $x$ is $(i_1,..., i_M)$. 
+It is of size $\lceil \log_2(K_1) \rceil + ... + \lceil log_2(K_M)) \rceil$ bits.
 
-   [i_1,..., i_M]. 
+As usual with data-adaptive quantizers, the tables $T_1, ..., T_M$ are learned on a training set. 
 
-It is of size (in bits)
-
-   ceil(log_2(K_1)) + ... + ceil(log_2(K_M)). 
-
-As usual with data-adaptive quantizers, the tables T_1, ..., T_M are learned on a training set. 
-
-The product quantization can be considered as a special case of additive quantization where only a sub-vector of size d/M is non-zero in each table T_m. 
+The product quantization can be considered as a special case of additive quantization where only a sub-vector of size $d/M$ is non-zero in each table $T_m$. 
 
 A good introduction to additive quantization is [Additive quantization for extreme vector compression](https://www.cv-foundation.org/openaccess/content_cvpr_2014/html/Babenko_Additive_Quantization_for_2014_CVPR_paper.html), Babenko and Lempitsky, CVPR'14.
 
@@ -22,8 +19,8 @@ A good introduction to additive quantization is [Additive quantization for extre
 
 The Faiss implementation is based on the [`AdditiveQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/AdditiveQuantizer.h) object.
 
-The Faiss implementation imposes that K_m is a power of two. 
-It does not in general impose that the K_m's are all identical. 
+The Faiss implementation imposes that $K_m$ is a power of two. 
+It does not in general impose that the $K_m$'s are all identical. 
 
 The decoding of an additive quantizer is unambiguous. 
 However there is no simple method to (1) train an additive quantizer and (2) perform the encoding. 
@@ -34,9 +31,11 @@ Therefore, Faiss contains two implementations of additive quantizers: the Residu
 The Faiss residual quantizer is in the [`ResidualQuantizer`](https://github.com/facebookresearch/faiss/blob/master/faiss/impl/ResidualQuantizer.h) object. 
 
 In a residual quantizer, the encoding is sequential. 
-At stage m of the encoding of x, the encoder picks the entry that best reconstructs the residual of vector x w.r.t. the previous encoding steps:
+At stage $m$ of the encoding of $x$, the encoder picks the entry that best reconstructs the residual of vector $x$ w.r.t. the previous encoding steps:
 
-  i_m = argmin_j || T_m(j) - (x - T_1(i_1) + ... + T_{m-1}(i_{m-1})) ||^2 
+$$
+  i_m = \mathrm{argmin}_j || T_m(j) - (x - T_1[i_1] + ... + T_{m-1}[i_{m-1}]) ||^2 
+$$
 
 This is a greedy approach, which tends to get trapped in local minima.
 To avoid the local minima, the encoder maintains a beam of possible codes and picks the best code at stage M. 
@@ -55,7 +54,7 @@ It is implemented in the [`LocalSearchQuantizer`](https://github.com/facebookres
 At encoding time, LSQ starts from a random encoding of the vector and proceeds to a simulated annealing optimization to optimize the codes. 
 The parameter that determines the speed vs. accuracy tradeoff is the number of optimization steps `encode_ils_iters`. 
 
-The Faiss LSQ implementation is limited to constant codebook sizes K_1 = ... = K_M.
+The Faiss LSQ implementation is limited to constant codebook sizes $K_1 = ... = K_M$.
 
 # As a codec 
 
@@ -130,11 +129,15 @@ The search function depends only on the additive quantization decoder, therefore
 
 For a given query q, it is possible to precompute look-up tables 
 
-  LUT_m(i) = <T_m(i), q> for all m=1..M and i=1..K_m
+$$
+  \mathrm{LUT}_m[i] = \langle T_m[i], q \rangle \hspace{4ex} \forall m=1..M, i=1..K_m
+$$
 
-Then the dot product with x' encoded as [i_1,..., i_M] is: 
+Then the dot product with x' encoded as $[i_1,..., i_M]$ is: 
 
-  <q, x> ~= <q, x'> = LUT_1(i_1) + ... + LUT_m(i_M)
+$$
+  \langle q, x \rangle \approx \langle q, x' \rangle = LUT_1[i_1] + ... + LUT_m[i_M]
+$$
 
 ## The issue with L2 search and storing the norm
 
