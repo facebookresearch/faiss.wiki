@@ -144,7 +144,7 @@ $$
 LUTs cannot be used directly to compute L2 distances. However, 
 
 $$
-  ||q - x'||^2 = ||q||^2 + ||x'||^2 - 2 * <q, x'>
+  ||q - x'||^2 = ||q||^2 + ||x'||^2 - 2 \langle q, x' \rangle
 $$
 
 Therefore if the norm of $||x'||$ is stored, the distances can be computed. 
@@ -169,8 +169,8 @@ the database vectors x are then stored in different buckets, as determined by a 
 
 This is implemented in the objects `IndexIVFAdditiveQuantizer`, `IndexIVFResidualQuantizer` and `IndexIVFLocalSearchQuantizer`.
 
-In addition, each bucket is associated to a centroid c given by the coarse quantizer. 
-Is usually more accurate to encode the residual vector x-c since it usually has a lower norm. 
+In addition, each bucket is associated to a centroid $c$ given by the coarse quantizer. 
+Is usually more accurate to encode the residual vector $x-c$ since it usually has a lower norm. 
 The flag `by_residual` determines whether the vector is stored directly or by residual. 
 
 ## Evaluation 
@@ -190,7 +190,7 @@ Observations:
 
 - IVF PQ is faster than the additive quantizer variants. This is mainly because the precomputed tables options is not implemented for the additive quantizers yet. 
 
-- for the additive quantizers we fixed the size to 7x8 bits plus 8 bits of norm (qint8), so that the total size is 64 bits like PQ8x8. 
+- for the additive quantizers we fixed the size to 7x8 bits plus 8 bits of norm (`qint8`), so that the total size is 64 bits like PQ8x8. 
 Suprisingly, the exact encoding of the vectors (_Nfloat) is not necessarily better than quantizing it to 8 bits (_Nqint8)
 
 - The additive quantizer options have a significant advantage in terms of accuracy.
