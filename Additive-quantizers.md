@@ -143,9 +143,11 @@ $$
 
 LUTs cannot be used directly to compute L2 distances. However, 
 
+$$
   ||q - x'||^2 = ||q||^2 + ||x'||^2 - 2 * <q, x'>
+$$
 
-Therefore if the norm of ||x'|| is stored, the distances can be computed. 
+Therefore if the norm of $||x'||$ is stored, the distances can be computed. 
 This is determined by the `search_type` field in the `AdditiveQuantizer` object. 
 
 It can take the following values: 
@@ -270,7 +272,7 @@ Every quantizer has a set of reproduction values, ie. the span of elements that 
 If the number of values is not too large, they can be considered as a set of centroids. 
 By performing nearest-neighbor search in the set of centroids, we obtain a coarse quantizer for an IVF index. 
 
-Visiting nprobe > 1 buckets is supported naturally by searching for the nprobe nearest centroids. 
+Visiting `nprobe` > 1 buckets is supported naturally by searching for the `nprobe` nearest centroids. 
 
 Compared to a "flat" coarse quantizer, the accuracy is a bit lower. 
 However, the assignment is more efficient and the coarse quantizer codebook is much more compact. 
@@ -323,7 +325,7 @@ Evaluation code: [large_coarse_quantizer.ipynb](https://gist.github.com/mdouze/4
 There is a special property of residual quantizers: a flat IndexResidual can be converted without re-encoding into an IndexIVFResidual. 
 This works as follows: 
 
-- codes are split into a prefix and a suffix, for example [i_1,..,i_3] and [i_4,...,i_M]
+- codes are split into a prefix and a suffix, for example $[i_1,..,i_3]$ and $[i_4,...,i_M]$
 
 - the residual codec is split into a `ResidualCoarseQuantizer` for the first 3 codebooks and an IndexIVFResidual for the remaining M-3 ones.
 
