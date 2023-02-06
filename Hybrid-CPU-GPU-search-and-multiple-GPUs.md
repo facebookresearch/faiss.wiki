@@ -60,6 +60,6 @@ To reach higher precisions (and fully use the GPU memory), the size of the codes
 
 Code here: 
 
-Run script: 
+Run script: [run_on_cluster.bash](https://gist.github.com/mdouze/9ba876da1811de1164d9cae7b24885d6#file-run_on_cluster-bash)
 
 Plot results: [plot_hybrid_cpu_gpu.ipynb](https://gist.github.com/mdouze/6f637a70dde083f291732b038683fa33#file-plot_hybrid_cpu_gpu-ipynb)
