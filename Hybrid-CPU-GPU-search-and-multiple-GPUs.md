@@ -8,7 +8,7 @@ The test dataset is BigANN, 1B database vectors, 100k queries (obtained by dupli
 The query batches are intentionally large because this is the regime where the GPU is the most efficient.
 The dataset was built beforehand with the factory string `OPQ16_128,IVF1048576_HNSW32,PQ16`, ie. there are 1M centroids and the PQ compression is set to 16 bytes (this is so that an index fits on a single GPU). The accuracy measure is 1-recall@1. Due to the strong compression, the maximum recall @ 1 that can be obtained is ~0.352 (with maximum `nprobe`). 
 
-The results are obtained by varying the runtime parameters of the search, see [Auto-tuning the runtime parameters](https://github.com/facebookresearch/faiss/wiki/Index-IO,-cloning-and-hyper-parameter-tuning#auto-tuning-the-runtime-parameters), but using a different autotuning implementation. 
+The results are obtained by varying the runtime parameters of the search, see [Auto-tuning the runtime parameters](https://github.com/facebookresearch/faiss/wiki/Index-IO,-cloning-and-hyper-parameter-tuning#auto-tuning-the-runtime-parameters), but using a different autotuning implementation because some of the index types are simulated in Python. 
 
 ## Single GPU experiments
 
