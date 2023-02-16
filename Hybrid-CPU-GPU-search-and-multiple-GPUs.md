@@ -58,7 +58,7 @@ To reach higher precisions (and fully use the GPU memory), the size of the codes
 * In these cases the best options are either the IVF Flat coarse quantizer or the flat one
 * The cost of the list scanning is relatively more important than for smaller codes. 
 
-Code here: 
+Code for the benchmark: [bench_hybrid_cpu_gpu.py](https://github.com/facebookresearch/faiss/blob/main/benchs/bench_hybrid_cpu_gpu.py)
 
 Run script: [run_on_cluster.bash](https://gist.github.com/mdouze/9ba876da1811de1164d9cae7b24885d6#file-run_on_cluster-bash)
 
