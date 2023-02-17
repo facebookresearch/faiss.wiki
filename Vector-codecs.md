@@ -27,10 +27,10 @@ x = np.random.rand(1000, 20).astype('float32')
 codec = faiss.index_factory(20, "SQ4")
 codec.train(x)
 # encode
-code = codec.encode(x)
+code = codec.sa_encode(x)
 print(x.nbytes)
 # decode
-x_decoded = codec.decode(code)
+x_decoded = codec.sa_decode(code)
 ```
 * In C++: the data and codes are floating-point and uint8_t buffers respectively.
 
