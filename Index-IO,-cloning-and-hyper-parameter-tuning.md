@@ -103,7 +103,7 @@ Index *index = ....;
 ParameterSpace().set_index_parameters(index, "nprobe=5,quantizer_efSearch=8");
 ```
 
-The parameters are separaded with a comma. 
+The parameters are separated with a comma. 
 If a parameter is not recognized, `set_index_parameters` throws an exception.
 
 
@@ -122,7 +122,7 @@ See [`faiss/demos/demo_sift1M.cpp`](https://github.com/facebookresearch/faiss/bl
   ...
 ```
 
-This means that experiment 8 tests parameter combination 247 which sets nprobe to 128 and the Hamming threshold to 42. Previous experiments show that the performance is below 0.282 and the runtime above 0.064 s. The result performance (1-recall at 1 in this case) is 0.017 obtained in 0.150s. The star at the end of the line indicates that the operating point is optimal.
+This means that experiment 8 tests parameter combination 664 which sets nprobe to 16 and the Hamming threshold to 112. Previous experiments show that the performance is below 0.282 and the runtime above 0.064 s. The result performance (1-recall at 1 in this case) is 0.017 obtained in 0.150s. The star at the end of the line indicates that the operating point is optimal in the set of resutls seen so far.
 
 The output result is the list of operating points that are optimal:
 
