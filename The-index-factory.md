@@ -73,7 +73,7 @@ Memory overheads:
 
 - In `HNSW32`, 32 encodes the number of links, the lowest level that uses most memory has 32 * 2 links, or 32 * 2 * 4 = 256 bytes per vector. So the overhead is quite significant.
 
-- In `NSG32`, 32 encodes the number of links per vertex directly so 32 means 32 * 2 * 4 = 128 bytes per vector.
+- In `NSG32`, 32 encodes the number of links per vertex directly so 32 means 32 * 4 = 128 bytes per vector.
 
 - For the IVF and IMI indexes, the main overhead is that the 64-bit id of each vector is stored as well (ie. an overhead of 8 bytes per vector)
 
