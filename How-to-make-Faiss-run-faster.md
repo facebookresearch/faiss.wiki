@@ -56,6 +56,18 @@ Internally, Faiss parallelizes over the batch elements in a way that is more eff
 
 **The recipe:** try to process your samples in batches, if appropriate.
 
+## `Train_shared` training mode for PQ training
+
+Consider using `Train_shared` training mode for PQ, which is used to train a single codebook for all subquantizers, instead of training a separate one for every subquantizer. This significantly reduces the training time for, say, 10-bit or 12-bit PQ, but at the cost of the accuracy. 
+
+```c++
+faiss::IndexPQ indexPQ;
+indexPQ.pq.train_type = faiss::ProductQuantizer::Train_shared;
+
+faiss::IndexIVFPQ indexIVFPQ;
+indexIVFPQ.pq.train_type = faiss::ProductQuantizer::Train_shared;
+```
+
 # System configuration
 
 These tips are about the environment of Faiss: threading, memory configuration, etc.
