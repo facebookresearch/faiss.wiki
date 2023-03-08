@@ -21,9 +21,13 @@ The CPU part of Faiss is intended to be easy to wrap in scripting languages. The
 
 All objects are C++ structs, there is no notion of public/private fields. All fields can be accessed directly. This means there are not safeguards that can be implemented via getters and setters.
 
-### Object ownership 
+### Object ownership (C++) 
 
-Most often, Faiss classes are copy-constructable. There are a few exceptions, where an object A maintains a pointer to another object B. In this case, there is a boolean flag `own_fields` in A that indicates whether B should be deleted when A is deleted. The flag is always set to false (not owned) by constructors. This will result in a memory leak if the reference to the B is lost in the calling code. You can set it to true if you want object A to destroy object B when it is destroyed. Library function like `index_factory` or `load_index` that construct A and B set it to true.
+Faiss classes are intended to be as simple as possible so that the default copy constructors work as expected and the destructor is empty. 
+There are a few exceptions, where an object A maintains a pointer to another object B. 
+In this case, there is a boolean flag `own_fields` in A that indicates whether B should be deleted when A is deleted. 
+The flag is set to false (not owned) by constructors. 
+This will result in a memory leak if the reference to the B is lost in the calling code. You can set it to true if you want object A to destroy object B when it is destroyed. Library function like `index_factory`, `load_index` and `clone_index`, that construct A and B set it to true.
 
 | Class            | field    
 |------------------|----------
@@ -47,23 +51,39 @@ For example, you can construct an IndexIVFPQ in C++ with
   }  
 ```
 
-In Python: 
+There is no shared_ptr implemented, mainly because it is hard to make it work with the ref-counts managed by Lua and Python.
 
+### Object ownership (Python)
+
+SWIG generates a Python objects to wraps all C++ objects accessed in Python. 
+When the object is constructed in Python (eg. via a constructor or `read_index`), the C++ object is deleted when the Python object is deleted. 
+For composite objects constructed in Python, like 
 ```python
   def make_index():
       coarseQuantizer = faiss.IndexFlatL2(targetDim)
       index = faiss.IndexIVFPQ(
           coarseQuantizer, targetDim, numCentroids, numQuantizers, 8)
-      # say the coarse quantizer is deallocated by index destructor
-      index.own_fields = True 
-      # tell Python not to try to deallocate the pointer when exiting 
-      # the function
-      coarseQuantizer.this.disown()
       index.nprobe = 5        
       return index
 ```
+The C++ object's `own_fields` is set to `false` (the default), so Python needs to keep track of the object ownership. 
+For this, constructors that take object arguments also add the object to `referenced_objects`, a Python list added dynamically to the python object.
+To give constructors this property, they are passed to [`add_ref_in_constructor`](https://github.com/facebookresearch/faiss/blob/main/faiss/python/__init__.py#L157). 
 
-There is no shared_ptr implemented, mainly because it is hard to make it work with the ref-counts managed by Lua and Python.
+A simple test to see if the object ownership works is to compare: 
+```python 
+b = B()
+a = a(b)
+a.do_something()
+```
+
+and 
+
+```python
+a = a(B())
+a.do_something()
+```
+If the first version crashes (segfault) and the second does not, it means that something is messed up with object ownership. 
 
 ### Coding conventions
 
