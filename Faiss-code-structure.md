@@ -83,7 +83,7 @@ and
 a = a(B())
 a.do_something()
 ```
-If the first version crashes (segfault) and the second does not, it means that something is messed up with object ownership. 
+If the second version crashes (segfault) and the first does not, it means that something is messed up with object ownership. 
 
 ### Coding conventions
 
