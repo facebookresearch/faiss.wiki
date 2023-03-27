@@ -20,10 +20,17 @@ It can have 3 values:
 Set or change the DirectMap type with `index.set_direct_map_type(DirectMap.Array)`.
 Example usage here: [TestReconsHash](https://github.com/facebookresearch/faiss/blob/a17a631dc326b3b394f4e9fb63d0a7af475534dc/tests/test_index.py#L585).
 
+
+## Reconstructing one vector or a subset
+
+One vector can be reconstructed with the `reconstruct` method. 
+To call it on several vectors (mainly useful in python to avoid the loop), use `reconstruct_batch`. 
+
 ## Reconstructing all vectors of a range: `reconstruct_n`
 
 This function reconstructs all vectors from a range of contiguous ids. 
 ids that are not present in the dataset are untouched on output.
+
 
 ## Reconstruct some vectors
 
