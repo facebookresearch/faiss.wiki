@@ -1,11 +1,5 @@
 Some of the most useful indexes are implemented on GPU.
 
-## Supported GPUs 
-
-GPU support is via CUDA. The machine should contain at least one CUDA-capable device of minimum compute capability 3.5 (Kepler and up, K40 included). Warp shuffles (CC 3.0+) and read-only texture caching via `ld.nc`/`__ldg` (CC 3.5+) are the more exotic hardware features used. float16 support requires compiling with CUDA 7.5+.
-
-The GPUs K40, Titan X, M40 and P100 were tested extensively. We have had reports that GTX 970 or a GeForce GTX 1080 crash for some operations (issues [#8](https://github.com/facebookresearch/faiss/issues/8) and [#34](https://github.com/facebookresearch/faiss/issues/34)). We would love to hear feedback (positive or negative) on these platforms.
-
 ## CPU / GPU interoperability 
 
 The GPU `Index`-es can accommodate both host and device pointers as input to `add()` and `search()`. If the inputs to `add()` and `search()` are already on the same GPU as the index, then no copies are performed and the execution is fastest. Otherwise, a CPU -> GPU copy (or cross-device if the input is resident on a different GPU than the index) will be performed, with a copy back for any results when done (e.g., for `search()`).
@@ -124,6 +118,14 @@ For an IVF index, the quantizer can also be factorized by setting the `common_iv
 
 ## Performance
 
+See also [GPU versus CPU](Comparing-GPU-vs-CPU).
+
 GPU faiss varies between 5x - 10x faster than the corresponding CPU implementation on a single GPU (see benchmarks and performance information). If multiple GPUs are available in a machine, near linear speedup over a single GPU (6 - 7x with 8 GPUs) can be obtained by replicating over multiple GPUs. Sharding instead of replication (i.e., each of N GPUs holds 1/N of the database) results in some speedup, but is more sub-linear.
 
 All indices (except for possibly `GpuIndexFlat*`) are mostly memory bandwidth (global or shared) limited rather than arithmetic throughput limited. As with CPU, performance is best with batch queries rather than query size 1. Performance suffers with larger `k` nearest neighbor selection values, especially above 512 or so.
+
+## Supported GPUs 
+
+GPU support is via CUDA. The machine should contain at least one CUDA-capable device of minimum compute capability 3.5 (Kepler and up, K40 included). Warp shuffles (CC 3.0+) and read-only texture caching via `ld.nc`/`__ldg` (CC 3.5+) are the more exotic hardware features used. float16 support requires compiling with CUDA 7.5+.
+
+The GPUs K40, Titan X, M40 and P100 were tested extensively. We have had reports that GTX 970 or a GeForce GTX 1080 crash for some operations (issues [#8](https://github.com/facebookresearch/faiss/issues/8) and [#34](https://github.com/facebookresearch/faiss/issues/34)). We would love to hear feedback (positive or negative) on these platforms.
