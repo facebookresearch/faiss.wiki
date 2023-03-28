@@ -34,6 +34,7 @@ index2_gpu = faiss.index_cpu_to_gpu_multiple_py(resources, index2)
 ``` 
 
 All these functions also take a `co=` argument that is a `GpuMultipleClonerOptions` object. 
+They can also be used to manage a single GPU just by setting the number of GPUs to 1. 
 
 ### Passing in Pytorch tensors 
 
