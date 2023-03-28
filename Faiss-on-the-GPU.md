@@ -20,6 +20,27 @@ The two functions that transfer to GPU take an optional `GpuClonerOptions` objec
 
 The `GpuClonerOptions` are defined in [gpu/GpuClonerOptions.h](https://github.com/facebookresearch/faiss/blob/master/faiss/gpu/GpuClonerOptions.h). 
 
+### Conversions in Python 
+
+In Python `index_gpu_to_cpu`, `index_cpu_to_gpu` and `index_cpu_to_gpu_multiple` are available. 
+
+For a higher level API without explicit resource allocation, a few easy wrappers [are defined](https://github.com/facebookresearch/faiss/blob/main/faiss/python/gpu_wrappers.py): 
+
+- `index_cpu_to_all_gpus`: clones a CPU index to all available GPUs or to a number of GPUs specified with `ngpu=3`
+
+- `index_cpu_gpu_list`: same, but in addition takes a list of gpu ids that can be specified with `gpus=[2, 4, 6]`
+
+- `index_cpu_to_gpu_multiple_py`: when several GPU indexes are instanciated it is better to factorize the GPU resources to avoid wasting memory. This function takes a list of resource objects that can be re-used between indexes as its first argument, eg.: 
+
+```python
+ngpu = 4
+resources = [faiss.StandardGpuResources() for i in range(ngpu)]
+index1_gpu = faiss.index_cpu_to_gpu_multiple_py(resources, index1)
+index2_gpu = faiss.index_cpu_to_gpu_multiple_py(resources, index2)
+``` 
+
+All these functions also take a `co=` argument that is a `GpuMultipleClonerOptions` object. 
+
 ### Passing in Pytorch tensors 
 
 Pytorch tensors can be input directly to `search()` and `add()`, see [torch_test_contrib_gpu.py](https://github.com/facebookresearch/faiss/blob/main/faiss/gpu/test/torch_test_contrib_gpu.py)
@@ -86,6 +107,7 @@ The disk I/O functions do not support GPU, so a GPU index should be converted to
 In Python, the GPU classes are available if GPU is compiled in.
 
 See [benchs/bench_gpu_sift1m.py](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_gpu_sift1m.py) for a usage example.
+
 
 ## Using multiple GPUs 
 
