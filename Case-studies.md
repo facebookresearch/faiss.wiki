@@ -48,3 +48,14 @@ away the representation of the vectors to cluster. The `clustering` module conta
 a pure Python implementation of `kmeans` that can consume this `DatasetAssign`. 
 
 [sparse_dense_clustering.ipynb](https://gist.github.com/mdouze/f87ac3b5c66a6a0c3cfb8fbb59ff52e8#file-sparse_dense_clustering-ipynb)
+
+## Separate coarse quantization
+
+This script demonstrates how to use a high-dimensional coarse quantizer with a low-dimensional fine quantizer. 
+This is not possible out-of-the-box because the IVFPQ implementation assumes the IVF quantizer and the PQ run in the same dimension. 
+To combine the quantizers in different dimensionalities, the approach is to use `search_preassigned` and `add_preassigned` to perform the coarse quantization and add / search separately.  
+
+In this example, the OPQ pre-transformation (an orthonormal transformation of the data) reduces the dimension of the input from 96 to 32 dimensions, so the coarse quantizer may not be as selective as it could.
+By doing the coarse quantization and the search separately, the accuracy improves for some (but not all) settings of `nprobe`. 
+
+[demo_independent_ivf_dimension.ipynb](https://gist.github.com/mdouze/8c5ab227c0f7d9d7c15cf92a391dcbe5#file-demo_independent_ivf_dimension-ipynb)
