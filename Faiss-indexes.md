@@ -10,7 +10,7 @@ The basic indexes are given hereafter:
 | Inverted file with exact post-verification | `IndexIVFFlat`  | `"IVFx,Flat"`   |`quantizer`, `d`, `nlists`, `metric`| `4*d  + 8` | no | Takes another index to assign vectors to inverted lists. The 8 additional bytes are the vector id that needs to be stored. |
 | Locality-Sensitive Hashing (binary flat index) | `IndexLSH`  | -               |`d`, `nbits` | `ceil(nbits/8)` | yes | optimized by using random rotation instead of random projections |
 | Scalar quantizer (SQ) in flat mode          | `IndexScalarQuantizer` | `"SQ8"`   | `d`              | `d`              |  yes | 4 and 6 bits per component are also implemented.
-| Product quantizer (PQ) in flat mode         | `IndexPQ`       | `"PQx"`, `"PQ"x"x"nbits`          |`d`, `M`, `nbits` | `ceil(M * nbit / 8)`  | yes |
+| Product quantizer (PQ) in flat mode         | `IndexPQ`       | `"PQx"`, `"PQ"M"x"nbits`          |`d`, `M`, `nbits` | `ceil(M * nbits / 8)`  | yes |
 | IVF and scalar quantizer | `IndexIVFScalarQuantizer` | "IVFx,SQ4" "IVFx,SQ8" | `quantizer`, `d`, `nlists`, `qtype` | SQfp16: 2 * `d` + 8, SQ8: `d` + 8 or SQ4: `d/2` + 8 | no | Same as the `IndexScalarQuantizer` |
 | IVFADC (coarse quantizer+PQ on residuals)  | `IndexIVFPQ` | `"IVFx,PQ"y"x"nbits`         | `quantizer`, `d`, `nlists`, `M`, `nbits` |  `ceil(M * nbits/8)+8` | no | 
 | IVFADC+R (same as IVFADC with re-ranking based on codes) |`IndexIVFPQR` | `"IVFx,PQy+z"`         | `quantizer`, `d`, `nlists`, `M`, `nbits`, `M_refine`, `nbits_refine` | `M+M_refine+8`  | no |
