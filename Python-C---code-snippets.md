@@ -85,3 +85,48 @@ See
 ## How can I get access to non-8 bit quantization code entries in PQ / IVFPQ / AQ ?
 
 You need a `BitStringReader`, see [#2285](https://github.com/facebookresearch/faiss/issues/2285#issuecomment-1087228404)
+
+## Wrapping small C++ objects for use from Python
+
+Sometimes it is useful to implement a small callback needed by Faiss in C++. 
+However, it may be too specific or depend to external code, so it does not make sense to include in Faiss (and Faiss is hard to compile ;-) )
+
+In that case, you can make a [SWIG](swig.org/Doc4.0/Sections.html#Sections) wrapper for a snippet of C++. 
+
+Here is an example for an [`IDSelector`](https://github.com/facebookresearch/faiss/wiki/Setting-search-parameters-for-one-query#searching-in-a-subset-of-elements) object that has an is_member callback: [bow_id_selector.swig](https://gist.github.com/mdouze/fd2414bf2ed1e436ce80b5d30e48996b#file-bow_id_selector-swig)
+
+To compile the code with Faiss installed via conda and SWIG 4.x on Linux: 
+
+```bash 
+
+# generate wrapper code 
+swig -c++ -python -I$CONDA_PREFIX/include  bow_id_selector.swig 
+
+# compile generated wrapper code: 
+g++ -shared -O3 -g -fPIC bow_id_selector_wrap.cxx -o _bow_id_selector.so  \
+  -I $( python -c "import distutils.sysconfig ; print(distutils.sysconfig.get_python_inc())" )  \
+  -I $CONDA_PREFIX/include $CONDA_PREFIX/lib/libfaiss_avx2.so
+
+```
+This produces `bow_id_selector.py` and `_bow_id_selector.so` that can be loaded in Python with 
+
+```python 
+import numpy as np
+import faiss
+import bow_id_selector
+
+# very small sparse CSR matrix
+n = 3
+indptr = np.array([0, 2, 3, 6], dtype='int32')
+indices = np.array([7, 8, 3, 1, 2, 3], dtype='int32')
+
+# don't forget swig_ptr to convert from a numpy array to a C++ pointer
+selector = bow_id_selector.IDSelectorBOW(n, faiss.swig_ptr(indptr), faiss.swig_ptr(indices))
+
+selector.set_query_words(1, 2)
+selector.is_member(0)   # returns False
+selector.is_member(1)   # returns False
+selector.is_member(2)   # returns True
+selector.is_member(3)   # crashes! 
+
+```
