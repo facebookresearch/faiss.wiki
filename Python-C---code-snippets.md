@@ -129,4 +129,7 @@ selector.is_member(1)   # returns False
 selector.is_member(2)   # returns True
 selector.is_member(3)   # crashes! 
 
+# And of course you can combine it with existing Faiss objects
+params = faiss.SearchParameters(sel=selector)
+
 ```
