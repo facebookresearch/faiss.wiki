@@ -147,3 +147,17 @@ This 2-stage encoding is used in several works, including SCANN, the 3-level PQ 
 In Faiss, this is supported via the `IndexRefine` object. 
 It manages two indexes, the second one being refining the results from the first index. 
 
+## Parallel sorting functions 
+
+For some Faiss use cases, having efficient implementations for very basic functions is critical. 
+
+[faiss/utils/sorting.h](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/sorting.h) exposes efficient 
+sorting functions: 
+
+- `fvec_argsort_parallel` is a parallel argsort implementation
+
+- `bucket_sort` is a bucket sort function, ie it shuffles the input array (indirectly, with a permutation) so that the array entries 0 come first, then 1, ..., then `nbucket-1`. It is exposed in Python as [`faiss.bucket_sort`](https://github.com/facebookresearch/faiss/blob/main/faiss/python/extra_wrappers.py#L146)
+
+- `matrix_bucket_sort_inplace` is a bit more complicated: it sorts elements inplace and in addition records from which row each elements comes. In Python: [`faiss.matrix_bucket_sort`](https://github.com/facebookresearch/faiss/blob/main/faiss/python/extra_wrappers.py#L179)
+
+- `hashtable_int64_to_int64_init`, `..._add`, `..._lookup`: a parallel hashtable implementation. Allows to add and search batches of (key, value) pairs (both int64) to a hashtable stored in an external table. Exposed in Python as [`MapInt64ToInt64`](https://github.com/facebookresearch/faiss/blob/main/faiss/python/extra_wrappers.py#L304) 
