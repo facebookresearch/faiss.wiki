@@ -6,7 +6,7 @@ The basic indexes are given hereafter:
 |--------------------------------------------|-----------------|-----------------|-----------------|--------------|------------|----------|
 | Exact Search for L2                        | `IndexFlatL2`   | `"Flat"`        | `d`             | `4*d`             | yes | brute-force |
 | Exact Search for Inner Product             | `IndexFlatIP`   | `"Flat"`        | `d`        | `4*d`             | yes | also for cosine (normalize vectors beforehand) |
-| Hierarchical Navigable Small World graph exploration | `IndexHNSWFlat` | `HNSWx,Flat` | `d`, `M` | `4*d + x * M * 2 * 4`  | no | 
+| Hierarchical Navigable Small World graph exploration | `IndexHNSWFlat` | `HNSW,Flat` | `d`, `M` | `4*d + x * M * 2 * 4`  | no | 
 | Inverted file with exact post-verification | `IndexIVFFlat`  | `"IVFx,Flat"`   |`quantizer`, `d`, `nlists`, `metric`| `4*d  + 8` | no | Takes another index to assign vectors to inverted lists. The 8 additional bytes are the vector id that needs to be stored. |
 | Locality-Sensitive Hashing (binary flat index) | `IndexLSH`  | -               |`d`, `nbits` | `ceil(nbits/8)` | yes | optimized by using random rotation instead of random projections |
 | Scalar quantizer (SQ) in flat mode          | `IndexScalarQuantizer` | `"SQ8"`   | `d`              | `d`              |  yes | 4 and 6 bits per component are also implemented.
