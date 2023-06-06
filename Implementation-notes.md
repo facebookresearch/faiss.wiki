@@ -9,7 +9,7 @@ Faiss has two implementations of this operation:
 
 1. direct implementation that loops over nq, nb and the dimension of the vectors. 
 
-2. an implementation that uses the decomposition d(x, y) = ||x||^2 + ||y||^2 - 2 * <x, y>. 
+2. an implementation that uses the decomposition $||x -  y||^2 = ||x||^2 + ||y||^2 - 2 \left< x, y \right>$. 
 This is faster because the most expensive operation in O(nq * nb * d) can be handed over to BLAS that normally does this efficiently. 
 
 We use implementation 1 when nq < 20, and implementation 2 otherwise. 
@@ -136,7 +136,7 @@ The `IndexPQFastScan` and `IndexIVFPQFastScan` objects implement PQ4 fast scan.
 The main difference with the regular `IndexPQ` and `IndexIVFPQ` is that the codes are laid out by batches of 32 (64 and 96 are supported as well but there are few operating points where they are competitive).
 
 
-## Reranking
+# Reranking
 
 Since the 4-bit PQ has a relatively low accuracy (PQ32x4 is much less accurate than PQ16x8 although they use the same amount of memory), it is useful to perform a re-ranking stage. 
 For example, if we need k=10 results, we instead query k * k_factor_rf = 100 elements and rerank the top-100 resutls per query with exact (or more accurate) distance computations. 
@@ -161,3 +161,11 @@ sorting functions:
 - `matrix_bucket_sort_inplace` is a bit more complicated: it sorts elements inplace and in addition records from which row each elements comes. In Python: [`faiss.matrix_bucket_sort`](https://github.com/facebookresearch/faiss/blob/main/faiss/python/extra_wrappers.py#L179)
 
 - `hashtable_int64_to_int64_init`, `..._add`, `..._lookup`: a parallel hashtable implementation. Allows to add and search batches of (key, value) pairs (both int64) to a hashtable stored in an external table. Exposed in Python as [`MapInt64ToInt64`](https://github.com/facebookresearch/faiss/blob/main/faiss/python/extra_wrappers.py#L304) 
+
+# Memory layout of multiple quantization indices
+
+The product quantizer and additive quantizers produce a series of $M$ $n$-bit quantization indices (noted as PQ$M\times n$): $q_1,\dots,q_n$.
+When $n=8$, the memory layout of these indices is quite natural: the first byte contains $q_1$, the second $q_2$, etc. 
+
+When $n<8$, the 
+
