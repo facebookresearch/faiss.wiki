@@ -165,7 +165,26 @@ sorting functions:
 # Memory layout of multiple quantization indices
 
 The product quantizer and additive quantizers produce a series of $M$ $n$-bit quantization indices (noted as PQ$M\times n$): $q_1,\dots,q_n$.
+
+## Per byte layout
+
 When $n=8$, the memory layout of these indices is quite natural: the first byte contains $q_1$, the second $q_2$, etc. 
 
-When $n<8$, the 
+When $n \ne 8$, the bits are filled in starting from the least significant bit of each byte. 
+For example, for $n=6$: 
+
+- the 6 low bits of byte 1 contain $q_1$
+
+- the 2 high bits of byte 1 contain the 2 low bits of $q_2$
+
+- the 4 low bits of byte 2 contain the 4 high bits of $q_2$
+
+etc. 
+
+## Loading as 64-bit integers
+
+This memory representation is sometimes used as a single integer. 
+This is useful in particular when the whole bit string is used as a coarse quantizer index, eg. in `MulitIndexCoarseQuantizer` or `AdditiveCoarseQuantizer`. 
+
+
 
