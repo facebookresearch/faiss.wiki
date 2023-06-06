@@ -186,5 +186,13 @@ etc.
 This memory representation is sometimes used as a single integer. 
 This is useful in particular when the whole bit string is used as a coarse quantizer index, eg. in `MulitIndexCoarseQuantizer` or `AdditiveCoarseQuantizer`. 
 
+What's convenient is that on a [little endian machine](https://en.wikipedia.org/wiki/Endianness) (Intel and ARM machines are little endian), this means that the bits are populated from lowest to highest. 
+In the previous example, with $n=6$, stored in `q`:
 
+- $q_1$ is stored int the 6 lowest bits of `q`: $q_1$=`q & 0x3f`
 
+- $q_2$ is stored int the bits 6..11 of `q`: $q_2$=`(q >> 6) & 0x3f`
+
+etc.
+
+A general way of reading these bits is via the `BitstringReader` object, see [this code](https://github.com/facebookresearch/faiss/issues/2285#issuecomment-1087228404).
