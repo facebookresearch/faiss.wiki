@@ -232,6 +232,22 @@ Since a new index is just a bunch of parameters, it is not worthwhile to support
 
 # Other questions 
 
+## Why do I get "wrong number or type of arguments" errors in Python? 
+
+This often happens when a numpy int is passed in to a C++ function that expects an int.
+For example: 
+```python
+import faiss
+import numpy as np
+
+ncent = np.int32(123)
+clus = faiss.Clustering(10, ncent)
+```
+fails. The workaround is to explicitly cast the value to a python int: 
+```python
+clus = faiss.Clustering(10, int(ncent))
+```
+
 ## How can diversity be enforced on search results?
 
 Sometimes the results returned by queries on some index may be disappointing: if there are 100 instances of the same vector in the dataset, and a query happens to hit one of the instances, then the 99 other instances will fill the result list. From Faiss' point of view, this is the correct thing to do, because these are indeed the nearest neighbors of the query, but it is not satisfying from an application point of view.
