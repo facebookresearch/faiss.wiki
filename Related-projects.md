@@ -81,6 +81,7 @@ You may be interested in:
 
 - Redis: a vector search engine that supports HNSW (k-nn and range search), https://redis.io/docs/stack/search/reference/vectors/
 
+- Usearch: a templatized HSNW implementation with many language bindings, https://github.com/unum-cloud/usearch
 
 # Benchmarks
 
