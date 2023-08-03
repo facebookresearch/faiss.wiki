@@ -2,7 +2,7 @@
 
 ## Standard installs
 
-We support compiling Faiss with cmake from source and installing via conda on a limited set of platforms: Linux (x86 and ARM), Mac (only x86), Windows (only x86). 
+We support compiling Faiss with cmake from source and installing via conda on a limited set of platforms: Linux (x86 and ARM), Mac (x86 and ARM), Windows (only x86). 
 For this, see [INSTALL.md](https://github.com/facebookresearch/faiss/blob/main/INSTALL.md). 
 
 ### Why don't you support installing via XXX ? 
