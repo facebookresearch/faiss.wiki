@@ -173,6 +173,15 @@ As a rule of thumb there is no consistent improvement of the k-means quantizer b
 
 As an example, the results you'd see from clustering 6.2B vectors to 80K centroids would probably be about the same quality-wise as sampling a random 20.48M subset to 80K centroids, so it's just saving you work (of course sampling should be unbiased, see next question). 
 
+## Can I do k-means with something else than L2 assignment? 
+
+This is computationally possible. However, the convergence guarantees and loss minimization properties hold only for the squared L2 loss. 
+
+One typical case is training quantizers used for inner product assignment. 
+Empirically, it turns out that it is better to renormalize the centroids after each iteration (set the `spherical` field of the C++ `Clustering` or the Python `Kmeans` object to true).
+
+See also discussion in [issue #2363](https://github.com/facebookresearch/faiss/issues/2363)
+
 ## How can I do unbiased sampling form a large set of vectors?
 
 If the set fits in RAM, the answer is easy, just sample elements without replacement.
