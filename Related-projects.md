@@ -83,6 +83,8 @@ You may be interested in:
 
 - Usearch: a templatized HSNW implementation with many language bindings, https://github.com/unum-cloud/usearch
 
+- Epsilla: a vector search engine for low-dimensional vectors (?): https://github.com/epsilla-cloud/vectordb
+
 # Benchmarks
 
 - Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks (The benchmark is notoriously outdated even w.r.t. accepted PRs)
