@@ -34,7 +34,7 @@ In a residual quantizer, the encoding is sequential.
 At stage $m$ of the encoding of $x$, the encoder picks the entry that best reconstructs the residual of vector $x$ w.r.t. the previous encoding steps:
 
 $$
-  i_m = \mathrm{argmin}_j || T_m(j) - (x - T_1[i_1] + ... + T_{m-1}[i_{m-1}]) ||^2 
+  i_m = \underset{j=1..K_m}{\mathrm{argmin}} || T_m(j) - (x - T_1[i_1] + ... + T_{m-1}[i_{m-1}]) ||^2 
 $$
 
 This is a greedy approach, which tends to get trapped in local minima.
@@ -45,6 +45,7 @@ At training time, the tables are trained sequentially by k-means at each step. T
 The `ResidualQuantizer` supports a version of k-means that starts training in a lower dimension, as described in ["Improved Residual Vector Quantization for High-dimensional Approximate Nearest Neighbor Search"](https://arxiv.org/abs/1509.05195), Shicong et al, AAAI'15.
 We found that this k-means implementation was more useful for residual quantizer training than for k-means used in non-recursive settings (like IVF training).
 The alternative k-means is implemented in the [`ProgressiveDimClustering`](https://github.com/facebookresearch/faiss/blob/master/faiss/Clustering.h#L142) object.
+
 
 ## The Local Search Quantizer
 
@@ -335,6 +336,7 @@ At search time, the distances computed are equivalent to the flat IndexResidual,
 
 This is tested in [test_residual_quantizer.TestIndexResidualQuantizer.test_equiv_rq](https://github.com/facebookresearch/faiss/blob/master/tests/test_residual_quantizer.py)
 
+<!-- 
 
 ## Summary of how computations are performed 
 
@@ -374,7 +376,6 @@ How distances are computed depends on the `search_type` field:
 
 This uses `InvertedListScanners` that perform either decompression or LUT-based distance computations, see [IndexIVFAdditiveQuantizer.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVFAdditiveQuantizer.cpp#L239)
 
-<!-- 
 
 | Method                                     | Class name      | `index_factory` | Main parameters | Bytes/vector | Exhaustive | Comments |
 |--------------------------------------------|-----------------|-----------------|-----------------|--------------|------------|----------|
