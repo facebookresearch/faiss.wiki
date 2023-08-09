@@ -129,8 +129,18 @@ $$
 Instead of computing the residuals explicitly, `use_beam_LUT` decomposes this distance into
 
 $$
-  D_j = || T_m(j) - x ||^2 + || 
+  D_j = || T_m(j) ||^2 + || x - T_1[i_1] - ... - T_{m-1}[i_{m-1}] ||^2 - 2 \langle T_m(j), x \rangle + 2 \Sigma_{\ell=1}^{m-1} \langle T_m(j), T_\ell(i_\ell) \rangle
 $$
+
+The four terms are computed as follows: 
+
+* $|| T_m(j) ||^2$ is stored in the `cent_norms` table 
+
+* $|| x - T_1[i_1] - ... - T_{m-1}[i_{m-1}] ||^2$ is the encoding distance of step $m -1$
+
+* $\langle T_m(j), x \rangle$ is computed on entry to the function (it is the only component whose computation complexity depends on $d$). 
+
+* $\Sigma_{\ell=1}^{m-1} \langle T_m(j), T_\ell(i_\ell) \rangle$ is stored in the `codebook_cross_products` table. 
 
 # Flat indexes
 
