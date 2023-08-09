@@ -334,3 +334,45 @@ This works as follows:
 At search time, the distances computed are equivalent to the flat IndexResidual, except that the search can be performed in a non-exhaustive way. 
 
 This is tested in [test_residual_quantizer.TestIndexResidualQuantizer.test_equiv_rq](https://github.com/facebookresearch/faiss/blob/master/tests/test_residual_quantizer.py)
+
+
+# Summary of how computations are performed 
+
+This section recaps how the computations are performed (because it is not always obvious!)
+
+## `AdditiveCoarseQuantizer` search 
+
+Here we search in the set of possible centroids of the quantizer. 
+The assumption is that the number of centroids is "small", ie. they can be enumerated. 
+
+The 
+
+
+## `AdditiveQuantizer` encode 
+
+Here we also search, for each vector to encode, the (single) nearest centroid in the quantizer's set of centroids. 
+However, in this case, it is almost impossible to enumerate the set of centroids because useful encoding sizes start at 64 bits. 
+
+
+## `AdditiveQuantizer` search 
+
+Here the task is to compute the distances to compressed codes. 
+This is straightforward for inner products, a bit less for L2 distances. 
+
+How distances are computed depends on the `search_type` field: 
+
+* if `ST_decompress` then the vectors are decompressed and the distances are computed explicitly 
+
+* otherwise, it is done using look-up tables, see [LUT implementation](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers/_edit#lut-implementation).
+
+## `IndexIVFAdditiveQuantizer` search
+
+This uses `InvertedListScanners` that perform either decompression or LUT-based distance computations, see [IndexIVFAdditiveQuantizer.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVFAdditiveQuantizer.cpp#L239)
+
+<!-- 
+
+| Method                                     | Class name      | `index_factory` | Main parameters | Bytes/vector | Exhaustive | Comments |
+|--------------------------------------------|-----------------|-----------------|-----------------|--------------|------------|----------|
+| Exact Search for L2                        | `IndexFlatL2`   | `"Flat"`        | `d`             | `4*d`             | yes | brute-force |
+
+--> 
