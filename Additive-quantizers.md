@@ -281,7 +281,7 @@ The coarse quantizer versions are `AdditiveCoarseQuantizer` and its children `Re
 
 ## Coarse quantizer search
 
-For coarse quantizers with L2 distance, the norms of all centroids are stored by default for efficiency. 
+For coarse quantizers with L2 distance, the norms of all centroids are stored by default for efficiency in the `centroids_norms`. 
 To disable this storage, set the `ResidualQuantizer::Skip_codebook_tables` bit in  `rcq.rq.train_type`. 
 
 There are two ways of searching the nearest centroids, which are selected using the `beam_factor` field of `ResidualCoarseQuantizer`:
