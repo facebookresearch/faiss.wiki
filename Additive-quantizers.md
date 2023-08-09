@@ -34,7 +34,7 @@ In a residual quantizer, the encoding is sequential.
 At stage $m$ of the encoding of $x$, the encoder picks the entry that best reconstructs the residual of vector $x$ w.r.t. the previous encoding steps:
 
 $$
-  i_m = \underset{j=1..K_m}{\mathrm{argmin}} || T_m(j) - (x - T_1[i_1] + ... + T_{m-1}[i_{m-1}]) ||^2 
+  i_m = \underset{j=1..K_m}{\mathrm{argmin}} || T_m(j) - (x - T_1[i_1] - ... - T_{m-1}[i_{m-1}]) ||^2 
 $$
 
 This is a greedy approach, which tends to get trapped in local minima.
@@ -118,7 +118,19 @@ Plot with: [this notebook](https://gist.github.com/mdouze/62bcfe432101eea3a09ab3
 
 </details>
 
+### Implementation of `use_beam_LUT=1` for residual quantizers 
 
+At each encoding step $m=1..M$, we need to compute the distance of the beam entries to the query. 
+
+$$
+  i_m = \underset{j=1..K_m}{\mathrm{argmin}} \underbrace{|| T_m(j) - (x - T_1[i_1] - ... - T_{m-1}[i_{m-1}]) ||^2 }_{D_j}
+$$
+
+Instead of computing the residuals explicitly, `use_beam_LUT` decomposes this distance into
+
+$$
+  D_j = || T_m(j) - x ||^2 + || 
+$$
 
 # Flat indexes
 
