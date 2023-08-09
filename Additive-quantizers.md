@@ -336,25 +336,30 @@ At search time, the distances computed are equivalent to the flat IndexResidual,
 This is tested in [test_residual_quantizer.TestIndexResidualQuantizer.test_equiv_rq](https://github.com/facebookresearch/faiss/blob/master/tests/test_residual_quantizer.py)
 
 
-# Summary of how computations are performed 
+## Summary of how computations are performed 
 
 This section recaps how the computations are performed (because it is not always obvious!)
 
-## `AdditiveCoarseQuantizer` search 
+### `AdditiveCoarseQuantizer` search 
 
 Here we search in the set of possible centroids of the quantizer. 
 The assumption is that the number of centroids is "small", ie. they can be enumerated. 
 
-The 
+There are two cases: 
+
+* by default it uses [`AdditiveQuantizer::knn_centroids_inner_product`](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/AdditiveQuantizer.h#L181) and [`AdditiveQuantizer::knn_centroids_L2`](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/AdditiveQuantizer.h#L195) for inner product and L2 search respectively. 
+For L2 search, the norms of the centroids must be available, see [Coarse Quantizer Search](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers#coarse-quantizer-search)
+
+* 
 
 
-## `AdditiveQuantizer` encode 
+### `AdditiveQuantizer` encode 
 
 Here we also search, for each vector to encode, the (single) nearest centroid in the quantizer's set of centroids. 
 However, in this case, it is almost impossible to enumerate the set of centroids because useful encoding sizes start at 64 bits. 
 
 
-## `AdditiveQuantizer` search 
+### `AdditiveQuantizer` search 
 
 Here the task is to compute the distances to compressed codes. 
 This is straightforward for inner products, a bit less for L2 distances. 
@@ -365,7 +370,7 @@ How distances are computed depends on the `search_type` field:
 
 * otherwise, it is done using look-up tables, see [LUT implementation](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers/_edit#lut-implementation).
 
-## `IndexIVFAdditiveQuantizer` search
+### `IndexIVFAdditiveQuantizer` search
 
 This uses `InvertedListScanners` that perform either decompression or LUT-based distance computations, see [IndexIVFAdditiveQuantizer.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVFAdditiveQuantizer.cpp#L239)
 
