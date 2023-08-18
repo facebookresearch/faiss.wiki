@@ -21,7 +21,7 @@ The cloning functions are:
 - `index_cpu_to_gpu_multiple`: uses an `IndexShards` or `IndexReplicas` to copy the index to several GPUs. 
 
 > __Warning__
-No attempt is made to check the that loaded data is correct. Therefore, a faulty or malicious file that is loaded via these functions could trigger out-of-memory errors or when crafted expertly code execution. Therefore, it is the user's responsibility that a file that was stored by the `write_index` function was not altered before reading with `read_index`. 
+No attempt is made to check the that loaded data is correct. Therefore, a faulty or malicious file that is loaded via these functions could trigger out-of-memory errors or when crafted expertly code execution. Therefore, it is the user's responsibility to verify that a file that was stored by the `write_index` function was not altered before reading with `read_index`. 
 
 ### Generic I/O support 
 
