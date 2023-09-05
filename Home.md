@@ -34,7 +34,9 @@ There is also limited support for other distances (L1, Linf, etc.).
 
 - store the index on disk rather than in RAM
 
-- index binary vectors rather than floating-point vectors.
+- index binary vectors rather than floating-point vectors
+
+- ignore a subset of index vectors according to a predicate on the vector ids.
 
 # Research foundations of Faiss
 
