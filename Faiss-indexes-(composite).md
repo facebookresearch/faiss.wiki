@@ -60,3 +60,7 @@ To set a reasonable threshold, keep in mind that:
 ## IndexIVFPQR: refining IVFPQ search results with an additional product quantizer
 
 The `IndexIVFPQR` adds an additional level of quantization (the third!) on top of an IndexIVFPQ. Similar to the IndexRefineFlat It refines the distances computed by an IndexIVFPQ and reorders the results based on these.
+
+## Whole class hierarchy 
+
+For the curious, the CPU Faiss class hierarchy looks like this [faiss_class_hierarchy.pdf](./faiss_class_hierarchy.pdf)
