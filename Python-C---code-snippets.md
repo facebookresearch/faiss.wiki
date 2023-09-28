@@ -12,9 +12,11 @@ Use the function `faiss.contrib.inspect_tools. get_LinearTransform_matrix `, or 
 [get_matrix_from_PCA.ipynb](https://gist.github.com/mdouze/ca65bce66f77cd2ef4df8769e19443a9).
 This applies to any `LinearTransform` object. 
 
-## How can I get / change the centroids from a ProductQuantizer object?
+## How can I get / change the centroids from a ProductQuantizer or ResidualQuantizer object?
 
-See [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219545aff9ba7221c0). 
+For PQ: see [access_PQ_centroids.ipynb](https://gist.github.com/mdouze/72221ab1937baa219545aff9ba7221c0). 
+
+For RQ: see [demo_replace_RQ_codebooks.ipynb](https://gist.github.com/mdouze/575641f4d14116baea6083fd0587f7a2#file-demo_replace_rq_codebooks-ipynb)
 
 ## How can I get the content of inverted lists?
 
