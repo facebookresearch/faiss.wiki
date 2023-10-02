@@ -59,3 +59,10 @@ In this example, the OPQ pre-transformation (an orthonormal transformation of th
 By doing the coarse quantization and the search separately, the accuracy improves for some (but not all) settings of `nprobe`. 
 
 [demo_independent_ivf_dimension.ipynb](https://gist.github.com/mdouze/8c5ab227c0f7d9d7c15cf92a391dcbe5#file-demo_independent_ivf_dimension-ipynb)
+
+## Manual implementation of IVFPQ search 
+
+This script demonstrates how to peform IVFPQ search in Python manually. 
+
+[demo_ivfpq_distance_tables.ipynb](https://gist.github.com/mdouze/08b3aaec6bf4a82994d89cb955ac1c57#file-demo_ivfpq_distance_tables-ipynb)
+
