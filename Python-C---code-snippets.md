@@ -88,6 +88,13 @@ See
 
 You need a `BitStringReader`, see [#2285](https://github.com/facebookresearch/faiss/issues/2285#issuecomment-1087228404)
 
+
+## Simulating an IndexPQ on GPU with a 1-centroid IVFPQ
+
+IndexPQ is not supported on GPU, but it is relatively easy to simulate it with an IVFPQ. 
+
+[demo_1_centroid_PQ.ipynb](https://gist.github.com/mdouze/1627af05a2e064a6280f9ba1fb04934e#file-demo_1_centroid_pq-ipynb)
+
 ## Wrapping small C++ objects for use from Python
 
 Sometimes it is useful to implement a small callback needed by Faiss in C++. 
