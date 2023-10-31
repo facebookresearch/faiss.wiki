@@ -85,6 +85,8 @@ You may be interested in:
 
 - Epsilla: a vector search engine for low-dimensional vectors (?): https://github.com/epsilla-cloud/vectordb
 
+- Spotify's Voyager: a HNSW implementation with speed and memory usage improvements: https://spotify.github.io/voyager/
+
 # Benchmarks
 
 - Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks (The benchmark is notoriously outdated even w.r.t. accepted PRs)
