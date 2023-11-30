@@ -87,6 +87,8 @@ You may be interested in:
 
 - Spotify's Voyager: a HNSW implementation with speed and memory usage improvements: https://spotify.github.io/voyager/
 
+- Puck is Baidu's search library, supports HNSW and PQ compression: https://github.com/baidu/puck
+
 # Benchmarks
 
 - Approximate nearest neighbor benchmark page: https://github.com/erikbern/ann-benchmarks (The benchmark is notoriously outdated even w.r.t. accepted PRs)
