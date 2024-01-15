@@ -28,6 +28,8 @@ At search time, the master issues the query to all slaves, which process it. The
 
 Here is a demo on how to do this: [demo_client_server_ivf.py](https://github.com/facebookresearch/faiss/blob/master/demos/demo_client_server_ivf.py)
 
+Note: the server & RPC code provided with Faiss is for demonstration purposes only and does not include certain security protections. It is not meant to be run on an untrusted network or in a production environment.
+
 Start servers: 
 ```bash
 for st in {5..8}; do python demo_client_server_ivf.py $st & done
