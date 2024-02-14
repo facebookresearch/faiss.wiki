@@ -14,7 +14,7 @@ $$
 
 where $||.||$ is the Euclidean distance (L2).
 
-If Faiss terms, the data structure is an _index_, an object that has an _add_ method to add x_i vectors. 
+In Faiss terms, the data structure is an _index_, an object that has an _add_ method to add x_i vectors. 
 Note that the x_i's are assumed to be fixed. 
 
 Computing the argmin is the _search_ operation on the index. 
