@@ -66,3 +66,13 @@ This script demonstrates how to peform IVFPQ search in Python manually.
 
 [demo_ivfpq_distance_tables.ipynb](https://gist.github.com/mdouze/08b3aaec6bf4a82994d89cb955ac1c57#file-demo_ivfpq_distance_tables-ipynb)
 
+## Sharded GPU dataset with simultaneous queries (pytorch)
+
+This example script shows how to handle a database sharded over n GPUs. 
+Each GPU issues a set of queries simultaneously. The queries are performed 
+over the sharded dataset and the results are sent back to the issuing GPU. 
+This is typical for pytorch training jobs, that need to do searches at each 
+iteration over a dataset that is scattered around the training GPUs. 
+
+[bench_faiss_n2n.py](https://gist.github.com/mdouze/93854e55e210a03c9ca3475b09d7c3e7)
+
