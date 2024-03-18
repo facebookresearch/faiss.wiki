@@ -34,7 +34,7 @@ We label issues as:
 - *cant-repro*  = we cannot repro because there is insufficient info or the bug does not appear when we test
 - *enhancement* = we will consider implementing a fix (not necessarily soon)
 - *documentation* = issue with the documentation (docstrings / C++ code comments / wiki)
-- *invalid* / *out-of-scope* = we are not going to do anything about it 
+- *invalid* / *out-of-scope* / *wontfix* = we are not going to do anything about it becasue.... 
 
 We expect users to close the issues they open. 
 However, we aggressively close issues after 15 days of inactivity, even if they are not fixed. 
@@ -44,48 +44,12 @@ Feel free to re-open if you have the exact same problem.
 
 We welcome contributions to Faiss, see [CONTRIBUTING](https://github.com/facebookresearch/faiss/blob/main/CONTRIBUTING.md). 
 There is quite some overhead for us to accept PRs and include them in Faiss. 
-Therefore, don't be surprised if it takes some time to accept very small PRs.
+Therefore, don't be surprised if it takes some time to accept.
 
 
 # Compile errors
 
-
-### undefined reference to `operator new[]`
-
-Here you have probably erased the Faiss Makefile or forgotten to copy the `makefile.inc` as instructed in the `INSTALL` file. 
-
-What happens is that make is using a C compiler (cc) to compile C++. 
-
-### Compile command without options 
-
-If you see
-
-```
-make
-g++ -o tests/test_blas tests/test_blas.cpp
-```
-Then something happened with the `Makefile`. You may have overwritten it with `makefile.inc` for example.
-
-### SWIG error
-
-```sh
-cd ../python; swig -Doverride= -python -c++ -DGPU_WRAPPER -o ../python/swigfaiss_gpu_wrap.cxx ../swigfaiss.swig
-../gpu/StandardGpuResources.h:67: Error: Syntax error in input(3).
-make: *** [../python/swigfaiss_gpu_wrap.cxx] error 1
-```
-
-This is probably because the swig version is too old (swig 2.0 does not parse C++11 `>>`), and you may have erased the swig-generated files by doing `make clean`. You can restore them by
-
-```sh
-cd ../python
-git checkout swigfaiss_gpu_wrap.cxx swigfaiss_gpu.py swigfaiss_wrap.cxx swigfaiss.py
-```
-
-Then `make py` again. 
-
-### `NULL/nullptr/0`
-
-C++ has changed several times how NULL pointers should be represented. In the C++ source, we use `nullptr`. This is recognized by C++11 compliant compilers. If your flavor of C++ has another idea about this, pass option `-Dnullptr=NULL` to the compiler.
+TODO  with realistic errors for the current build system
 
 # Runtime errors
 
@@ -117,7 +81,8 @@ The search performance with OpenBLAS can degrade seriously because of a bad inte
 
 ### Crashes in pure Python code 
 
-This has been fixed in version 1.4.0, that introduced automatic tracking of c++ references in Python. If you see this error in a version >=1.4.0, please report it as an issue. 
+This has been fixed in version 1.4.0, that introduced automatic tracking of c++ references in Python. 
+If you see this error in a version >=1.4.0, please report it as an issue. 
  
 ### No GPU Faiss
 
@@ -142,7 +107,7 @@ ImportError: libcudart.so.9.2: cannot open shared object file: No such file or d
 
 ### Slow GPU intialization
 
-The first time you access a Faiss GPU function may be very slow. 
+The first time you access a Faiss GPU function may be very slow if the Cuda code was not compiled specifically for your GPU generation. 
 This is due to the CUDA caching system that precompiles kernels and stores them to `~/.nv`. 
 If that directory is not writable or a dangling symlink or a very slow disk, then the slowness will happen every time Faiss is started, so it is useuful to make sure the directory is accessible.
 
@@ -205,3 +170,14 @@ The python code will deadlock unless the commented rows are uncommented, such as
 ```
 
 The reason is that the Python wrapper for FAISS installs a handler that checks whether Python wants to interrupt some computations. The handler interacts with GIL API. The handler is here https://github.com/facebookresearch/faiss/blob/main/faiss/python/swigfaiss.swig#L865 .
+
+## Faiss function called with invalid data type
+
+Some numpy functions return an `np.int64` instead of an int, eg. when accessing an `np.int64` array. 
+Faiss functions wrapped in SWIG cannot consume this, so the number should be cast explicitly, eg. with 
+
+```python
+k = np.array([1, 3])[0]
+D, I = index.search(x, k)       # error!
+D, I = index.search(x, int(k))  # works
+```
