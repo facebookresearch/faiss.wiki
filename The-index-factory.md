@@ -47,7 +47,7 @@ The factory strings start with IVF or IMI, followed systematically by a comma an
 | String | Quantizer class | Number of centroids | Comments |
 |--------|------------|----------|-----------|
 | IVF4096| `IndexFlatL2` or `IndexFlatIP` | 4096 | Constructs one of the IndexIVF variants, with a flat quantizer. |
-| IMI2x9 | `MultiIndexQuantizer` | 2^(2 * 9) = 262144 | Constructs an IVF with many more centroids, possibly more balanced. | 
+| IMI2x9 | `MultiIndexQuantizer` | 2^(2 * 9) = 262144 | Constructs an IVF with many more centroids, possibly less balanced. | 
 | IVF65536_HNSW32 | `IndexHNSWFlat` | 65536 | The quantizer is trained as a flat index but indexed with a HNSW. This makes quantization a lot faster | 
 | IVF65536(PQ16x4) | arbitrary | 65536 | Use the string in parenthesis to construct the coarse quantizer. | 
 | IVF1024(RCQ2x5)  | `ResidualCoarseQuantizer` | 1024 | This is a special case of the previous. The coarse quantizer is a residual quantizer. |
