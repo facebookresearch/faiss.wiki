@@ -25,20 +25,25 @@ Do not send screen shots of text, copy-paste text instead.
 
 We monitor issues actively. 
 We label issues as: 
-- *question*    = you asked a question
-- *help wanted* = very basic question, maybe the community can help? 
 - *unconfirmed bug* = if what you report is correct, then it's a bug
-- *bug*         = we verified there is a bug
-- *install*     = install-time problem (compile, conda, etc.)
-- *GPU* / *ARM* = GPU-specific or ARM-specific issue
 - *cant-repro*  = we cannot repro because there is insufficient info or the bug does not appear when we test
+- *bug*         = we verified there is a bug
+- *feature request* = feature request acknowledged
 - *enhancement* = we will consider implementing a fix (not necessarily soon)
 - *documentation* = issue with the documentation (docstrings / C++ code comments / wiki)
-- *invalid* / *out-of-scope* / *wontfix* = we are not going to do anything about it becasue.... 
+- *install*     = install-time problem (compile, conda, etc.)
+- *GPU* = GPU-specific issue
+- *Performance* = performance related issue (parallelism, memory management, disk storage, performance regressions, etc.)
+- *Implementation* = issue related to algorithm implementations or numerical issues
+- *Integration* = issues related to how faiss interacts with other libraries/software
+- *Platform* = Issues related to hardware that is neither x86 CPU nor GPU-specific
+- *ez* = Issues that a beginner contributor could support
 
 We expect users to close the issues they open. 
 However, we aggressively close issues after 15 days of inactivity, even if they are not fixed. 
 Feel free to re-open if you have the exact same problem.
+
+Previous tags around *questions*/*help wanted* will be moved to the [Discussions tab](https://github.com/facebookresearch/faiss/discussions).
 
 ## Our pull request workflow
 
