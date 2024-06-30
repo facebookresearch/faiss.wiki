@@ -36,7 +36,7 @@ We label issues as:
 - *Performance* = performance related issue (parallelism, memory management, disk storage, performance regressions, etc.)
 - *Implementation* = issue related to algorithm implementations or numerical issues
 - *Integration* = issues related to how faiss interacts with other libraries/software
-- *Platform* = Issues related to hardware that is neither x86 CPU nor GPU-specific
+- *Platform* = Issues related to hardware that is neither x86 CPU nor GPU-specific; or non-Linux OS
 - *ez* = Issues that a beginner contributor could support
 
 We expect users to close the issues they open. 
