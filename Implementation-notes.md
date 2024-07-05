@@ -196,3 +196,81 @@ In the previous example, with $n=6$, stored in `q`:
 etc.
 
 A general way of reading these bits is via the `BitstringReader` object, see [this code](https://github.com/facebookresearch/faiss/issues/2285#issuecomment-1087228404).
+
+## Dispatching runtime parameters to fixed parameters
+
+Often the compiler can optimize more agressively when a parameter is known at compile time.
+Then a function can be converted into a _kernel_, with few tests and runtime dependencies. 
+This is typically obtained by converting a discrete parameter into a template parameter of the function. 
+Then the function can be compiled several times for difference settings of the parameter. 
+
+The difficulty is to dispatch the runtime parameter into the kernel implementations. 
+This is typically obtained via `switch`/`case` statements. 
+However, when multiple functions must be specialized with the same dispatching code, this means the switch/cases must be repeated. 
+To avoid this, we use a nifty C++ functionality: variadic template parameters. 
+
+For example, [this piece of code](https://github.com/facebookresearch/faiss/blob/3fe0b934f3c0b3708e28a3879ce02b81a1ede53f/faiss/utils/hamming_distance/hamdis-inl.h#L39) defines several implementations of Hamming distance computations for some common sizes of binary signatures. 
+
+To dispatch the size of the signature to the relevant kernel, we use [dispatch_HammingComputer](https://github.com/facebookresearch/faiss/blob/3fe0b934f3c0b3708e28a3879ce02b81a1ede53f/faiss/utils/hamming_distance/hamdis-inl.h#L55). 
+Dispatcher functions have the general format: 
+```c++ 
+
+template <class Consumer, class... Types>
+typename Consumer::T dispatch_HammingComputer(
+        int code_size,   //< parameters necessary to build the class that Consumer::f is templatized on 
+        Consumer& consumer,
+        Types... args) {
+    switch (code_size) {
+       /// this is typically a macro because it contains lots of repeated code
+       /// it construct the template parameter for Consumer::f
+#define DISPATCH_HC(CODE_SIZE) \
+    case CODE_SIZE:            \
+        return consumer.template f<HammingComputer##CODE_SIZE>(args...); 
+
+        /// handle the different cases
+        DISPATCH_HC(4);
+        DISPATCH_HC(8);
+        DISPATCH_HC(16);
+        DISPATCH_HC(20);
+        DISPATCH_HC(32);
+        DISPATCH_HC(64);
+        default:
+            return consumer.template f<HammingComputerDefault>(args...);
+    }
+}
+
+```
+
+The dispatcher function is then called with a `Consumer` class as template parameter (unfortunately it does not seem to be possible with a function directly). 
+See [here](https://github.com/facebookresearch/faiss/blob/3fe0b934f3c0b3708e28a3879ce02b81a1ede53f/faiss/IndexBinaryHash.cpp#L179) for an example. 
+Explanation here: 
+```c++
+// object that defines T and f and forwards the parameters to the templatized function. 
+// the function could also be defined in f's body
+struct Run_search_single_query {
+    using T = void;
+    template <class HammingComputer, class... Types>
+    T f(Types... args) {
+        search_single_query_template<HammingComputer>(args...);
+    }
+};
+
+void search_single_query(
+        const IndexBinaryHash& index,
+        const uint8_t* q,
+        SearchResults& res,
+        size_t& n0,
+        size_t& nlist,
+        size_t& ndis) {
+    Run_search_single_query r; // instanciate consumer object 
+    dispatch_HammingComputer(
+            index.code_size, // parameter(s) passed to the dispatcher
+            r, // consumer 
+            index, q, res, n0, nlist, ndis // extra parameters for Consumer::f
+    );
+}
+
+```
+
+Note that there is a non-negligible risk of code bloat by making dispatching so easy. 
+In general it's healthy to use common sense and/or benchmarking to verify that the runtime test does indeed speed up something.
