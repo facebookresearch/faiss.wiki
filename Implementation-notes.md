@@ -273,4 +273,4 @@ void search_single_query(
 ```
 
 Note that there is a non-negligible risk of code bloat by making dispatching so easy. 
-In general it's healthy to use common sense and/or benchmarking to verify that the runtime test does indeed speed up something.
+In general it's healthy to use common sense and/or benchmarking to verify that freezing the parameters does indeed speed up something.
