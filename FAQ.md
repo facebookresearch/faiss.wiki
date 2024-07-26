@@ -368,3 +368,7 @@ For the RSS to decrease after an index is deleted, what must happen:
 3. The memory manager of `libc` returns the memory to the system (via `sbrk` or `mmap`). This is not always possible due to fragmentation and in any case there are implementation and parameter choices involved on whether this will happen, see eg. http://man7.org/linux/man-pages/man3/mallopt.3.html for the glibc. 
 
 Unlike C++, Python deallocation is not predictable. Depending on the Python version, it can be helpful to call `import gc; gc.collect()` to force a garbage collection cycle. This is especially useful for GPU indexes that eat up GPU memory even when the object is deleted.
+
+## Why are the number of openmp threads not being set correctly when calling `faiss.omp_set_num_threads(n)`? 
+The number of openmp threads is thread-local. This means when you call `faiss.omp_set_num_threads(n)` in thread A but the omp code is spawned from thread B, thread B is not going to be aware of the overriden openmp thread number. In order to circumvent this problem, either call `faiss.omp_set_num_threads(n)` from thread B or use the environment variable `OMP_NUM_THREADS` which is shared across threads to set the number of openmp threads.
+
