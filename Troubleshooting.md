@@ -84,6 +84,9 @@ If this is not the case, you can pre-process the input vectors with an OPQ trans
 
 The search performance with OpenBLAS can degrade seriously because of a bad interaction between OpenMP and OpenBLAS threads. To avoid this, `export OMP_WAIT_POLICY=PASSIVE` before running the executable. See issue [#53](https://github.com/facebookresearch/faiss/issues/53)
 
+## Surprising FAISS, OpenMP and OpenBLAS interaction
+When using FAISS with OpenBLAS on Ubuntu, please make sure you are using `libopenblas-openmp-dev`/`libopenblas0-openmp` instead of `libopenblas-dev` / `libopenblas0-pthread`. Otherwise, you may spawn an unintentional `N^2` threads: each of OpenMP `N` threads calls `sgemm()`, and each `sgemm()` instantiates its own `N` OpenBLAS threads. This is because OpenBLAS uses [pthread scheduling by default](https://github.com/OpenMathLib/OpenBLAS/wiki/Faq#multi-threaded), and it may trigger a weird interaction if code spawning OpenMP thread is run not from the main thread.
+
 ### Crashes in pure Python code 
 
 This has been fixed in version 1.4.0, that introduced automatic tracking of c++ references in Python. 
