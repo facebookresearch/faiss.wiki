@@ -71,7 +71,7 @@ Supported by (CPU only): `IndexFlat`, `IndexIVFFlat`, `IndexScalarQuantizer`, `I
 
 The methods: 
 
-- `merge_from` copies another index to this and deallocates it on-the-fly. You can use `ivflib::merge_into` for `IndexIVF`s wrapped in a pre-transform.
+- `merge_from` copies another index to this and deallocates it on-the-fly. You can use `ivflib::merge_into` for `IndexIVF`s wrapped in a pre-transform. Please make sure you understand how vector ids are managed (sequential or user-assigned), see [This issue](https://github.com/facebookresearch/faiss/issues/3651#issuecomment-2265670699) for a discussion about the difference between the two. 
 
 - `copy_subset_to` copies a subset of this codes to another index. Example usage: [to build indexes on a GPU and move them to CPU afterwards](https://github.com/facebookresearch/faiss/blob/master/benchs/bench_gpu_1bn.py#L541)
 
