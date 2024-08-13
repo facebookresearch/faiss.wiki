@@ -66,7 +66,7 @@ See also: [#1709](https://github.com/facebookresearch/faiss/issues/1709) [#1630]
 
 # Questions on the API 
 
-## Can searches and additions be performed concurrently form several threads?
+## Can searches and additions be performed concurrently from several threads?
 
 Concurrent searches are supported for the CPU code, but not the GPU code. Concurrent search/add or add/add are not supported. There is no locking mechanism in place to protect against this, so the calling code should maintain a lock. 
 
@@ -182,7 +182,7 @@ Empirically, it turns out that it is better to renormalize the centroids after e
 
 See also discussion in [issue #2363](https://github.com/facebookresearch/faiss/issues/2363)
 
-## How can I do unbiased sampling form a large set of vectors?
+## How can I do unbiased sampling from a large set of vectors?
 
 If the set fits in RAM, the answer is easy, just sample elements without replacement.
 
