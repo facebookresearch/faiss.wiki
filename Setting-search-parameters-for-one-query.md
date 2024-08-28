@@ -116,12 +116,14 @@ sel = faiss.PyCallbackIDSelector(my_condition)
 
 This is inefficient because the Python function is called for every database entry (after capturing the GIL), but useful for debugging. 
 
-### `Time Complexity`
+### Time Complexity
+
 Ids are not pre-filtered but rather checked as we traverse codes and ids in the ivf scanner except IDSelectorRange which allows limiting the search from the beginning if ids are sorted in scanner. For example, Time complexity for IDSelectorRange on IndexIVF with sorted ids is O(k) otherwise O(n) if ids are random
 For time complexity, please see below (n = nb of ids in index, k = nb of selected ids)
-| class     | Time Complexity  |
-|-----------|----------|
-| IDSelectorRange | O(k) if sorted |
-| IDSelectorArray | O(n) |
-| IDSelectorBatch | O(n) |
-| IDSelectorBitmap | O(n) |
+
+| class     | Time Complexity  | Specific optimizations | 
+|-----------|----------|------| 
+| IDSelectorRange | O(n) | O(k) for `IndexFlat`, O(k) for `IndexIVF` with `assume_sorted=true` |
+| IDSelectorArray | O(n * k) | O(k) for `IndexFlat` |
+| IDSelectorBatch | O(n * log(n)), worst case |
+| IDSelectorBitmap | O(n) | | 
