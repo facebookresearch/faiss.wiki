@@ -33,6 +33,11 @@ This does not require C++ magic. See [#3555](https://github.com/facebookresearch
 See this code snippet: [demo_hnsw_struct.ipynb](https://gist.github.com/mdouze/7d5271e49a3d4b8c9c8d1eac8f4b9748)
 [alternative rendering](https://gist.github.com/mdouze/42c10ff901970d94ddb1cc182e392f2a).
 
+## How can I get the knn graph for an `IndexNNDescent`?
+
+See 
+[demo_access_nndescent.ipynb](https://gist.github.com/mdouze/105dd68d8921134e9270e832f4bdbe66#file-demo_access_nndescent-ipynb)
+
 ## How can I merge normal ArrayInvertedLists?
 
 See [demo_merge_array_invertedlists.ipynb](https://gist.github.com/mdouze/7331e6fc1da2334f30706b9b9962068b)
