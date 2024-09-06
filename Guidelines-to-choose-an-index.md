@@ -4,7 +4,7 @@ Choosing an index is not obvious, so here are a few essential questions that can
 
 - if there are parameters, we indicate them as the corresponding `ParameterSpace` argument.
 
-![](img/faiss_index_decision_tree.jpg)
+![](img/faiss_index_decision_tree.jpg | width=50%)
 
 # Will you perform few searches?
 
