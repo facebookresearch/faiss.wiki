@@ -4,7 +4,7 @@ Choosing an index is not obvious, so here are a few essential questions that can
 
 - if there are parameters, we indicate them as the corresponding `ParameterSpace` argument.
 
-![](img/faiss_index_decision_tree.jpg){: width="50%"}
+See the bottom of the page for a summary decision tree. 
 
 # Will you perform few searches?
 
@@ -92,3 +92,6 @@ Note that training is going to be slow, to avoid this, there are two options:
 ## If 100M - 1B: `"...,IVF1048576_HNSW32,..."` 
 
 Same as above, replace 65536 with 1048576 (2^20). Training will be even slower!
+
+![](img/faiss_index_decision_tree.jpg)
+
