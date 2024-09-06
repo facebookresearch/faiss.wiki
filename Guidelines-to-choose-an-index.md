@@ -4,6 +4,8 @@ Choosing an index is not obvious, so here are a few essential questions that can
 
 - if there are parameters, we indicate them as the corresponding `ParameterSpace` argument.
 
+![](img/faiss_index_decision_tree.jpg)
+
 # Will you perform few searches?
 
 If you plan to perform only a few searches (say 1000-10000), the index building time will not be amortized by the search time. Then direct computation is the most efficient option. 
