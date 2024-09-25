@@ -87,7 +87,7 @@ Faiss is optimized for batch search. There are three reasons for that:
 
 If you construct the coarse quantizer yourself, the code assumes by default that you will delete it. To transfer ownership to the `IndexIVF`, set `own_fields` to true. 
 
-If you constructed the index with the `index_factory` then all sub-indexes belong to the object returned by the factory, so there is no need to worry about ownership.
+If you constructed the index with the `index_factory`, `read_index` or `clone_index` then all sub-indexes belong to the object returned by the function, so there is no need to worry about ownership.
 
 In Python, ownership management is automatic. See also: https://github.com/facebookresearch/faiss/wiki/Troubleshooting#crashes-in-pure-python-code
 
@@ -175,15 +175,6 @@ As a rule of thumb there is no consistent improvement of the k-means quantizer b
 
 As an example, the results you'd see from clustering 6.2B vectors to 80K centroids would probably be about the same quality-wise as sampling a random 20.48M subset to 80K centroids, so it's just saving you work (of course sampling should be unbiased, see next question). 
 
-## Can I do k-means with something else than L2 assignment? 
-
-This is computationally possible. However, the convergence guarantees and loss minimization properties hold only for the squared L2 loss. 
-
-One typical case is training quantizers used for inner product assignment. 
-Empirically, it turns out that it is better to renormalize the centroids after each iteration (set the `spherical` field of the C++ `Clustering` or the Python `Kmeans` object to true).
-
-See also discussion in [issue #2363](https://github.com/facebookresearch/faiss/issues/2363)
-And section 5.1 in the [Faiss paper](https://arxiv.org/pdf/2401.08281).
 
 ## How can I do unbiased sampling from a large set of vectors?
 
@@ -210,6 +201,22 @@ Note however that k-means originally aims at minimizing the squared Euclidean di
 
 See also: [#2363](https://github.com/facebookresearch/faiss/issues/2363) [#2466](https://github.com/facebookresearch/faiss/issues/2466)
 
+
+## Can I do k-means with something else than L2 assignment? 
+
+This is computationally possible. However, the convergence guarantees and loss minimization properties hold only for the squared L2 loss. 
+
+One typical case is training quantizers used for inner product assignment. 
+Empirically, it turns out that it is better to renormalize the centroids after each iteration (set the `spherical` field of the C++ `Clustering` or the Python `Kmeans` object to true).
+
+See also discussion in [issue #2363](https://github.com/facebookresearch/faiss/issues/2363)
+And section 5.1 in the [Faiss paper](https://arxiv.org/pdf/2401.08281).
+
+## How can I warm-start the centroid training for an IVF index?
+
+To adapt eg. to a drifting data distrubution, see how to warm-start the training here: [warm_start_ivf_centroids.ipynb](https://gist.github.com/mdouze/fd0e3e1f20a3d530d96b0e017050df43#file-warm_start_ivf_centroids-ipynb)
+
+You may be interested in the paper [DEDRIFT: Robust Similarity Search under Content Drift](https://openaccess.thecvf.com/content/ICCV2023/html/Baranchuk_DEDRIFT_Robust_Similarity_Search_under_Content_Drift_ICCV_2023_paper.html)
 
 
 ## Can I used an index trained on some kind of data to index some other type of data of the same dimension?
