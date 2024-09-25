@@ -117,6 +117,7 @@ Faiss does not support string ids for vectors (or any datatype other than 64-bit
 It is unlikely that this will change. 
 See [issue #641](https://github.com/facebookresearch/faiss/issues/641) for a discussion of this topic.
 
+<!--
 ## Why does python Faiss not accept `float64`/`float32`/`float16` vectors or `uint64` ids or non-contiguous arrays?
 
 **Update:** automatic conversion is supported in Faiss 1.7.3
@@ -126,6 +127,7 @@ Therefore the choice was to not implicitly convert data when the C++ API does no
 
 Then why does the C++ layer not support double precision? 
 Because Faiss is a performance-oriented library and double precision is slower with almost no benefit in precision. 
+--> 
 
 ## Searching duplicate vectors is slow
 
@@ -181,6 +183,7 @@ One typical case is training quantizers used for inner product assignment.
 Empirically, it turns out that it is better to renormalize the centroids after each iteration (set the `spherical` field of the C++ `Clustering` or the Python `Kmeans` object to true).
 
 See also discussion in [issue #2363](https://github.com/facebookresearch/faiss/issues/2363)
+And section 5.1 in the [Faiss paper](https://arxiv.org/pdf/2401.08281).
 
 ## How can I do unbiased sampling from a large set of vectors?
 
