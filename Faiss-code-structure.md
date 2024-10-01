@@ -92,7 +92,7 @@ Faiss is written using C++17. Avoid using templates in user-exposed code. Virtua
 Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python. This is enforced via clang-format, please run it before submitting a PR.
 
 Do not use `long`, `long long`, `char` (except for strings) as they are not portable. 
-Use `uint8_t`, `int64_t` and friends for any integer type in an array. 
+Use explicitly sized types like `uint8_t`, `int64_t` for any integer type in an array. 
 
 ### GPU Faiss coding conventions
 
