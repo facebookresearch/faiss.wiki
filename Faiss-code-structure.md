@@ -87,11 +87,14 @@ If the second version crashes (segfault) and the first does not, it means that s
 
 ### Coding conventions
 
-Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All functions definitions and calls in C++ have a space before the parenthesis. All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python.
+Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python. This is enforced via clang-format, please run it before submitting a PR.
+
+Do not use `long`, `long long`, `char` (except for strings) as they are not portable. 
+Use `uint8_t`, `int64_t` and friends for any integer type in an array. 
 
 ## GPU Faiss coding conventions
 
-GPU Faiss is written using C++11 features. End-user exposed headers (e.g., those objects exported via SWIG) attempt to stick to C++03 without templates.
+GPU Faiss is written using C++17 features. End-user exposed headers (e.g., those objects exported via SWIG) attempt to stick to C++03 without templates.
 
 The GPU Faiss index objects inherit from the CPU versions and provide some (but not all) of the same interface. For various reasons, not all of the CPU interface functions could be implemented, but the main ones are implemented. Getters and setters are preferred as there are often state implications on the GPU for changes (and certain errors need to be enforced). As a result, there is some degree of mismatch between GPU and CPU APIs, which we may attempt to clean up in the future.
 
