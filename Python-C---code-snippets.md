@@ -105,6 +105,14 @@ IndexPQ is not supported on GPU, but it is relatively easy to simulate it with a
 
 [demo_1_centroid_PQ.ipynb](https://gist.github.com/mdouze/1627af05a2e064a6280f9ba1fb04934e#file-demo_1_centroid_pq-ipynb)
 
+## Accessing the vectors of a graph-based index (NSG or HNSW)
+
+The data is stored in a `storage` index, which is an `IndexFlatCodes`. 
+[demo_access_NSG_data.ipynb](https://gist.github.com/mdouze/3b9b9bbabe1f231d18211b5aa52076a5#file-demo_access_nsg_data-ipynb)
+
+To get the reconstructed vectors, use `index2.reconstruct(vector_id)` or `index2.reconstruct_n()`.
+
+
 ## Wrapping small C++ objects for use from Python
 
 Sometimes it is useful to implement a small callback needed by Faiss in C++. 
