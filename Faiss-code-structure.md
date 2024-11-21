@@ -91,6 +91,8 @@ If the second version crashes (segfault) and the first does not, it means that s
 
 Faiss is written using C++17. Avoid using templates in user-exposed code. Virtual functions are ok.
 
+Please take into consideration the [LEAR coding guidelines](https://sed.inrialpes.fr/people/douze/lear_coding_guidelines.html).
+
 Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All classes have a constructor without parameters that initializes parameters to some reproducible default, to make writing the I/O code easier. Indentation is 4 spaces for C++ and Python. This is enforced via clang-format, please run it before submitting a PR.
 
 Do not use `long`, `long long`, `char` (except for strings) as they are not portable. 
