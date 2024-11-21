@@ -122,6 +122,23 @@ Before optimizing, write a readable non-optimized version first. This serves:
 
 Preferably make the non-optimized version accessible from the caller, even if the optimized version covers all the cases (ie. avoid putting the non-optimized version in comments).
 
+### Avoiding code bloat 
+
+This is an important objective in Faiss because the library is already very large. 
+If you find yourself copy-pasting code often, it's a bad sign. 
+Bloated code is harder to maintain because changes must be applied to all instances of the same code. 
+Counting coder performance by the number of LOC they write is a counter-productive. 
+
+There are several ways to avoid code bloat: 
+
+* classical function refactoring 
+
+* templates (or preprocessor macros). Unfortunately, this makes code hard to read and compile errors even worse. 
+
+* being picky about belongs inside the library. Faiss is about vector search, and there are many functionalities that do not need to be in the core library. That's what contrib is for. There is an ongoing effort to make Faiss more modular so that writing specialized code is feasible outside of the library without performance penalty.
+
+* scripting languages (build scripts and tests) *can* often include macros and loops, please use them to avoid code bloat there too
+
 
 ### GPU Faiss coding conventions
 
