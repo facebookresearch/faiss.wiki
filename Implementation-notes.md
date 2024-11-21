@@ -164,7 +164,7 @@ sorting functions:
 
 # Memory layout of multiple quantization indices
 
-The product quantizer and additive quantizers produce a series of $M$ $n$-bit quantization indices (noted as PQ$M\times n$): $q_1,\dots,q_n$.
+The product quantizer and additive quantizers produce a series of $M$ $n$-bit quantization indices (noted as PQ $M\times n$): $q_1,\dots,q_M$.
 
 ## Per byte layout
 
