@@ -152,7 +152,7 @@ class Test1(unittest.TestCase):
 # GOOD!
 class Test1(unittest.TestCase): 
     
-    def do_test(self, k): 
+    def do_test(self, k):   # will not be run by unittest because it does not start with "test_"
         self.assersEqual(faiss.add_10(k), k + 10)
 
     def test_1(self): 
@@ -166,6 +166,7 @@ class Test1(unittest.TestCase):
 
 ```
 This makes it easier to narrow down what case is failing from the test run. 
+Of course in this case the code of do_test could be put directly in the test_X functions, but real tests are often longer. 
 
 ## Inclusion in external projects
 
