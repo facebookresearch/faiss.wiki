@@ -20,6 +20,8 @@ The CPU part of Faiss is intended to be easy to wrap in scripting languages. The
 ### No public/private 
 
 All objects are C++ structs, there is no notion of public/private fields. All fields can be accessed directly. This means there are not safeguards that can be implemented via getters and setters.
+On the other hand, it makes accessing internals of the indexes from external code much easier since the code of Faiss does not need to be changed nor does the library need to be recompiled. 
+
 
 ### Object ownership (C++) 
 
@@ -89,10 +91,20 @@ If the second version crashes (segfault) and the first does not, it means that s
 
 Faiss is written using C++17. Avoid using templates in user-exposed code. Virtual functions are ok.
 
-Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All classes have a constructor without parameters that initializes parameters to some reproducible default. Indentation is 4 spaces for C++ and Python. This is enforced via clang-format, please run it before submitting a PR.
+Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All classes have a constructor without parameters that initializes parameters to some reproducible default, to make writing the I/O code easier. Indentation is 4 spaces for C++ and Python. This is enforced via clang-format, please run it before submitting a PR.
 
 Do not use `long`, `long long`, `char` (except for strings) as they are not portable. 
 Use explicitly sized types like `uint8_t`, `int64_t` for any integer type in an array. 
+
+**Write simple code.** C++ is a very complex language with a large standard library, and a functionality can be expressed in many different ways. 
+Please choose the simplest way, that a beginner can understand.  
+A few guidelines: 
+
+- avoid abstractions unless you actually need them now.
+
+- avoid most of the algorithm library (like `copy_if`, `count_if`, etc.), prefer explicit loops
+
+- avoid code that does nothing (like getters / setters, functions that are not used, etc)
 
 ### GPU Faiss coding conventions
 
