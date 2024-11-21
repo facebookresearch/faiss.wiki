@@ -91,7 +91,7 @@ If the second version crashes (segfault) and the first does not, it means that s
 
 Faiss is written using C++17. Avoid using templates in user-exposed code. Virtual functions are ok.
 
-Please take into consideration the [LEAR coding guidelines](https://sed.inrialpes.fr/people/douze/lear_coding_guidelines.html).
+Please take into consideration the [LEAR coding guidelines](https://sed.inrialpes.fr/people/douze/lear_coding_guidelines.html) (also [here](https://sed.inrialpes.fr/people/douze/lear_coding_guidelines.html) ).
 
 Class names are CamlCase, methods and fields are lower_case_with_underscores (like in Python). All classes have a constructor without parameters that initializes parameters to some reproducible default, to make writing the I/O code easier. Indentation is 4 spaces for C++ and Python. This is enforced via clang-format, please run it before submitting a PR.
 
@@ -108,11 +108,64 @@ A few guidelines:
 
 - avoid code that does nothing (like getters / setters, functions that are not used, etc)
 
+### Optimization
+
+Optimized code is often bloated, repetitive and hard to read. 
+
+Before optimizing, write a readable non-optimized version first. This serves: 
+
+* to understand how the algorithm works
+
+* as a reference implementation to compare the optimized resutls 
+
+* as a baseline for new optimization sessions (for new hardware)
+
+Preferably make the non-optimized version accessible from the caller, even if the optimized version covers all the cases (ie. avoid putting the non-optimized version in comments).
+
+
 ### GPU Faiss coding conventions
 
 The GPU Faiss index objects inherit from the CPU versions and provide some (but not all) of the same interface. For various reasons, not all of the CPU interface functions could be implemented, but the main ones are implemented. Getters and setters are preferred as there are often state implications on the GPU for changes (and certain errors need to be enforced). As a result, there is some degree of mismatch between GPU and CPU APIs, which we may attempt to clean up in the future.
 
 `.cu` and `.cuh` files potentially contain CUDA and are meant for compilation (and inclusion) by `nvcc`. `.h` and `.cpp` files are meant for compilation by the host compiler. Linking is best done with `nvcc`, as it "knows" which cuda libraries to link in. 
+
+## Tests
+
+All new code should be tested. 
+The tests should preferably be in Python because they exercise the whole call stack (C++ tests do not test the wrapping layer). 
+
+Please fragment the tests, for example: 
+
+```python 
+
+# BAD!
+class Test1(unittest.TestCase): 
+    
+    def test_all(self): 
+        for k in 1, 2, 3: 
+            self.assersEqual(faiss.add_10(k), k + 10)
+
+```
+
+```python 
+
+# GOOD!
+class Test1(unittest.TestCase): 
+    
+    def do_test(self, k): 
+        self.assersEqual(faiss.add_10(k), k + 10)
+
+    def test_1(self): 
+        self.do_test(1)
+
+    def test_2(self): 
+        self.do_test(2)
+
+    def test_3(self): 
+        self.do_test(3)
+
+```
+This makes it easier to narrow down what case is failing from the test run. 
 
 ## Inclusion in external projects
 
