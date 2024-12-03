@@ -42,6 +42,8 @@ Additional metrics are supported by `IndexFlat`, `IndexHNSW` and `GpuIndexFlat`.
 
 [`METRIC_Canberra`](https://en.wikipedia.org/wiki/Canberra_distance), [`METRIC_BrayCurtis`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.braycurtis.html) and [`METRIC_JensenShannon`](https://en.wikipedia.org/wiki/Jensen%E2%80%93Shannon_divergence) are available as well. For Mahalanobis see below.
 
+We also have [`HammingComputer`](https://github.com/facebookresearch/faiss/blob/697b6ddf558ef4ecb60e72e828c25a69723639c1/faiss/utils/hamming_distance/hamdis-inl.h#L34) that supports [`hamming distance`](https://en.wikipedia.org/wiki/Hamming_distance) computation. Here is an [example usage](https://github.com/facebookresearch/faiss/blob/697b6ddf558ef4ecb60e72e828c25a69723639c1/faiss/IndexBinaryHNSW.cpp#L252)
+
 ## How can I index vectors for Mahalanobis distance?
 
 The [Mahalanobis distance](https://en.wikipedia.org/wiki/Mahalanobis_distance) is equivalent to L2 distance in a transformed space. 
