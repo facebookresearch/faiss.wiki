@@ -70,7 +70,7 @@ Typically, one would use a Flat index as coarse quantizer. The train method of t
 
 ### Other types of coarse quantizers
 
-In some contexts it is beneficial to use other types of quantizers, for example a GPU based quantizer, a `MultiIndexQuantizer`, `ResidualCoarseQuantizer` (see "Indexes based on a residual quantizer" section below) or ` a HNSW based quantizer. 
+In some contexts it is beneficial to use other types of quantizers, for example a GPU based quantizer, a `MultiIndexQuantizer`, a `ResidualCoarseQuantizer` (see "Indexes based on a residual quantizer" section below) or ` a HNSW based quantizer. 
 
 ### Encoding of vectors in an `IndexIVF`
 
