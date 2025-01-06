@@ -14,7 +14,7 @@ this will output some (hopefully readable) comments on the matrix content: are t
 ## Why do I get weird results with brute force search on vectors with large components?
 
 Keep in mind that floating-point computations are prone to round-off errors. These are particularly visible when floats of different magnitudes are added ("catastrophic cancellation"). 
-
+   
 Two examples: 
 
 - if components of a vector are large and slightly different, and the decomposition `||x-y||^2 = ||x||^2 + ||y||^2 - 2 * <x, y>` is used (this is the case with `IndexFlat` with batches of > 20 query vectors, see [here](https://github.com/facebookresearch/faiss/wiki/Implementation-notes#matrix-multiplication-to-do-many-l2-distance-computations)), then the differences are may be cancelled out, see [this example](https://gist.github.com/mdouze/efc94c57e2302469287b9d1a2501d277). A workaround is to center the vector components, which does not change the distances but improves the problem's conditioning. 
