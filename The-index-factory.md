@@ -13,6 +13,11 @@ Examples:
 
 The numbers we indicate are examples, and d is the input dimension. 
 
+The full class hierarchy is here: 
+
+[[faiss_class_hierarchy.jpg|alt=Classes]]
+
+
 ## Prefixes 
 
 | String                                     | Class name      | Comments |
