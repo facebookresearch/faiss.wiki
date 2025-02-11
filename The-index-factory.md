@@ -13,7 +13,7 @@ Examples:
 
 The numbers we indicate are examples, and d is the input dimension. 
 
-The full class hierarchy is here: 
+The main classes and associated factory strings are here: 
 
 [[faiss_class_hierarchy.jpg|alt=Classes]]
 
