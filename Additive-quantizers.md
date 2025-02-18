@@ -57,6 +57,13 @@ The parameter that determines the speed vs. accuracy tradeoff is the number of o
 
 The Faiss LSQ implementation is limited to constant codebook sizes $K_1 = ... = K_M$.
 
+
+# Additive quantizer factory strings quick start
+
+<img width="1660" alt="Screenshot 2025-02-18 at 1 23 42 PM" src="https://github.com/user-attachments/assets/95160e20-9d59-46ce-8764-68a7a8400091" />
+
+
+
 # As a codec 
 
 The simplest usage of the additive quantizers is as codecs. 
