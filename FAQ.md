@@ -150,7 +150,7 @@ Explicit seeds can be provided to the random generators, see for example  [demo_
 
 # Questions about training 
 
-## k-means 
+## Why k-means?
 
 Faiss relies on the k-means clustering algorithm to do quantization in most cases. 
 
