@@ -150,6 +150,38 @@ Explicit seeds can be provided to the random generators, see for example  [demo_
 
 # Questions about training 
 
+## k-means 
+
+Faiss relies on the k-means clustering algorithm to do quantization in most cases. 
+
+k-means assigns vectors $\lbrace x_1,\dots,x_n\rbrace \in \mathbb{R}^d$ to a set of $k$ centroids $\lbrace c_1,\dots,c_k \rbrace$, by minimizing the quantization error in the mean squared error sense:
+
+$$\mathrm{MSE} = \frac{1}{n}\sum_{i=n} \lVert x_i - c_{a_i} \rVert ^2$$
+
+where the assignment of the vectors to centroids is
+
+$$a_i = \mathrm{argmin}_{j=1..k} \lVert x_i - c_j \rVert ^2$$
+
+The k-means algorithm starts from an initial (random) assignment and performs two update steps: 
+
+1. update each centroid as the center of mass of the vectors assigned to it: 
+
+$$c_j := \frac{1}{|A_j|} \sum_{x\in A_j} x ~~~~ \textrm{where} ~~ A_j = \lbrace i=1..k \mathrm{~st.~} a_i = j\rbrace  ~~~~ \forall j=1..k$$
+
+2. re-compute assignment using the argmin above. 
+
+There are additional heuristics to avoid that some centroids collapse (no point is assigned to them)
+This algorithm is guaranteed to converge because both steps decrease the MSE and the number of possible assignments is finite. 
+However, it is not guaranteed to reach a global optimum. 
+Computing the global minimizer of the MSE has a complexity that is exponential in $n$, and thus NP-hard.
+
+Note that the quantization error is defined in terms of squared L2 distance because this enables the center of mass update of the centroid (other distances are minimized in a different way).
+
+### k-means for the cosine similarity
+
+
+
+
 ## Can I ignore "WARNING clustering XXX points to YYY centroids"?
 
 When applying k-means algorithm to cluster n points to k centroids, there are several use cases: 
