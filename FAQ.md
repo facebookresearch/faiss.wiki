@@ -162,7 +162,7 @@ where the assignment of the vectors to centroids is
 
 $$a_i = \mathrm{argmin}_{j=1..k} \lVert x_i - c_j \rVert ^2$$
 
-The k-means algorithm starts from an initial (random) assignment and performs two update steps: 
+The k-means algorithm starts from an initial (random) assignment and iterates two update steps: 
 
 1. update each centroid as the center of mass of the vectors assigned to it: 
 
