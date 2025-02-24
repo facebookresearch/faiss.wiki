@@ -8,11 +8,11 @@ Given a set of vectors $\\{ x_1,..., x_n \\}$ in dimension $d$, Faiss builds a d
 After the structure is constructed, when given a new vector $x$ in dimension $d$ it performs efficiently the operation:
 
 $$
-i = \mathrm{argmin}_i || x - x_i ||
+i = \mathrm{argmin}_i \lVert x - x_i \rVert
 $$
 
 
-where $||.||$ is the Euclidean distance (L2).
+where $\lVert.\rVert$ is the Euclidean distance (L2).
 
 In Faiss terms, the data structure is an _index_, an object that has an _add_ method to add x_i vector. 
 Note that the dimension of x_i is assumed to be fixed. 
