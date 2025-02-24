@@ -175,7 +175,7 @@ This algorithm is guaranteed to converge because both steps decrease the MSE and
 However, it is not guaranteed to reach a global optimum. 
 Computing the global minimizer of the MSE has a complexity that is exponential in $n$, and thus NP-hard.
 
-Note that the quantization error is defined in terms of squared L2 distance because this enables the center of mass update of the centroid (other distances are minimized in a different way, using the convexity of the distance function).
+Note that the quantization error is defined in terms of squared L2 distance because this enables the center of mass update of the centroid (other distances not minimized as easily, but the convexity of the distance function helps).
 
 ### k-means for the cosine similarity
 
