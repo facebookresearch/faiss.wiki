@@ -17,7 +17,7 @@ Keep in mind that floating-point computations are prone to round-off errors. The
 
 Two examples: 
 
-- if components of a vector are large and slightly different, and the decomposition `||x-y||^2 = ||x||^2 + ||y||^2 - 2 * <x, y>` is used (this is the case with `IndexFlat` with batches of > 20 query vectors, see [here](https://github.com/facebookresearch/faiss/wiki/Implementation-notes#matrix-multiplication-to-do-many-l2-distance-computations)), then the differences are may be cancelled out, see [this example](https://gist.github.com/mdouze/efc94c57e2302469287b9d1a2501d277). A workaround is to center the vector components, which does not change the distances but improves the problem's conditioning. 
+- if components of a vector are large and slightly different, and the decomposition $\lVert x-y \rVert^2 = \lVert x \rVert^2 + \lVert y \rVert^2 - 2 \langle x, y\rangle$  is used (this is the case with `IndexFlat` with batches of > 20 query vectors, see [here](https://github.com/facebookresearch/faiss/wiki/Implementation-notes#matrix-multiplication-to-do-many-l2-distance-computations)), then the differences are may be cancelled out, see [this example](https://gist.github.com/mdouze/efc94c57e2302469287b9d1a2501d277). A workaround is to center the vector components, which does not change the distances but improves the problem's conditioning. 
 
 - if some components are much larger than others, then during accumulation of distances, smaller components may be cancelled out, see [this example](https://gist.github.com/mdouze/a1ecc330a7c0685e25916bcb526007f1). Here there is no real workaround. Fortunately it happens mostly with vectors that are far apart, and thus are hopefully not relevant for similarity search.
 
@@ -175,12 +175,27 @@ This algorithm is guaranteed to converge because both steps decrease the MSE and
 However, it is not guaranteed to reach a global optimum. 
 Computing the global minimizer of the MSE has a complexity that is exponential in $n$, and thus NP-hard.
 
-Note that the quantization error is defined in terms of squared L2 distance because this enables the center of mass update of the centroid (other distances are minimized in a different way).
+Note that the quantization error is defined in terms of squared L2 distance because this enables the center of mass update of the centroid (other distances are minimized in a different way, using the convexity of the distance function).
 
 ### k-means for the cosine similarity
 
+For simplicity of notation, we consider that vectors and centroids are L2 normalized, then the cosine similarity is a dot product. 
+To best represent vectors, we want to maximize: 
 
+$$\mathrm{CS} = \frac{1}{n}\sum_{i=n} \langle x_i, c_{a_i} \rangle$$
 
+Fixing the assignment and updating centroid $c_j$ (k-means step 1) is done via 
+
+<!-- $$c_j = \mathrm{argmin}_{j=1..k} \max_{c\in\mathbb{R}^d~~\mathrm{st.}~~\lVert c\rVert = 1} \sum_{i\in A_j} \langle x_i, c \rangle$$ -->
+
+$$\max_{c\in\mathbb{R}^d~~\mathrm{st.}~~\lVert c\rVert = 1} \sum_{i\in A_j} \langle x_i, c \rangle = \max_{c\in\mathbb{R}^d~~\mathrm{st.}~~\lVert c\rVert = 1} \langle \sum_{i\in A_j}  x_i, c \rangle, ~~~~\textrm{Which is solved by}~~~~c_j=\frac{\sum_{i\in A_j}  x_i}{\lVert \sum_{i\in A_j}  x_i \rVert}$$
+
+Recomputing the assignment (k-means step 2) is simply 
+
+$$a_i = \mathrm{argmax}_{j=1..k} \langle x_i, c_j \rangle$$
+
+These two steps are guaranteed to converge to a local optimum. 
+This justifies the "normalized k-means" (or spherical k-means) in Faiss for the cosine similarity.
 
 ## Can I ignore "WARNING clustering XXX points to YYY centroids"?
 
