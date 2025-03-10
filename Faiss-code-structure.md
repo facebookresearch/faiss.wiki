@@ -116,7 +116,7 @@ Before optimizing, write a readable non-optimized version first. This serves:
 
 * to understand how the algorithm works
 
-* as a reference implementation to compare the optimized resutls 
+* as a reference implementation to compare the optimized results 
 
 * as a baseline for new optimization sessions (for new hardware)
 
