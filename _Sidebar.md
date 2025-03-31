@@ -46,6 +46,10 @@
 
 [Sample: GPU k-means](GPU-k-means-example)
 
+[GPU Faiss + NVIDIA cuVS - Overview](GPU-Faiss-with-cuVS)
+
+[GPU Faiss + NVIDIA cuVS - Usage](GPU-Faiss-with-cuVS-usage)
+
 ## Advanced topics
 
 [Faiss code structure](Faiss-code-structure)
