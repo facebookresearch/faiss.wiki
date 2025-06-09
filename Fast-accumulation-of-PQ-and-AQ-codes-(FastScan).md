@@ -46,7 +46,7 @@ See a complex example [here](https://github.com/facebookresearch/faiss/wiki/The-
 
 [Comparison with SCANN](https://github.com/facebookresearch/faiss/wiki/Indexing-1M-vectors#4-bit-pq-comparison-with-scann): The speed-accuracy tradeoff of the Faiss 4-bit PQ fast-scan implementation is compared with SCANN on 4 1M-scale datasets. Basically, it is at least as fast and often faster. 
 
-[Comparison with HSNW](https://github.com/facebookresearch/faiss/wiki/Indexing-1M-vectors#preliminary-experiment-ivf-re-ranking): without reranking, 4-bit PQ is able to do up to 1M QPS. With re-ranking, it is at 280k QPS with 1-recall@1 = 0.9, which it 2x faster than HNSW's 140k QPS. It also uses 2.7x less memory because the graph structure does not need to be stored.
+[Comparison with HNSW](https://github.com/facebookresearch/faiss/wiki/Indexing-1M-vectors#preliminary-experiment-ivf-re-ranking): without reranking, 4-bit PQ is able to do up to 1M QPS. With re-ranking, it is at 280k QPS with 1-recall@1 = 0.9, which it 2x faster than HNSW's 140k QPS. It also uses 2.7x less memory because the graph structure does not need to be stored.
 
 [Best indexes for 10M-100M vectors](https://github.com/facebookresearch/faiss/wiki/Indexing-1G-vectors): the experiment are broken down per code size. They show 4-bit PQ fast-scan is useful as a coarse quantizer and for almost all operating points except the most accurate ones. 
 
