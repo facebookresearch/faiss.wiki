@@ -120,14 +120,15 @@ Before optimizing, write a readable non-optimized version first. This serves:
 
 * as a baseline for new optimization sessions (for new hardware)
 
-Preferably make the non-optimized version accessible from the caller, even if the optimized version covers all the cases (ie. avoid putting the non-optimized version in comments).
+Preferably make the non-optimized version accessible from the caller, even if the optimized version covers all the cases. 
+This means avoid putting the non-optimized version in comments, but instead having a flag that enables the non-optimized case.
 
 ### Avoiding code bloat 
 
 This is an important objective in Faiss because the library is already very large. 
 If you find yourself copy-pasting code often, it's a bad sign. 
 Bloated code is harder to maintain because changes must be applied to all instances of the same code. 
-Counting coder performance by the number of LOC they write is a counter-productive. 
+Counting coder performance by the number of LOC they write is a heresy. 
 
 There are several ways to avoid code bloat: 
 
@@ -135,7 +136,7 @@ There are several ways to avoid code bloat:
 
 * templates (or preprocessor macros). Unfortunately, this makes code hard to read and compile errors even worse. 
 
-* being picky about belongs inside the library. Faiss is about vector search, and there are many functionalities that do not need to be in the core library. That's what contrib is for. There is an ongoing effort to make Faiss more modular so that writing specialized code is feasible outside of the library without performance penalty.
+* being picky about belongs inside the library. Faiss is about vector search, and there are many functionalities that do not need to be in the core library. That's what [`contrib`](https://github.com/facebookresearch/faiss/tree/main/contrib) is for. There is an ongoing effort to make Faiss more modular so that writing specialized code is feasible outside of the library without performance penalty.
 
 * scripting languages (build scripts and tests) *can* often include macros and loops, please use them to avoid code bloat there too
 
@@ -149,6 +150,7 @@ The GPU Faiss index objects inherit from the CPU versions and provide some (but 
 ## Tests
 
 All new code should be tested. 
+Tests are implemented in [`tests/`](https://github.com/facebookresearch/faiss/tree/main/tests).
 The tests should preferably be in Python because they exercise the whole call stack (C++ tests do not test the wrapping layer). 
 
 Please fragment the tests, for example: 
@@ -187,7 +189,7 @@ Of course in this case the code of do_test could be put directly in the test_X f
 
 ## Inclusion in external projects
 
-By convention, Faiss .h files are referred to as `<faiss/...>`. For example, use 
+By convention, Faiss .h files are referred to as `<faiss/...>` (with angular brackets). For example, use 
 
 ``` c++
 #include <faiss/IndexIVFPQ.h>
@@ -196,12 +198,30 @@ By convention, Faiss .h files are referred to as `<faiss/...>`. For example, use
 
 ## C++ code wrapping
 
+The wrapping of C++ is done in two levels. 
+
+### SWIG level 
+
 The C++ code can be called in Python thanks to [SWIG](http://swig.org/exec.html). SWIG parses the Faiss header files and generates classes in Python for all the C++ classes it finds. 
+The header files to be parsed are specified in [swigfaiss.swig](https://github.com/facebookresearch/faiss/blob/main/faiss/python/swigfaiss.swig), which is currently monolithic (but we are working on it!).
 
 The SWIG module is called `swigfaiss` in Python, this is the low-lever wrapper. 
 The functions and class methods can be called transparently from Python. 
+For example the C++ class `faiss::IndexFlat` appears as `swigfaiss.IndexFlat` in Python with all its fields and methods. 
 
-The `faiss` module is an additional level of wrapping above `swigfaiss`. It that exports all of swigfaiss, chooses between the GPU and CPU-only version of Faiss and adds functions and methods to Faiss classes.
+
+### The Faiss module 
+
+The `faiss` module is an additional level of wrapping above `swigfaiss`. 
+The main entry point is [faiss/python/__init__.py](https://github.com/facebookresearch/faiss/blob/main/faiss/python/__init__.py).
+
+Its role is to: 
+
+- loading the appropriate swigfaiss version (GPU or not, SIMD optimization level) and re-export it entirely
+
+- re-define methods that handle pointers (see below). This is done in [class_wrappers.py](https://github.com/facebookresearch/faiss/blob/main/faiss/python/class_wrappers.py), see the `replacement_XXX` functions. 
+
+- track implicit references between C++ object. See the [`add_ref_in_constructor` functions](https://github.com/facebookresearch/faiss/blob/main/faiss/python/__init__.py#L176). 
 
 ### Handling of C++ pointers
 
