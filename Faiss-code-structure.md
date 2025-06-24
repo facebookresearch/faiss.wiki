@@ -151,7 +151,7 @@ The GPU Faiss index objects inherit from the CPU versions and provide some (but 
 
 All new code should be tested. 
 Tests are implemented in [`tests/`](https://github.com/facebookresearch/faiss/tree/main/tests).
-The tests should preferably be in Python because they exercise the whole call stack (C++ tests do not test the wrapping layer). 
+The tests should preferably be in Python because it is more compact and because they exercise the whole call stack (C++ tests do not test the wrapping layer). 
 
 Please fragment the tests, for example: 
 
