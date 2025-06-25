@@ -177,6 +177,40 @@ Computing the global minimizer of the MSE has a complexity that is exponential i
 
 Note that the quantization error is defined in terms of squared L2 distance because this enables the center of mass update of the centroid (other distances not minimized as easily, but the convexity of the distance function helps).
 
+### k-means to make compact clusters
+
+k-means attempts to minimize the distance to the cluster centroids. 
+However, a side-effect of this is that is minimizes the squared pairwise distances within centroids. 
+Indeed, for a cluster with $n$ vectors $\lbrace x_1,\dots,x_n\rbrace \in \mathbb{R}^d$, the pairwise distances are given by
+
+$$
+T = \sum_{i=1}^n \sum_{j=1}^n \lVert x_i - x_j \rVert^2 
+$$
+
+Given the center of mass of the cluster ($\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$), T can be decomposed into 
+
+$$
+T = \sum_{i=1}^n \sum_{j=1}^n \lVert (x_i - \bar{x}) - (x_j - \bar{x}) \rVert^2 
+  = \sum_{i=1}^n \sum_{j=1}^n \left( \lVert x_i - \bar{x} \rVert^2 + \lVert x_j - \bar{x} \rVert^2 - 2 \langle x_i - \bar{x}, x_j - \bar{x} \rangle \right)
+$$
+
+Reorganizing a bit, this gives: 
+
+$$
+T = 2n \sum_{i=1}^n \lVert x_i - \bar{x} \rVert^2 - 2  \sum_{i=1}^n \langle x_i - \bar{x}, \left( \sum_{j=1}^n (x_j - \bar{x}) \right) \rangle
+$$ 
+
+The second term vanishes, since $\sum_{j=1}^n (x_j - \bar{x}) = \sum_{j=1}^n (x_j - \frac{1}{n}\sum_{i=1}^n x_i) = 0$, so 
+
+$$
+T = 2n^2 \times \mathrm{MSE}
+$$
+
+Therefore, minimizing the sum of squared distances within a cluster is equivalent to minimizing the mean squared distance to the centroid $\bar{x}$, which is the k-means objective. 
+
+
+
+
 ### k-means for the cosine similarity
 
 For simplicity of notation, we consider that vectors and centroids are L2 normalized, then the cosine similarity is a dot product. 
