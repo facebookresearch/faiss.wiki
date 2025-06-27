@@ -180,7 +180,7 @@ Note that the quantization error is defined in terms of squared L2 distance beca
 ### k-means to make compact clusters
 
 k-means attempts to minimize the distance to the cluster centroids. 
-However, a side-effect of this is that is minimizes the squared pairwise distances within centroids. 
+However, a side-effect of this is that is minimizes the squared pairwise distances within clusters. 
 Indeed, for a cluster with $n$ vectors $\lbrace x_1,\dots,x_n\rbrace \in \mathbb{R}^d$, the pairwise distances are given by
 
 $$
