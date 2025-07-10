@@ -57,6 +57,10 @@ To set a reasonable threshold, keep in mind that:
 
 - setting the threshold to 1/2 the number of bits per code will spare 1/2 of the code comparisons, which is not enough. It should be set to a lower value (hence the 54 for 128 bit codes).
 
+Typically, the speed-accuracy tradeoffs that can be obtained for an IndexPQ are in the following blue curve:
+<img width="852" height="634" alt="image" src="https://github.com/user-attachments/assets/dfb67ab6-d123-4709-8a1c-eaa74feda980" />
+
+
 ## IndexIVFPQR: refining IVFPQ search results with an additional product quantizer
 
 The `IndexIVFPQR` adds an additional level of quantization (the third!) on top of an IndexIVFPQ. Similar to the IndexRefineFlat It refines the distances computed by an IndexIVFPQ and reorders the results based on these.
