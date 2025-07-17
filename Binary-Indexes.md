@@ -339,6 +339,6 @@ Index Phase:
 * The residual is encoded using RaBitQuantizer, representing each dimension with a single bit for memory-efficient storage
 
 Query Phase:
-* The query vector is compared to all centroids, and the ‘nprobe’ closest centroids are selected
+* The query vector is compared to all centroids, and the `nprobe` closest centroids are selected
 * For each selected cluster, distances between the query and encoded vectors are computed directly on binary codes without full decoding
 * Results are collected in a heap to return k nearest neighbors
