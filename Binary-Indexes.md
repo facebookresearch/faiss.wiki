@@ -309,3 +309,36 @@ The bytes per vector are approximate, there is additional memory overhead due to
 
 Asymmetric search (ie. database vectors are compressed but the queries are not) is not supported directly with binary indexes. 
 Here is a script that does it manually: [demo_asymmetric_binary.ipynb](https://gist.github.com/mdouze/b2e6c6144d4e06fca8287f5257f15fed).
+
+# RaBitQuantizer
+
+This class implements the key methods used by the RaBitQ algorithm, as described in the paper _RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search_ by Gao and Long.
+https://dl.acm.org/doi/pdf/10.1145/3654970
+
+This helper class is imported by the main Index class of the RaBitQ algorithm. It includes important methods such as creating a codebook, decoding a vector, and an efficient method to approximate distances.
+
+The class contains a `train` method; however, it is not needed and is therefore an empty method that does nothing.
+
+The `compute_codes` method takes input vectors and uses them to compute the codebook as described in Section 3 of the paper. It generates binary codes for each input vector by recording whether each dimension is positive or negative after subtracting a centroid, and calculates scaling factors that help accurately estimate distances later in approximate nearest neighbor search.
+
+The `decode` method reconstructs approximate vectors from their binary codes by converting each bit back into a signed value, scaling it using stored factors, and adding back the centroid if used.
+
+The `get_distance_computer` method returns a distance computation tool based on whether the query vectors are quantized or not. It creates one tool for unquantized queries and another optimized for quantized queries, both designed to efficiently compute approximate distances using the RaBitQ codes.
+
+# IndexIVFRaBitQ
+
+This class contains the implementation of the Index that uses coarse quantization with the RaBitQ’s binary quantization. This index utilizes the methods described In the RaBitQuantizer class.
+
+ For more information about this index refer to the _RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search_ paper by Gao and Long. 
+
+IndexIVFRaBitQ inherits from IndexIVF and consists of two main phases, Index and Query.
+
+Index Phase:
+* Vectors are assigned to their nearest centroids using a coarse quantizer
+* For each vector, the residual (vector - centroid) is computed
+* The residual is encoded using RaBitQuantizer, representing each dimension with a single bit for memory-efficient storage
+
+Query Phase:
+* The query vector is compared to all centroids, and the ‘nprobe’ closest centroids are selected
+* For each selected cluster, distances between the query and encoded vectors are computed directly on binary codes without full decoding
+* Results are collected in a heap to return k nearest neighbors
