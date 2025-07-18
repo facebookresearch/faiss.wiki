@@ -317,10 +317,11 @@ This class implements the key methods used by the RaBitQ algorithm, as described
 This helper class is imported by the main Index class of the RaBitQ algorithm. It includes important methods such as creating a codebook, decoding a vector, and an efficient method to approximate distances.
 
 Deeper explanations of some functions:
-* `train`: this method is intentionally left empty as it is not required. The `RabitQuantizer` class inherits from `AdditiveQuantizer`, which in turn inherits from `Quantizer`. The train method is declared as virtual in the `Quantizer` class, which is why this method exists in the `RabitQuantizer` class, even though it performs no operations
+* `train`: this method is intentionally left empty as it is not required. The `RabitQuantizer` class inherits from `AdditiveQuantizer`, which in turn inherits from `Quantizer`. The train method is declared as virtual in the `Quantizer` class, which is why this method exists in the `RabitQuantizer` class, even though it performs no operations.
 * `compute_codes`: takes input vectors and uses them to compute the codebook as described in Section 3 of the paper. It generates binary codes for each input vector by recording whether each dimension is positive or negative after subtracting a centroid, and calculates scaling factors that help accurately estimate distances later during search.
 * `decode`: reconstructs approximate vectors from their binary codes by converting each bit back into a signed value, scaling it using stored factors, and adding back the centroid if used.
-* `get_distance_computer`: returns a distance computation tool based on whether the query vectors are quantized or not. It creates one tool for unquantized queries and another optimized for quantized queries. Both compute approximate distances using the RaBitQ codes. The parameter `qb` (query bits) controls the level of quantization applied to query vectors, with `qb=0` meaning no quantization and `qb>0` specifying how many bits to use for scalar quantization of each query dimension.
+* `get_distance_computer`: returns a distance computation tool based on whether the query vectors are quantized or not. It creates one tool for unquantized queries and another optimized for quantized queries. Both compute approximate distances using the RaBitQ codes. 
+* `qb` (query bits): controls the level of quantization applied to query vectors, with `qb=0` meaning no quantization and `qb>0` specifying how many bits to use for scalar quantization of each query dimension.
 
 # IndexIVFRaBitQ
 
