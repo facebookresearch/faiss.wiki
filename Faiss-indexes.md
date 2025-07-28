@@ -111,7 +111,7 @@ The most popular cell-probe method is probably the original Locality Sensitive H
 
 ### Binary LSH codes
 
-In Faiss, the `IndedLSH` is just a Flat index with binary codes. 
+In Faiss, the `IndexLSH` is just a Flat index with binary codes. 
 The database vectors and query vectors are hashed into binary codes that are compared with Hamming distances. 
 
 In C++, a LSH index (binary vector mode, See Charikar STOC'2002) is declared as follows:
