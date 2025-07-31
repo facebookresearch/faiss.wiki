@@ -84,8 +84,8 @@ If this is not the case, you can pre-process the input vectors with an OPQ trans
 
 The search performance with OpenBLAS can degrade seriously because of a bad interaction between OpenMP and OpenBLAS threads. To avoid this, `export OMP_WAIT_POLICY=PASSIVE` before running the executable. See issue [#53](https://github.com/facebookresearch/faiss/issues/53)
 
-### Surprising FAISS, OpenMP and OpenBLAS interaction
-When using FAISS with OpenBLAS on Ubuntu, please make sure you are using `libopenblas-openmp-dev`/`libopenblas0-openmp` instead of `libopenblas-dev` / `libopenblas0-pthread`. Otherwise, you may spawn an unintentional `N^2` threads: each of OpenMP `N` threads calls `sgemm()`, and each `sgemm()` instantiates its own `N` OpenBLAS threads. This is because OpenBLAS uses [pthread scheduling by default](https://github.com/OpenMathLib/OpenBLAS/wiki/Faq#multi-threaded), and it may trigger a weird interaction if code spawning OpenMP thread is run not from the main thread.
+### Surprising Faiss, OpenMP and OpenBLAS interaction
+When using Faiss with OpenBLAS on Ubuntu, please make sure you are using `libopenblas-openmp-dev`/`libopenblas0-openmp` instead of `libopenblas-dev` / `libopenblas0-pthread`. Otherwise, you may spawn an unintentional `N^2` threads: each of OpenMP `N` threads calls `sgemm()`, and each `sgemm()` instantiates its own `N` OpenBLAS threads. This is because OpenBLAS uses [pthread scheduling by default](https://github.com/OpenMathLib/OpenBLAS/wiki/Faq#multi-threaded), and it may trigger a weird interaction if code spawning OpenMP thread is run not from the main thread.
 
 ### Crashes in pure Python code 
 
@@ -125,9 +125,9 @@ If that directory is not writable or a dangling symlink or a very slow disk, the
 
 - Excessive memory requests on the GPU do not produce friendly errors (e.g., attempting to enable precomputed codes on massive databases with a large number of coarse centroids, which may require 5+ GB of free storage). We will try to intercept this and make it friendlier in the future.
 
-## Deadlocking FAISS
+## Deadlocking Faiss
 
-It is possible to deadlock FAISS in Python / pybind11 interaction in the following scenario. Consider a simple pybind11 call from Python:
+It is possible to deadlock Faiss in Python / pybind11 interaction in the following scenario. Consider a simple pybind11 call from Python:
 ```python
 import faiss
 
@@ -177,7 +177,7 @@ The python code will deadlock unless the commented rows are uncommented, such as
       PyEval_RestoreThread(state);
 ```
 
-The reason is that the Python wrapper for FAISS installs a handler that checks whether Python wants to interrupt some computations. The handler interacts with GIL API. The handler is here https://github.com/facebookresearch/faiss/blob/main/faiss/python/swigfaiss.swig#L865 .
+The reason is that the Python wrapper for Faiss installs a handler that checks whether Python wants to interrupt some computations. The handler interacts with GIL API. The handler is here https://github.com/facebookresearch/faiss/blob/main/faiss/python/swigfaiss.swig#L865 .
 
 ## Faiss function called with invalid data type
 
