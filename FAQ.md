@@ -250,6 +250,17 @@ In the python `KMeans` object the fields can be set as parameters to the constru
 For indexes, the k-means routine is called for `IndexPQ`, `IndexIVFFlat`, and twice for `IndexIVFPQ` (once for the coarse quantizer with k=`ncentroids`, once for the PQ, with k=2^`nbits_per_idx`), and three times for `IndexIVFPQR`. 
 In that case, the appropriate `ClusteringIndex` is accessible as `IndexPQ::pq::cp` and `IndexIVF::cp` (`index.pq.cp` and `index.cp` in Python).
 
+## What about hiereachical k-means? 
+
+Hierarchical k-means means recursively splitting the dataset over L levels, and performing a k-means clustering of size k at each level. 
+This is described in [Nistér & Stewenius, Scalable recognition with a vocabulary tree, CVPR'06](https://ieeexplore.ieee.org/abstract/document/1641018/) and used in the [FLANN library](https://github.com/flann-lib/flann). 
+
+Hierarchical k-means is cheap. It yields $k^L$ clusters while performing only $\frac{k^{L+1} - 1}{k-1} \approx k^L$ k-means clusterings of size k. 
+When sub-sampling the training sets to use only $f\times k$ training vectors (with $f\approx 50$), this costs $k^L f k N_\mathrm{iter} d$ FLOPS. 
+A full flat k-means run to get the same number of clusters costs $k^L \times k^L f N_\mathrm{iter} d$ FLOPS. 
+
+
+
 ## How many training points do I need for k-means?
 
 As a rule of thumb there is no consistent improvement of the k-means quantizer beyond 20 iterations and 1000 * k training points. And these number diminish when k increases (ie. when training for larger k you can do fewer iterations on fewer training points). This is why the k-means clustering function samples vectors by default (see previous question).
