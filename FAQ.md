@@ -256,10 +256,18 @@ Hierarchical k-means means recursively splitting the dataset over L levels, and 
 This is described in [Nistér & Stewenius, Scalable recognition with a vocabulary tree, CVPR'06](https://ieeexplore.ieee.org/abstract/document/1641018/) and used in the [FLANN library](https://github.com/flann-lib/flann). 
 
 Hierarchical k-means is cheap. It yields $k^L$ clusters while performing only $\frac{k^{L+1} - 1}{k-1} \approx k^L$ k-means clusterings of size k. 
-When sub-sampling the training sets to use only $f\times k$ training vectors (with $f\approx 50$), this costs $k^L f k N_\mathrm{iter} d$ FLOPS. 
-A full flat k-means run to get the same number of clusters costs $k^L \times k^L f N_\mathrm{iter} d$ FLOPS. 
+When sub-sampling the training sets to use only $f\times k$ training vectors (with $f\approx 50$), this costs $\mathcal{O}(k^L k f N_\mathrm{iter} d)$ FLOPS. 
+A full flat k-means run to get the same number of clusters costs $\mathcal{O}(k^L \times k^L f N_\mathrm{iter} d)$ FLOPS. 
 
+The disadvantage is that hierarchical k-means does not obey the Lloyd conditions of flat k-means, which means that the quantization error is generally worse (see slides 19 and 23 of [this class on quantization](https://github.com/edoliberty/vector-search-class-notes/blob/main/class_notes/Class_08_quantization.pdf) ).
 
+There are two ways of using the hierarchical k-means: 
+
+* use the hierarchical k-means at training time, then merge all the centroids together when performing quantization of new vectors. 
+
+* use the hierarchy at quantization time, ie. route the vector to be quantized at each of the L tree levels to the most promising sub-tree. This is the fastest quantization method but also the least accurate because it amounts to doing hard decisions too early (a heuristic to limit this is to use a beam search).  
+
+Therefore, hierarchical quantization should be used cautiously. A sweet spot that gains quite a bit of the performance is when L = 2 (the lowest possible value). Then the number of centroids is $k^2$, which makes it possible to reap most of the benefits of hierarchical clustering while minimizing the drawbacks. This how the [2-level clustering](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L24) works.
 
 ## How many training points do I need for k-means?
 
