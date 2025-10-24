@@ -4,7 +4,7 @@ This page presents more advanced features of Faiss indexes. The best operating p
 
 A product quantizer can also be used as a coarse quantizer. This corresponds to the Multi-Index described in [The inverted multi-index, Babenko & Lempitsky, CVPR'12]. For a PQ with m segments each encoded as c centroids, the number of inverted lists is c^m. Therefore, m=2 is the only practical option.
 
-In FAISS, the corresponding coarse quantizer index is the `MultiIndexQuantizer`. This index is special because no vector is added to it. Therefore a specific flag (`quantizer_trains_alone`) has to be set on the `IndexIVF`.
+In Faiss, the corresponding coarse quantizer index is the `MultiIndexQuantizer`. This index is special because no vector is added to it. Therefore a specific flag (`quantizer_trains_alone`) has to be set on the `IndexIVF`.
 
 ```python
 nbits_mi = 12  # c
