@@ -1,6 +1,6 @@
 # Faiss + SVS - Overview
 
-Faiss supports Intel [Scalable Vector Search](https://github.com/intel/ScalableVectorSearch) (SVS) indexes. The integration lets you build, query, save, and load SVS indexes with the usual Faiss `Index` API. For end-to-end examples and code snippets, see [Faiss + SVS usage guide](SVS-integration-usage.md).
+Faiss supports Intel [Scalable Vector Search](https://github.com/intel/ScalableVectorSearch) (SVS) indexes. The integration lets you build, query, save, and load SVS indexes with the usual Faiss `Index` API. For end-to-end examples and code snippets, see [Faiss + SVS usage guide](CPU-Faiss---Intel-SVS-‐-Usage).
 
 ## Key capabilities at a glance
 - **Faiss-native workflow** — SVS indexes have the standard `Index` lifecycle (train/add/search, I/O, factory strings), facilitating the migration of existing code.
