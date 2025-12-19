@@ -91,4 +91,4 @@ index.search(nq, xq, k, D, I);
 ```
 
 
-See [Faiss + SVS Overview](SVS-integration.md) for the LVQ and LeanVec available configurations.
+See [Faiss + SVS Overview](CPU-Faiss---Intel-SVS-‐-Overview) for the LVQ and LeanVec available configurations.
