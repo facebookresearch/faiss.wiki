@@ -38,6 +38,10 @@
 
 [Additive quantizers](Additive-quantizers)
 
+[CPU Faiss + Intel SVS - Overview](Additive-quantizers)
+
+[CPU Faiss + Intel SVS - Usage](Additive-quantizers)
+
 ## GPU Faiss
 
 [GPU overview](Faiss-on-the-GPU)
