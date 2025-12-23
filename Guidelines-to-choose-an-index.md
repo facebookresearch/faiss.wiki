@@ -65,6 +65,18 @@ _Supported on GPU: yes_
 
 _Supported on GPU: yes (note: the OPQ transform is done on CPU, but it is not performance critical)_
 
+## If maximum compression is required, then `RaBitQ`
+
+RaBitQ compresses vectors to 1 bit per dimension plus a small overhead, yielding (_d_/8 + 8) bytes per vector.
+
+Multi-bit variants `RaBitQ`_N_ (where _N_ = 2-9) provide better accuracy at the cost of additional storage.
+
+Use `RaBitQ`_N_ for flat index or combine with IVF clustering: `IVF`_K_`,RaBitQ`_N_. For faster search, use the FastScan variant: `IVF`_K_`,RaBitQfs`_N_.
+
+RaBitQ requires a random rotation preprocessing step for good accuracy.
+
+_Supported on GPU: no_
+
 # How big is the dataset? 
 
 This question is used to fill in the clustering options (the `...` above). The dataset is clustered into buckets and at search time, only a fraction of the buckets are visited (`nprobe` buckets). The clustering is performed on a representative sample of the dataset vectors, typically a sample of the dataset. We indicate the optimal size for this sample.
