@@ -52,6 +52,7 @@ The factory strings start with IVF or IMI, followed systematically by a comma an
 | String | Quantizer class | Number of centroids | Comments |
 |--------|------------|----------|-----------|
 | IVF4096| `IndexFlatL2` or `IndexFlatIP` | 4096 | Constructs one of the IndexIVF variants, with a flat quantizer. |
+| IVF256,FlatPanorama8| `IndexFlatL2` | 256 | Constructs IndexIVFFlat that uses Panorama during search for early pruning. |
 | IMI2x9 | `MultiIndexQuantizer` | 2^(2 * 9) = 262144 | Constructs an IVF with many more centroids, possibly less balanced. | 
 | IVF65536_HNSW32 | `IndexHNSWFlat` | 65536 | The quantizer is trained as a flat index but indexed with a HNSW. This makes quantization a lot faster | 
 | IVF65536(PQ16x4) | arbitrary | 65536 | Use the string in parenthesis to construct the coarse quantizer. | 
@@ -65,6 +66,7 @@ Both rely on a flat storage `IndexFlatCodes` that stores the actual vectors.
 | String | Storage class | Comment | 
 |--------|---------------|---------|
 | HNSW32, HNSW | `IndexFlatL2` | Arguably the most useful HNSW variant, because when the links are stored, it does not make much sense to compress the vectors. 32 (the number of links per vertex) is the default and can be omitted. | 
+| HNSW32_FlatPanorama12 | `IndexFlatL2` | Similar to the above, but uses Panorama during search for early pruning. | 
 | HNSW32_SQ8 | `IndexScalarQuantizer` | SQ8 scalar quantizer | 
 | HNSW32_PQ12 | `IndexPQ`             | PQ12x8 index | 
 | HNSW32_16384+PQ12 | `Index2Layer`   | 1st layer is a flat index, the PQ encodes the residual of the quantizer | 
@@ -114,6 +116,7 @@ Memory overheads:
 |--------|---------------|---------|
 | RFlat  | `IndexRefineFlat` | Re-order the search results with exact distance computations |
 | Refine(PQ25x12) | `IndexRefine` | Same, but the refine index can be any index. | 
+| RefinePanorama(PQ25x12) | `IndexRefinePanorama` | Same, but the refine uses Panorama for early pruning |
 
 ## Example
 
