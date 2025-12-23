@@ -72,7 +72,7 @@ Both rely on a flat storage `IndexFlatCodes` that stores the actual vectors.
 | HNSW32_16384+PQ12 | `Index2Layer`   | 1st layer is a flat index, the PQ encodes the residual of the quantizer | 
 | HNSW32_2x10+PQ12 | `Index2Layer`   | 1st layer is an IMI index, the PQ encodes the residual of the quantizer | 
 
-The NSG variants are the same, except that HNSW is replaced with NSG.
+The NSG variants are the same, except that HNSW is replaced with NSG. SVSVamana variants are similar, except it uses a comma in between like `SVSVamana32,SQ8` for a Vamana graph with 32 neighbors per node and SQ8 quantization.
 
 ### Memory overheads
 
