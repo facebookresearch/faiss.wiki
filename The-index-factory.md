@@ -5,6 +5,7 @@ This page summarizes the `index_factory` components and arguments.
 
 A formal definition of the factory strings in Backus–Naur form can be found here: [factory_string.bnf](https://gist.github.com/mdouze/c3111d5f12d1308f5adf78dcd48cdf37).
 
+
 Examples: 
 
 `index = index_factory(128, "PCA80,Flat")`: produces an index for 128D vectors that reduces them to 80D by PCA then does exhaustive search.
@@ -16,6 +17,10 @@ The numbers we indicate are examples, and d is the input dimension.
 The main classes and associated factory strings are here: 
 
 <img width="750" height="1000" alt="index_factory (2)" src="https://github.com/user-attachments/assets/9fbf36a8-5cca-43d7-84b7-c90234327313" />
+
+<!--
+The source of this graph is available here: https://drive.google.com/drive/folders/1CbpbqHbyNRcRV3nxsb-g8a_S8P1wA3LV
+-->
 
 
 ## Prefixes 
