@@ -15,7 +15,7 @@ The numbers we indicate are examples, and d is the input dimension.
 
 The main classes and associated factory strings are here: 
 
-[[faiss_class_hierarchy.jpg|alt=Classes]]
+<img width="750" height="1000" alt="index_factory (2)" src="https://github.com/user-attachments/assets/9fbf36a8-5cca-43d7-84b7-c90234327313" />
 
 
 ## Prefixes 
