@@ -119,5 +119,8 @@ Depending on dataset, these can yield speedup over the baseline algorithms.
 
 ![Faiss index decision tree v2](https://github.com/user-attachments/assets/032a7519-59be-4d9f-bb40-7ad6a4f87462)
 
+<!--
+The source of this graph is available here: https://drive.google.com/drive/folders/1CbpbqHbyNRcRV3nxsb-g8a_S8P1wA3LV
+-->
 
 
