@@ -140,7 +140,7 @@ There are several ways to avoid code bloat:
 
 * scripting languages (build scripts and tests) *can* often include macros and loops, please use them to avoid code bloat there too.
 
-* carefully control your coding assistant and instruct it to write compact code. Claude is pretty good at being terse when asked but by default, it will write verbose code, especially for tests.
+* carefully control your coding assistant and instruct it to write compact code. Claude is pretty good at being terse when asked but by default it will write verbose code, especially for tests.
 
 ### GPU Faiss coding conventions
 
@@ -213,11 +213,32 @@ The whole library is compiled with the `-mavx2` flag, that enables the `__AVX2__
 Code that is explicitly optimized for AVX2 should be guarded with `#ifdef __AVX2__`. The compiler may also choose to use AVX2 registers or instructions where it sees fit. 
 
 This is easy for the developer, since AVX2 instructions can be inserted wherever s/he wants. 
-However, at deployment time, it means that Faiss needs to be compiled several times with several SIMD settings (currently AVX2, AVX512 and AVX512_SPR).
+However, at deployment time, it means that Faiss needs to be compiled several times with several SIMD settings (currently AVX2, AVX512 and AVX512_SPR for x86_64).
+In C++, the client code needs to be linked to the right SIMD version.
+In Python, the python layer selects the right `swigfaiss_XXX.so` version of the library. 
 
+### Dynamic dispatch SIMD 
 
+SIMD code is isolated in a specific file suffixed with `avx2`, see for example [distances_avx2.cpp](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/simd_impl/distances_avx2.cpp). 
+Only these files get compiled with `-mavx2`, so that the compiler does not accidentally issue AVX2 instructions on machines that don't support it. 
 
+Orchestration between SIMD levels relies on [an enum with all the SIMD levels](https://github.com/facebookresearch/faiss/blob/67f1cbbed1b1c76cf8a243dbf26fce7242e635d1/faiss/utils/simd_levels.h#L19).
+When a function, eg. `fvec_L2sqr` is specialized for a certain level, it is tagged with a template `fvec_L2sqr<SIMDLevel::AVX2>`. 
+The version that is not tagged with a template dispatches dynamically to the currently selected SIMD level (given `SIMDConfig::level`). 
+To avoid the overhead of dispatching this level inside tight loops, a code block can be specialized for a certain level with [`with_simd_level`](https://github.com/facebookresearch/faiss/blob/67f1cbbed1b1c76cf8a243dbf26fce7242e635d1/faiss/impl/simd_dispatch.h#L107), see eg. [here](https://github.com/facebookresearch/faiss/blob/67f1cbbed1b1c76cf8a243dbf26fce7242e635d1/faiss/impl/residual_quantizer_encode_steps.cpp#L881).
 
+The code gets the macro `COMPILE_SIMD_AVX2` so that at compile time it can determine that `fvec_L2sqr<SIMDLevel::AVX2>` will be available (otherwise there would be linking errors). 
+
+At runtime, the SIMD level is set to the highest available level, but this can be changed via `SIMDConfig::set_level` or via the environment variable `FAISS_SIMD_LEVEL`. 
+
+This makes deployment much easier. However, it is more complex for developers because SIMD code needs to be isolated in specific files. 
+
+### Transition period 
+
+During the transition period, Faiss can be compiled both as a monolithic implementation and dynamic dispatch mode. 
+The dynamic dispatch is enabled via a [CMake flag](https://github.com/facebookresearch/faiss/blob/67f1cbbed1b1c76cf8a243dbf26fce7242e635d1/faiss/CMakeLists.txt#L416). 
+
+Note that during this period, in dynamic dispatch, part of the library is compiled without SIMD optimization (until the correspoinding SIMD code is moved to isolated files). 
 
 
 ## C++ code wrapping
