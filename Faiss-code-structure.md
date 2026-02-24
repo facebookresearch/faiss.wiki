@@ -89,7 +89,7 @@ If the second version crashes (segfault) and the first does not, it means that s
 
 ## Coding conventions
 
-Faiss is written using C++17. Avoid using templates in user-exposed code. Virtual functions are ok.
+Faiss is written using C++20. Avoid using templates in user-exposed code. Virtual functions are ok.
 
 Please take into consideration the [LEAR coding guidelines](https://sed.inrialpes.fr/people/douze/lear_coding_guidelines.html) (also [here](https://sed.inrialpes.fr/people/douze/lear_coding_guidelines.html) ).
 
@@ -138,8 +138,9 @@ There are several ways to avoid code bloat:
 
 * being picky about belongs inside the library. Faiss is about vector search, and there are many functionalities that do not need to be in the core library. That's what [`contrib`](https://github.com/facebookresearch/faiss/tree/main/contrib) is for. There is an ongoing effort to make Faiss more modular so that writing specialized code is feasible outside of the library without performance penalty.
 
-* scripting languages (build scripts and tests) *can* often include macros and loops, please use them to avoid code bloat there too
+* scripting languages (build scripts and tests) *can* often include macros and loops, please use them to avoid code bloat there too.
 
+* carefully control your coding assistant and instruct it to write compact code. Claude is pretty good at being terse when asked but by default, it will write verbose code, especially for tests.
 
 ### GPU Faiss coding conventions
 
@@ -195,6 +196,29 @@ By convention, Faiss .h files are referred to as `<faiss/...>` (with angular bra
 #include <faiss/IndexIVFPQ.h>
 #include <faiss/gpu/GpuIndexFlat.h>
 ```
+
+## SIMD interfacing 
+
+Single Instruction, Multiple Data (SIMD) is used heavily in Faiss to speed up many types of operations. 
+This includes AVX2, AVX512 ([various flavors](https://en.wikipedia.org/wiki/AVX-512)) for x86_64 CPUs and NEON, SVE for ARM CPUs. 
+SIMD code that is run on a machine that does not support it will crash with `SIGILL`, therefore it is important to select the right implementation for the current machine. 
+
+As of 2026-02-24 Faiss is transitioning from a monolithic SIMD model to a dynamic dispatch model. 
+New code should be written with dynamic dispatch in mind. 
+We describe both below, taking AVX2 as an example. 
+
+### Monolithic SIMD 
+
+The whole library is compiled with the `-mavx2` flag, that enables the `__AVX2__` macro. 
+Code that is explicitly optimized for AVX2 should be guarded with `#ifdef __AVX2__`. The compiler may also choose to use AVX2 registers or instructions where it sees fit. 
+
+This is easy for the developer, since AVX2 instructions can be inserted wherever s/he wants. 
+However, at deployment time, it means that Faiss needs to be compiled several times with several SIMD settings (currently AVX2, AVX512 and AVX512_SPR).
+
+
+
+
+
 
 ## C++ code wrapping
 
