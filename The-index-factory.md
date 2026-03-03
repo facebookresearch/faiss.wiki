@@ -41,6 +41,7 @@ These strings map to `VectorTransform` objects that can be applied on vectors be
 | PCA64, PCAR64, PCAW64, PCAWR64  | `PCAMatrix`  | 64 | Applies a PCA transform to reduce the number of dimensions. W = follow with whitening, R = follow with random rotation. The PCAR is especially useful as pre-processing with a Flat or scalar quantizer. |
 | OPQ16, OPQ16_64  |  `OPQMatrix` | d, 64 | Rotates the vectors so that they can be encoded efficiently by a PQ to 16 subvectors. 64 is the output dimension, because it is often beneficial to also reduce the number of dimensions. If the output dimensions not specified, it is the same as the input dimension. |
 | RR64             | `RandomRotation` | 64 | Random rotation on the input data. The dimension can increase or decrease wrt. the input |
+| HR64             | `HadamardRotation` | 64 | Hadamard rotation on the input data. We can calculate it in `d log d` time instead of `d ^ 2`. Because it is an orthonormal transformation, the recall is identical to a random rotation matrix. |
 | L2norm           | `NormalizationTransform` | d | L2-normalizes the input vectors |
 | ITQ256, ITQ      | `ITQMatrix`              | 256, d | Applies an ITQ transformation to the input vectors, see ["Iterative quantization: A procrustean approach to learning binary codes for large-scale image retrieval" by Gong et al.](http://slazebni.cs.illinois.edu/publications/ITQ.pdf). This is useful when the vectors are encoded with LSH. |
 | Pad128           | `RemapDimensionsTransform` | 128 | Pad the input vectors with 0s to 128 dim |
