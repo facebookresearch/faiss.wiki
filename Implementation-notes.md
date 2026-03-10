@@ -199,6 +199,8 @@ A general way of reading these bits is via the `BitstringReader` object, see [th
 
 ## Dispatching runtime parameters to fixed parameters
 
+NOTE: Faiss is migrating to c++20, which allows templatized lambdas. This makes this kind of structures more efficient, see eg. `with_MetricType`.
+
 Often the compiler can optimize more agressively when a parameter is known at compile time.
 Then a function can be converted into a _kernel_, with few tests and runtime dependencies. 
 This is typically obtained by converting a discrete parameter into a template parameter of the function. 
