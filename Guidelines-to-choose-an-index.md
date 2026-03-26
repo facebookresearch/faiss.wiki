@@ -115,7 +115,7 @@ Same as above, replace 65536 with 1048576 (2^20). Training will be even slower!
 - HNSW
 - Refine
 
-Depending on dataset, these can yield speedup over the baseline algorithms.
+Depending on dataset, these can yield speedup over the baseline algorithms (typically at higher dimensions).
 
 For tuning the parameters, courtesy of @aknayar: "`nlevels` depends mostly on the dimensionality of the dataset. For 256, either 4 or 8 should be best (for 128 dims I'd recommend 4 levels and for 1024 dims and above I'd recommend 8-32 levels). When you increase nlevels, you'll prune more, but also incur more overhead."
 
