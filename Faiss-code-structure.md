@@ -206,6 +206,7 @@ SIMD code that is run on a machine that does not support it will crash with `SIG
 As of 2026-02-24 Faiss is transitioning from a monolithic SIMD model to a dynamic dispatch model. 
 New code should be written with dynamic dispatch in mind. 
 We describe both below, taking AVX2 as an example. 
+For more details, refer to [this documentation](https://github.com/facebookresearch/faiss/blob/main/faiss/docs/simd_dynamic_dispatch_migration.md).
 
 ### Monolithic SIMD 
 
