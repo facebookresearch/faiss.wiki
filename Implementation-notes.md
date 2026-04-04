@@ -12,11 +12,12 @@ Faiss has two implementations of this operation:
 2. an implementation that uses the decomposition $||x -  y||^2 = ||x||^2 + ||y||^2 - 2 \left< x, y \right>$. 
 This is faster because the most expensive operation in O(nq * nb * d) can be handed over to BLAS that normally does this efficiently. 
 
-We use implementation 1 when `nq * d < 128000`, and implementation 2 otherwise. 
+We use implementation 1 when `nq * d < 128000`, and implementation 2 otherwise. The value of `128000` was determined experimentally.
 The threshold `128000` can be adjusted via global variable `faiss::distance_compute_blas_threshold` (accessible in Python via `faiss.cvar.distance_compute_blas_threshold`). 
-This value was changed from only depending on `nq` to `nq * d` in https://github.com/facebookresearch/faiss/pull/5022. It is determined experimentally.
 
-Note that solution 2 may be less stable numerically than 1 for vectors of very different magnitudes, see discussion in issue [#297](https://github.com/facebookresearch/faiss/issues/297).
+Note: The value was changed from only depending on `nq` to `nq * d` in [#5022]. 
+
+Note: Solution 2 may be less stable numerically than 1 for vectors of very different magnitudes, see discussion in issue [#297](https://github.com/facebookresearch/faiss/issues/297).
 
 # k-means implementation
 
