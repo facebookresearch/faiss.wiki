@@ -14,7 +14,7 @@ This is faster because the most expensive operation in O(nq * nb * d) can be han
 
 We use implementation 1 when `nq * d < 128000`, and implementation 2 otherwise. 
 The threshold `128000` can be adjusted via global variable `faiss::distance_compute_blas_threshold` (accessible in Python via `faiss.cvar.distance_compute_blas_threshold`). 
-This value was changed from only depending on `nq` to `nq * d` in https://github.com/facebookresearch/faiss/pull/5022.
+This value was changed from only depending on `nq` to `nq * d` in https://github.com/facebookresearch/faiss/pull/5022. It is determined experimentally.
 
 Note that solution 2 may be less stable numerically than 1 for vectors of very different magnitudes, see discussion in issue [#297](https://github.com/facebookresearch/faiss/issues/297).
 
