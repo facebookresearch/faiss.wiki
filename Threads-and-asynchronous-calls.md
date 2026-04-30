@@ -13,7 +13,7 @@ Multi-GPU Faiss (obtained via `index_cpu_to_gpu_multiple`) does internally run d
 
 Faiss itself is internally threaded in a couple of different ways. For CPU Faiss, the three basic operations on indexes (training, adding, searching) are internally multithreaded. Threading is done through OpenMP, and a multithreaded BLAS implementation. Faiss does not set the number of threads. The caller can adjust this number via environment variable `OMP_NUM_THREADS` or at any time by calling `omp_set_num_threads(10)`. This function is available in Python through faiss.
 
-For the `add` and `search` functions, threading is over the vectors. This means that querying or adding a single vector is not multi-threaded. 
+For the `add` and `search` functions, threading is normally over the query vectors. However, when number of queries is smaller than thread count, we divide the database vectors among the threads instead.
 
 GPU Faiss for a single GPU is not internally multi-CPU threaded.
 
