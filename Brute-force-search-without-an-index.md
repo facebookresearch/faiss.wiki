@@ -57,4 +57,4 @@ This can be problematic when the dataset vectors do not fit in RAM or GPU RAM.
 In that case, it is efficient to search the `xq` vectors in slices `xb` of the database vectors. 
 To maintain the top-k nearest neighbors seen so far, use a `ResultHeap` structure: 
 
-https://github.com/facebookresearch/faiss/blob/master/benchs/datasets.py
+https://github.com/facebookresearch/faiss/blob/76c67b7b736ca80c2b3ea29528434d6583adc88b/faiss/python/extra_wrappers.py#L231
