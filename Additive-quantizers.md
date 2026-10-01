@@ -330,9 +330,8 @@ The `set_beam_factor` method sets the `beam_factor` field, does some checks and 
 
 ## Evaluation 
 
-We compare four coarse quantization options: a flat quantizer, an IMI (inverted multi-index) quantizer and the residual coarse quantizer. 
+We compare four coarse quantization options: a flat quantizer, an IMI (inverted multi-index) quantizer, the residual coarse quantizer and  quantizer trained with [2-level clustering](https://github.com/facebookresearch/faiss/wiki/K%E2%80%90means-clustering#2-level-clustering). 
 
-The fourth option is a 2-level quantization. This is one very simple approach was suggested by Harsha Simhadri, from Microsoft, who organizes the [billion-scale ANN challenge](https://big-ann-benchmarks.com/). It simply consists in doing a two-level hierachical clustering to obtain the centroids. However, the centroids are then considered in a full table (ie. there is no hierarchical routing at assignment time).
 
 Each experiment runs an IndexIVFFlat with different quantizers that all produce nlist = 128^2 = 16384 centroids. At search time, different settings of nprobe obtain a tradeoff between the 1-recall@1 and the the number of distances computed (a reproducible proxy for search time).
 
