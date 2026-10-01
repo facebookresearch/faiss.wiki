@@ -95,6 +95,6 @@ This is one very simple approach was suggested by Harsha Simhadri, from Microsof
 
 This is a cheap and alternative to the full clustering when distributed clustering and/or GPUs are not available. 
 It is implemented in the Faiss contrib as [`two_level_clustering`](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L26).
-The accuracy impact is very limited, see eg. [this comparison or coarse quantizers](). 
+The accuracy impact is very limited, see eg. [this comparison or coarse quantizers](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers#evaluation-2). 
 
 ## FAQ 
