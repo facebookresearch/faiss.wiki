@@ -63,13 +63,13 @@ D, I = index.search (kmeans.centroids, 15)
 
 Clustering on one or several GPUs can be done via the `gpu=True` (use all gpus) or `gpu=3` (use 3 gpus) constructor option in the `KMeans` object.
 
-## Lower level C++ interface 
+### Lower level C++ interface 
 
 The C++ interface is based on the [`Clustering`](https://github.com/facebookresearch/faiss/blob/master/faiss/Clustering.h) object. It maintains the set of centroids, and offers a training method to perform the k-means iterations. 
 
 See [this GPU k-means wiki](./GPU-k-means-example) on how to call the GPU k-means from C++. 
 
-## Alternative indexes to perform assignment on the GPU.
+## Alternative indexes to perform assignment
 
 The most expensive k-means operation is the assignment of the training vectors to the current set of centroids, which is a nearest-neighbor search problem. Therefore, the `Clustering::train()` method takes an index as argument. This index can be a CPU index (like the basic `IndexFlat`) or a GPU index or another approximate index. 
 
@@ -97,4 +97,24 @@ This is a cheap and alternative to the full clustering when distributed clusteri
 It is implemented in the Faiss contrib as [`two_level_clustering`](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L26).
 The accuracy impact is very limited, see eg. [this comparison or coarse quantizers](https://github.com/facebookresearch/faiss/wiki/Additive-quantizers#evaluation-2). 
 
-## FAQ 
+
+
+## Pure Python implementation of k-means and distributed k-means 
+
+The pure Python implementation of k-means abstracts the dataset as a class [`DatasetAssign`](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L216) that offers the following operations: 
+
+- sample a set of points from the dataset (`get_subset`)
+
+- assign the dataset points to a given set of centroids (`perform_search`)
+
+- accumulate the per-cluster training point sums (`assign_to`)
+
+The function [`kmeans`](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L435) uses this `DatasetAssign` to perform the iterations. 
+
+This allows, for example, to cluster sparse vectors with a [`DatasetAssignSparse`](https://github.com/facebookresearch/faiss/blob/main/contrib/clustering.py#L336).
+
+The k-means clustering is easy to distribute over several machines (or GPUs). 
+The training set is sharded the machines, and a central machine keeps track of the centroids via a `DatasetAssign` object. 
+
+This has been implemented [here](https://github.com/facebookresearch/faiss/blob/main/benchs/distributed_ondisk/README.md#distributed-k-means) to cluster 500M points to 10M centroids. 
+
