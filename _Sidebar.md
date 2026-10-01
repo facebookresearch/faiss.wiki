@@ -20,6 +20,8 @@
 
 [Guidelines to choose an index](./Guidelines-to-choose-an-index)
 
+[K-means clustering](./K%E2%80%90means-clustering)
+
 ## Faiss indexes
 
 [Basic indexes](Faiss-indexes)
