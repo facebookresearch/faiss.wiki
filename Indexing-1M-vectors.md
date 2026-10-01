@@ -144,21 +144,6 @@ The comparisons show:
 
 - using HNSW as a quantizer on top of a memory-efficient IVF improves the search speed (the performance is similar to an IMI quantizer, but clusters are more balanced)
 
-Tests on kmeans clustering:
-
-```
-  performing kmeans on the sift1M vectors (baseline)
-  Clustering 1000000 points in 128D to 16384 clusters, redo 1 times, 10 iterations
-    Preprocessing in 0.17 s
-    Iteration 9 (612.53 s, search 612.18 s): objective=3.85228e+10 imbalance=1.235 nsplit=0
-
-  performing kmeans on the sift1M using HNSW assignment
-  Clustering 1000000 points in 128D to 16384 clusters, redo 1 times, 10 iterations
-    Preprocessing in 0.17 s
-    Iteration 9 (74.63 s, search 73.46 s): objective=3.85232e+10 imbalance=1.234 nsplit=0
-```
-
-ie. the clustering is 8.2x times faster than with an exhaustive assignment, without impacting the objective value or increasing the number of empty clusters (nsplit) or imbalance factor, both are signs of unhealthy clusters.
 
 # 4-bit PQ: comparison with SCANN
 
