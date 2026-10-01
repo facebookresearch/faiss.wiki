@@ -107,21 +107,21 @@ Note that training is going to be slow, to avoid this, there are two options:
 
 Same as above, replace 65536 with 1048576 (2^20). Training will be even slower!
 
-# What does Panorama refer to in the diagram below?
-
-[Panorama](https://arxiv.org/html/2510.00566v2) is a technique for early pruning during search. Currently the below indexes have Panorama implementations:
-- Flat
-- IVFFlat
-- HNSW
-- Refine
 
 Depending on dataset, these can yield speedup over the baseline algorithms (typically at higher dimensions).
 
 For tuning the parameters, courtesy of @aknayar: "`nlevels` depends mostly on the dimensionality of the dataset. For 256, either 4 or 8 should be best (for 128 dims I'd recommend 4 levels and for 1024 dims and above I'd recommend 8-32 levels). When you increase nlevels, you'll prune more, but also incur more overhead."
 
-
+# Decision tree 
 
 ![Faiss index decision tree v2](https://github.com/user-attachments/assets/032a7519-59be-4d9f-bb40-7ad6a4f87462)
+
+What does Panorama refer to in the diagram? 
+[Panorama](https://arxiv.org/html/2510.00566v2) is a technique for early pruning during search. Currently the below indexes have Panorama implementations:
+- Flat
+- IVFFlat
+- HNSW
+- Refine
 
 <!--
 The source of this graph is available here: https://drive.google.com/drive/folders/1CbpbqHbyNRcRV3nxsb-g8a_S8P1wA3LV
