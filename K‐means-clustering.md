@@ -1,5 +1,89 @@
 k-means clustering is an important operation in Faiss because it is at the foundation of quantization operations and IVF datasets.
 
+
+## Why k-means?
+
+Faiss relies on the k-means clustering algorithm to do quantization in most cases. 
+
+k-means assigns vectors $\lbrace x_1,\dots,x_n\rbrace \in \mathbb{R}^d$ to a set of $k$ centroids $\lbrace c_1,\dots,c_k \rbrace$, by minimizing the quantization error in the mean squared error sense:
+
+$$\mathrm{MSE} = \frac{1}{n}\sum_{i=n} \lVert x_i - c_{a_i} \rVert ^2$$
+
+where the assignment of the vectors to centroids is
+
+$$a_i = \mathrm{argmin}_{j=1..k} \lVert x_i - c_j \rVert ^2$$
+
+The k-means algorithm starts from an initial (random) assignment and iterates two update steps: 
+
+1. update each centroid as the center of mass of the vectors assigned to it: 
+
+$$c_j := \frac{1}{|A_j|} \sum_{x\in A_j} x ~~~~ \textrm{where} ~~ A_j = \lbrace i=1..k \mathrm{~st.~} a_i = j\rbrace  ~~~~ \forall j=1..k$$
+
+2. re-compute assignment using the argmin above. 
+
+There are additional heuristics to avoid that some centroids collapse (no point is assigned to them)
+This algorithm is guaranteed to converge because both steps decrease the MSE and the number of possible assignments is finite. 
+However, it is not guaranteed to reach a global optimum. 
+Computing the global minimizer of the MSE has a complexity that is exponential in $n$, and thus NP-hard.
+
+Note that the quantization error is defined in terms of squared L2 distance because this enables the center of mass update of the centroid (other distances not minimized as easily, but the convexity of the distance function helps).
+
+### k-means to make compact clusters
+
+k-means attempts to minimize the distance to the cluster centroids. 
+However, a side-effect of this is that is minimizes the squared pairwise distances within clusters. 
+Indeed, for a cluster with $n$ vectors $\lbrace x_1,\dots,x_n\rbrace \in \mathbb{R}^d$, the pairwise distances are given by
+
+$$
+T = \sum_{i=1}^n \sum_{j=1}^n \lVert x_i - x_j \rVert^2 
+$$
+
+Given the center of mass of the cluster ($\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$), T can be decomposed into 
+
+$$
+T = \sum_{i=1}^n \sum_{j=1}^n \lVert (x_i - \bar{x}) - (x_j - \bar{x}) \rVert^2 
+  = \sum_{i=1}^n \sum_{j=1}^n \left( \lVert x_i - \bar{x} \rVert^2 + \lVert x_j - \bar{x} \rVert^2 - 2 \langle x_i - \bar{x}, x_j - \bar{x} \rangle \right)
+$$
+
+Reorganizing a bit, this gives: 
+
+$$
+T = 2n \sum_{i=1}^n \lVert x_i - \bar{x} \rVert^2 - 2  \sum_{i=1}^n \langle x_i - \bar{x}, \left( \sum_{j=1}^n (x_j - \bar{x}) \right) \rangle
+$$ 
+
+The second term vanishes, since $\sum_{j=1}^n (x_j - \bar{x}) = \sum_{j=1}^n (x_j - \frac{1}{n}\sum_{i=1}^n x_i) = 0$, so 
+
+$$
+T = 2n^2 \times \mathrm{MSE}
+$$
+
+Therefore, minimizing the sum of squared distances within a cluster is equivalent to minimizing the mean squared distance to the centroid $\bar{x}$, which is the k-means objective. 
+
+
+
+
+### k-means for the cosine similarity
+
+For simplicity of notation, we consider that vectors and centroids are L2 normalized, then the cosine similarity is a dot product. 
+To best represent vectors, we want to maximize: 
+
+$$\mathrm{CS} = \frac{1}{n}\sum_{i=n} \langle x_i, c_{a_i} \rangle$$
+
+Fixing the assignment and updating centroid $c_j$ (k-means step 1) is done via 
+
+<!-- $$c_j = \mathrm{argmin}_{j=1..k} \max_{c\in\mathbb{R}^d~~\mathrm{st.}~~\lVert c\rVert = 1} \sum_{i\in A_j} \langle x_i, c \rangle$$ -->
+
+$$\max_{c\in\mathbb{R}^d~~\mathrm{st.}~~\lVert c\rVert = 1} \sum_{i\in A_j} \langle x_i, c \rangle = \max_{c\in\mathbb{R}^d~~\mathrm{st.}~~\lVert c\rVert = 1} \langle \sum_{i\in A_j}  x_i, c \rangle, ~~~~\textrm{Which is solved by}~~~~c_j=\frac{\sum_{i\in A_j}  x_i}{\lVert \sum_{i\in A_j}  x_i \rVert}$$
+
+Recomputing the assignment (k-means step 2) is simply 
+
+$$a_i = \mathrm{argmax}_{j=1..k} \langle x_i, c_j \rangle$$
+
+These two steps are guaranteed to converge to a local optimum. 
+This justifies the "normalized k-means" (or spherical k-means) in Faiss for the cosine similarity.
+
+
+
 ## Simple Python interface 
 
 Faiss provides an efficient k-means implementation. Cluster a set of vectors stored in a given 2-D tensor `x` is done as follows: 
