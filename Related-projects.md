@@ -65,8 +65,6 @@ You may be interested in:
 
 - Annoy (Approximate Nearest Neighbors in C++/Python): https://github.com/spotify/annoy
 
-- A promising GPU index here (vaporware as of 2020-01-20): https://github.com/cgtuebingen/ggnn 
-
 - Google's SCANN package (very fast!): https://github.com/google-research/google-research/tree/master/scann
 
 - Poeem (by JD.com): joint training of recommendation embeddings and index: https://github.com/jdcomsearch/poeem
@@ -88,6 +86,8 @@ You may be interested in:
 - Spotify's Voyager: a HNSW implementation with speed and memory usage improvements: https://spotify.github.io/voyager/
 
 - Puck is Baidu's search library, supports HNSW and PQ compression: https://github.com/baidu/puck
+
+- Faiss NPU: implementations of Faiss indexes on the Huawei Ascend NPU: https://gitcode.com/Ascend/faiss
 
 # Benchmarks
 
