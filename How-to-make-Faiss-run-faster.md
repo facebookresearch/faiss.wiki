@@ -41,13 +41,15 @@ It is very common to instantiate an index via `faiss.index_factory()` call. But 
 
 **The recipe:** study the available parameters of a chosen index and its subindices.
 
-## K-means clustering
+## K-means and e-means clustering
 
 K-means clustering is an often used facility inside Faiss. By default, k-means implementation in [faiss/Clustering.h](https://github.com/facebookresearch/faiss/blob/main/faiss/Clustering.h) uses 25 iterations (`niter` parameter) and up to 256 samples from the input dataset per cluster needed (`max_points_per_centroid` parameter). The samples are chosen randomly. For example, the default `PQx12` training is ~4x slower than `PQx10` training and ~16x slower than `PQx8` training because of the proportionally higher number of used samples from the input dataset.
 
 IVF-based indices use 10 iterations of k-means by default ([faiss/IndexIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.h), [faiss/IndexBinaryIVF.h](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexBinaryIVF.h), [faiss/gpu/GpuIndexIVF.cu](https://github.com/facebookresearch/faiss/blob/main/faiss/gpu/GpuIndexIVF.h)).
 
 **The recipe:** play with parameters of k-means clustering `niter` and `max_points_per_centroid`.
+
+Rather than sacrificing performance by tuning `niter` and `max_points_per_centroid`, a better alternative is often to use the more recent [e-means](https://github.com/facebookresearch/faiss/tree/main/contrib/e_means) algorithm implemented in Faiss contrib. It reaches the loss of 25 Lloyd epochs in about 1 to 2 epochs which results in 10x or more wall-clock speedups on large enough datasets, see the [e-means README](https://github.com/facebookresearch/faiss/blob/main/contrib/e_means/README.md).
 
 ## Query batches
 

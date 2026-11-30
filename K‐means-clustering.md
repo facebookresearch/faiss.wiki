@@ -1,4 +1,4 @@
-k-means clustering is an important operation in Faiss because it is at the foundation of quantization operations and IVF datasets.
+k-means clustering is an important operation in Faiss because it is at the foundation of quantization operations and IVF datasets. Faiss also implements the newer [e-means](#e-means-for-fastest-clustering-at-iso-loss) algorithm, which typically provides 10x or more speedups for the same clustering quality compared to k-means.
 
 
 ## Why k-means?
@@ -152,6 +152,26 @@ Clustering on one or several GPUs can be done via the `gpu=True` (use all gpus) 
 The C++ interface is based on the [`Clustering`](https://github.com/facebookresearch/faiss/blob/master/faiss/Clustering.h) object. It maintains the set of centroids, and offers a training method to perform the k-means iterations. 
 
 See [this GPU k-means wiki](./GPU-k-means-example) on how to call the GPU k-means from C++. 
+
+## e-means for fastest clustering at iso-loss
+
+Faiss contrib also contains [e-means](https://github.com/facebookresearch/faiss/tree/main/contrib/e_means), a replacement for k-means powered by modern optimization tools and scaling laws.
+It reaches the loss of Lloyd's algorithm at 25 epochs in about 0.7 to 1.6 epochs over the data, which translates to 13 to 102x wall-clock speedups on GPU over state-of-the-art k-means implementations.
+The batch size and the update rate are set by scaling laws from the dataset size, the number of centroids and the number of passes, so there are no hyper-parameters to tune.
+
+```python
+from faiss.contrib.e_means import Emeans
+
+em = Emeans(d, ncentroids)           # 5 passes over the data by default
+centroids, labels = em.train(x)      # x: float32 NumPy array, or a PyTorch tensor (CPU or GPU)
+D, I = em.assign(x_new)              # nearest centroid of new vectors
+```
+
+The number of passes can be set explicitly with `nepochs`, and it can be fractional, e.g. 2.4 passes.
+On GPU, the input should be a PyTorch tensor already on the device, preferably in BF16; the assignment then runs with Triton or CuTe kernels.
+e-means also scales to several GPUs, with the centroids either replicated or sharded over the GPUs, and to datasets streamed from SSD (tested on 10 billion vectors with 16 million centroids).
+
+See the [e-means README](https://github.com/facebookresearch/faiss/blob/main/contrib/e_means/README.md) for the full interface and the paper for the method.
 
 ## Alternative indexes to perform assignment
 
