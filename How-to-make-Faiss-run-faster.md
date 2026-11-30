@@ -49,7 +49,7 @@ IVF-based indices use 10 iterations of k-means by default ([faiss/IndexIVF.h](ht
 
 **The recipe:** play with parameters of k-means clustering `niter` and `max_points_per_centroid`.
 
-Rather than sacrificing performance by tuning `niter` and `max_points_per_centroid`, a better alternative is often to use the more recent [e-means](https://github.com/facebookresearch/faiss/tree/main/contrib/e_means) algorithm implemented in Faiss contrib. It reaches the loss of 25 Lloyd epochs in about 1 to 2 epochs which results in 10x or more wall-clock speedups on large enough datasets, see the [e-means README](https://github.com/facebookresearch/faiss/blob/main/contrib/e_means/README.md).
+**e-means:** rather than sacrificing performance by tuning `niter` and `max_points_per_centroid`, a better alternative is to use the more recent [e-means](https://github.com/facebookresearch/faiss/tree/main/contrib/e_means) algorithm implemented in Faiss contrib. It reaches the loss of 25 Lloyd epochs in about 1 to 2 epochs which results in 10x or more wall-clock speedups on large enough datasets, see the [e-means README](https://github.com/facebookresearch/faiss/blob/main/contrib/e_means/README.md).
 
 ## Query batches
 

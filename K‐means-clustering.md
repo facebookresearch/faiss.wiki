@@ -1,4 +1,4 @@
-k-means clustering is an important operation in Faiss because it is at the foundation of quantization operations and IVF datasets. Faiss also implements the newer [e-means](#e-means-for-fastest-clustering-at-iso-loss) algorithm, which typically provides 10x or more speedups for the same clustering quality compared to k-means.
+k-means clustering is an important operation in Faiss because it is at the foundation of quantization operations and IVF datasets. Faiss also implements the newer [e-means](#e-means-for-fastest-clustering-at-iso-loss) algorithm, which typically provides 10x or more speedups for the same clustering quality compared to k-means, while achieving lower losses at convergence.
 
 
 ## Why k-means?
