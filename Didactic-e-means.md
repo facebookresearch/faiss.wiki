@@ -1,4 +1,4 @@
-# E-means with cost-based revival, one batch at a time
+# E-means one batch at a time
 
 [didactic_e_means.py](didactic_e_means.py) is a standalone, commented example of
 the main training loop in [E-Means: Scaling Laws for Mini-Batch
