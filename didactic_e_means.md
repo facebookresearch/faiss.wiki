@@ -14,9 +14,7 @@ python contrib/e_means/didactic/didactic_e_means.py
 
 The script takes no arguments. Its eight numbered stages correspond to the
 sections below; the assignment chapter explains the search helper separately.
-Change the constants at the top to explore other sizes. The earlier mass-based
-example is preserved in [didactic_e_means_mass_revival.py](didactic_e_means_mass_revival.py)
-and its [walkthrough](didactic_e_means_mass_revival.md).
+Change the constants at the top to explore other sizes. 
 
 ## 1. Create training and test data
 
