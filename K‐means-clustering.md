@@ -171,7 +171,7 @@ The number of passes can be set explicitly with `nepochs`, and it can be fractio
 On GPU, the input should be a PyTorch tensor already on the device, preferably in BF16; the assignment then runs with Triton or CuTe kernels.
 e-means also scales to several GPUs, with the centroids either replicated or sharded over the GPUs, and to datasets streamed from SSD (tested on 10 billion vectors with 16 million centroids).
 
-See the [e-means README](https://github.com/facebookresearch/faiss/blob/main/contrib/e_means/README.md) for the full interface and the paper for the method.
+There is a commented implementation of the algorithm here: [Didactic e-means](./didactic-e-means). See the [e-means README](https://github.com/facebookresearch/faiss/blob/main/contrib/e_means/README.md) for the full interface and the paper for the method.
 
 ## Alternative indexes to perform assignment
 
