@@ -345,7 +345,7 @@ Every five updates, apply three ideas from production cost-based revival.
 
 ### Find cheap victims
 
-Mark clusters with $R_j\leq0$ or $R_j<0.3\operatorname{median}(R)$ as
+Mark clusters with $R_j\leq0$ or $R_j<0.3\mathrm{median}(R)$ as
 candidates. Sort them by removal penalty, cheapest first. This uses
 **total** penalty, not penalty divided by mass: the question is how much error
 removing the whole centroid would add. A small population need not be cheap
