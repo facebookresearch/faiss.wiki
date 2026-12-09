@@ -54,6 +54,8 @@ Other packages:
 
 - OpenSearch k-NN a nearest-neighbor search service built on top of Faiss (and used in AWS) https://opensearch.org/docs/latest/search-plugins/knn/index/
 
+- DBine, a desktop database manager that opens Faiss index files to browse, search, edit and migrate their vectors, reading and writing the Faiss file format in Rust: https://github.com/addlayer-io/dbine
+
 # Alternative packages
 
 There are many approximate nearest neighbor search libraries. 
